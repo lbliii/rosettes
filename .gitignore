@@ -78,6 +78,3 @@ site/content/api/rosettes/
 
 # Test artifacts (leaked mocks)
 MagicMock/
-
-# Isolated Furatena checkout for documentation
-/.publisher/
