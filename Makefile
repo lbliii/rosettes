@@ -16,7 +16,7 @@ help:
 	@echo "Available commands:"
 	@echo "  make setup      - Create virtual environment with Python $(PYTHON_VERSION)"
 	@echo "  make install    - Install dependencies in development mode"
-	@echo "  make install-docs - Install docs dependencies (Bengal from local path)"
+	@echo "  make install-docs - Install docs dependencies (Furatena checkout in .publisher)"
 	@echo "  make test       - Run the test suite"
 	@echo "  make test-cov   - Run tests with coverage report"
 	@echo "  make bench      - Run benchmarks"
@@ -24,8 +24,8 @@ help:
 	@echo "  make lint-fix   - Run ruff linter with auto-fix"
 	@echo "  make format     - Run ruff formatter"
 	@echo "  make ty         - Run ty type checker (fast, Rust-based)"
-	@echo "  make docs       - Build documentation site (requires bengal)"
-	@echo "  make docs-serve - Start dev server for docs (requires bengal)"
+	@echo "  make docs       - Build documentation site (see docs/architecture-guide.md)"
+	@echo "  make docs-serve - Start dev server for docs (see docs/architecture-guide.md)"
 	@echo "  make build      - Build distribution packages"
 	@echo "  make publish    - Publish to PyPI (uses .env for token)"
 	@echo "  make release    - Build and publish in one step"
@@ -46,8 +46,8 @@ install:
 	@bash -c 'source "$(VENV_DIR)/bin/activate" && uv sync --active --group dev --frozen'
 
 install-docs:
-	@echo "Installing docs dependencies (Bengal from local path)..."
-	uv sync --group docs
+	@echo "Installing docs dependencies (Furatena checkout in .publisher)..."
+	uv sync --project .publisher --python 3.14t --locked --no-dev
 
 test:
 	uv run pytest
@@ -77,11 +77,11 @@ ty:
 
 docs: install-docs
 	@echo "Building documentation site..."
-	cd site && uv run bengal build
+	PYTHON_GIL=0 .publisher/.venv/bin/fura --app-root site export --fresh
 
 docs-serve: install-docs
 	@echo "Starting documentation dev server..."
-	cd site && uv run bengal serve
+	PYTHON_GIL=0 .publisher/.venv/bin/fura --app-root site serve --author
 
 # =============================================================================
 # Build & Release

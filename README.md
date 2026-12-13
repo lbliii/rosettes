@@ -5,74 +5,28 @@
 [![Python 3.14+](https://img.shields.io/badge/python-3.14+-blue.svg)](https://pypi.org/project/rosettes/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-**A Python syntax highlighter and Pygments alternative for secure code highlighting and existing CSS themes.**
+**Keep your code colors when you switch highlighters**
 
-```python
-from rosettes import highlight
+Render a snippet and compare its token classes with the selectors in your Pygments stylesheet.
 
-html = highlight("def hello(): print('world')", "python")
-```
+[Highlight code](https://lbliii.github.io/rosettes/docs/get-started/) · [Style the output](https://lbliii.github.io/rosettes/docs/styling/) · [Architecture](docs/architecture-guide.md)
 
----
-
-## What is Rosettes?
-
-Rosettes is a syntax highlighter for Python 3.14t. Hand-written state machines, O(n)
-guaranteed, zero ReDoS risk. Safe for untrusted input in web apps and APIs.
-
-**Why people pick it:**
-
-- **O(n) guaranteed** — Hand-written state machines, no regex backtracking
-- **Zero ReDoS** — No exploitable patterns, safe for untrusted input
-- **Free-threading native** — All lexer state is local variables, keyword tables are `frozenset`, tokens are immutable. Highlight from any number of threads with zero contention.
-- **Pygments compatible** — Drop-in CSS class compatibility for existing themes
-- **55 languages** — Python, JavaScript, Rust, Go, and 51 more
-
-## Use Rosettes For
-
-- **HTML code highlighting** — Highlight source code for docs, blogs, and web apps
-- **Pygments migration paths** — Keep existing CSS themes with Pygments-compatible classes
-- **Security-sensitive rendering** — Highlight untrusted input without regex backtracking risk
-- **Parallel highlighting** — Process many code blocks across threads with `highlight_many()`
-- **Python-native docs stacks** — Use with Bengal, Patitas, or custom site generators
-
----
-
-## Installation
+**Beta · Python 3.14+**
 
 ```bash
 pip install rosettes
 ```
 
-Requires Python 3.14+
+```python
+from rosettes import highlight
 
----
+print(highlight("def hello(): pass", "python"))
+print(highlight("def hello(): pass", "python", css_class_style="pygments"))
+```
 
-## Quick Start
-
-| Function | Description |
-|----------|-------------|
-| `highlight(code, lang)` | Generate HTML with syntax highlighting |
-| `tokenize(code, lang)` | Get raw tokens for custom processing |
-| `highlight_many(items)` | Parallel highlighting for multiple blocks |
-| `list_languages()` | List all 55 supported languages |
-
----
-
-## Features
-
-| Feature | Description | Docs |
-|---------|-------------|------|
-| **Choosing Rosettes** | When it fits, migration from Pygments, and tradeoffs | [Choosing Rosettes →](https://lbliii.github.io/rosettes/docs/about/comparison/) |
-| **Basic Highlighting** | `highlight()` and `tokenize()` functions | [Highlighting →](https://lbliii.github.io/rosettes/docs/highlighting/) |
-| **Parallel Processing** | `highlight_many()` for multi-core systems | [Parallel →](https://lbliii.github.io/rosettes/docs/highlighting/parallel/) |
-| **Line Highlighting** | Highlight specific lines, add line numbers | [Lines →](https://lbliii.github.io/rosettes/docs/highlighting/line-highlighting/) |
-| **CSS Styling** | Semantic or Pygments-compatible classes | [Styling →](https://lbliii.github.io/rosettes/docs/styling/) |
-| **Custom Formatters** | Build terminal, LaTeX, or custom output | [Extending →](https://lbliii.github.io/rosettes/docs/extending/) |
-
-📚 **Full documentation**: [lbliii.github.io/rosettes](https://lbliii.github.io/rosettes/)
-
----
+Look for the token around `def`. The default formatter emits
+`syntax-declaration`. The Pygments option emits `kd`. Compare the emitted classes against your theme on one
+page before replacing your current formatter. [Choose a style](https://lbliii.github.io/rosettes/docs/styling/).
 
 ## Usage
 
@@ -278,24 +232,6 @@ pytest
 ```bash
 python benchmarks/benchmark_parallel.py
 ```
-
----
-
-## The Bengal Ecosystem
-
-A structured reactive stack — every layer written in pure Python for 3.14t free-threading.
-
-| | | | |
-|--:|---|---|---|
-| **ᓚᘏᗢ** | [Bengal](https://github.com/lbliii/bengal) | Static site generator | [Docs](https://lbliii.github.io/bengal/) |
-| **∿∿** | [Purr](https://github.com/lbliii/purr) | Content runtime | — |
-| **⌁⌁** | [Chirp](https://github.com/lbliii/chirp) | Web framework | [Docs](https://lbliii.github.io/chirp/) |
-| **=^..^=** | [Pounce](https://github.com/lbliii/pounce) | ASGI server | [Docs](https://lbliii.github.io/pounce/) |
-| **)彡** | [Kida](https://github.com/lbliii/kida) | Template engine | [Docs](https://lbliii.github.io/kida/) |
-| **ฅᨐฅ** | [Patitas](https://github.com/lbliii/patitas) | Markdown parser | [Docs](https://lbliii.github.io/patitas/) |
-| **⌾⌾⌾** | **Rosettes** | Syntax highlighter ← You are here | [Docs](https://lbliii.github.io/rosettes/) |
-
-Python-native. Free-threading ready. No npm required.
 
 ---
 
