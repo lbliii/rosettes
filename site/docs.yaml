@@ -1,0 +1,51 @@
+presentation:
+  layout: docs
+  skin: lagoon
+  trusted_capabilities:
+  - scripts
+site:
+  name: Rosettes
+  tagline: Syntax highlighting in Python
+  description: Render a snippet and compare its token classes with the selectors in
+    your Pygments stylesheet.
+  mark: R
+  home:
+    cta_primary:
+      label: Highlight code
+      href: /docs/get-started/
+    cta_secondary:
+      label: Style the output
+      href: /docs/styling/
+  navigation:
+    documentation:
+      menu_label: Documentation
+      dropdown_href: /docs/
+      overview:
+        href: /docs/
+        kicker: Explore
+        title: Rosettes
+        blurb: Render a snippet and compare its token classes with the selectors in
+          your Pygments stylesheet.
+      links:
+      - href: /docs/get-started/
+        label: Highlight code
+        blurb: Syntax highlighting in Python
+        icon: book-open
+      - href: /docs/styling/
+        label: Style the output
+        blurb: Rosettes documentation
+        icon: code
+    develop:
+      menu_label: Tools
+      dropdown_href: /develop/
+      overview:
+        href: /develop/
+        kicker: Rosettes
+        title: Documentation tools
+        blurb: Explore the catalog and machine-readable reference.
+      links:
+      - href: /develop/
+        label: Catalog and exports
+        blurb: Find Markdown, search and agent resources.
+        icon: code
+mounts: mounts.yaml
