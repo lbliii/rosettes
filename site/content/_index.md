@@ -23,6 +23,8 @@ page before replacing your current formatter. [Choose a style](/docs/styling/).
 
 ## Continue
 
+- [Product overview](/product/)
+- [Use cases](/use-cases/)
 - [Highlight code](/docs/get-started/)
 - [Style the output](/docs/styling/)
 - [Browse the documentation](/docs/)
