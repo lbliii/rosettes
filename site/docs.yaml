@@ -1,5 +1,6 @@
 presentation:
   layout: docs
+  overrides: [engraving]
   skin: lagoon
   trusted_capabilities:
   - scripts

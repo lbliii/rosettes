@@ -1,0 +1,58 @@
+{% extends "layouts/showcase.html" %}
+{% block story %}
+  <section class="proof">
+    <div class="type">
+      <div class="kicker"><i></i>Syntax highlighting for Python</div>
+      <h1>Rosettes</h1>
+      <h2>New highlighter.<br><em>Same colors.</em></h2>
+      <p>Highlight code in Python. Keep your Pygments stylesheet or build a palette around descriptive token names.</p>
+      <div class="row">
+        <a class="cta" href="/docs/get-started/">Highlight code {% include "partials/arrow.html" %}</a>
+        <a class="under" href="/product/tokens/">Inspect tokens</a>
+      </div>
+    </div>
+    <figure>
+      <div class="plate">
+        <div class="engraving-plate">
+          <img src="/docs-presentation/engraving/branding/vermilion.webp" width="1200" height="1200" alt="Vermilion engraving" fetchpriority="high">
+          <img src="/docs-presentation/engraving/branding/marine.webp" width="1200" height="1200" alt="Marine engraving" loading="lazy">
+          <img src="/docs-presentation/engraving/branding/orchid.webp" width="1200" height="1200" alt="Orchid engraving" loading="lazy">
+        </div><b>+</b><b>+</b><b>+</b><b>+</b>
+      </div>
+      <figcaption><span id="inkname" aria-live="polite"><span>PL. 01 / Vermilion</span><span>PL. 02 / Marine</span><span>PL. 03 / Orchid</span></span>
+        <div class="choices inks" role="radiogroup" aria-label="Print palette">
+          <label><input type="radio" class="sr" name="inks" value="0" checked><span class="chips ink0"><i></i><i></i><i></i></span><span class="sr">Vermilion</span>
+          </label>
+          <label><input type="radio" class="sr" name="inks" value="1"><span class="chips ink1"><i></i><i></i><i></i></span><span class="sr">Marine</span>
+          </label>
+          <label><input type="radio" class="sr" name="inks" value="2"><span class="chips ink2"><i></i><i></i><i></i></span><span class="sr">Orchid</span>
+          </label>
+        </div>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="press">
+    <div><span class="kicker">The specimen</span>
+      <h2>Same ink, different selectors.</h2>
+    </div>
+    <div class="set">
+      <pre><b>def</b> <i>greet</i>(<i>name</i>):
+    <b>return</b> <u>"Hello"</u></pre>
+      <div class="choices selector" role="radiogroup" aria-label="Class style">
+        <label><input type="radio" class="sr" name="selector" value="0" checked>Rosettes</label>
+        <label><input type="radio" class="sr" name="selector" value="1">Pygments</label>
+      </div><code id="printout" aria-live="polite"><span>.syntax-declaration → def<br>.syntax-string → "Hello"</span><span>.kd → def<br>.s → "Hello"</span></code>
+    </div>
+  </section>
+  <nav class="next" aria-label="Product guides and use cases">
+    <a href="/product/tokens/">Token classes ↗</a>
+    <a href="/product/formatters/">Output formats ↗</a>
+    <a href="/use-cases/pygments/">Migrate a Pygments theme ↗</a>
+    <a href="/use-cases/tutorials/">Explain a code change ↗</a>
+    <a href="/use-cases/terminal/">Preview code in a CLI ↗</a>
+  </nav>
+  <section class="body start">
+    <h2>Run it locally</h2>
+    {{ node | doc_body | boost_doc_links }}
+  </section>
+{% end %}
