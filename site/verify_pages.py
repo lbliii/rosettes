@@ -108,6 +108,11 @@ def verify_product_pages() -> None:
         asset = public / pack / name
         if f"{prefix}{pack}{name}" not in home or not asset.is_file() or not asset.stat().st_size:
             raise ValueError(f"Missing engraving asset or link for {name}")
+    # The content-only check cannot resolve modules generated during export.
+    api = (public / "api/index.html").read_text()
+    for module in ("rosettes/", "rosettes/formatters/", "rosettes/lexers/", "rosettes/themes/"):
+        if f'href="./{module}"' not in api or not (public / "api" / module / "index.html").is_file():
+            raise ValueError(f"Missing module link or destination for {module}")
     entries = json.loads((public / "search.json").read_text())["entries"]
     indexed = {urlsplit(entry["url"]).path for entry in entries}
     for section in ("product", "use-cases"):

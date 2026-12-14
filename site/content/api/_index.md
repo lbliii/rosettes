@@ -33,10 +33,10 @@ Browse the complete API with docstrings, type annotations, and source links.
 
 | Module | Description |
 |--------|-------------|
-| `rosettes` | Main package — `highlight()`, `tokenize()`, `highlight_many()` |
-| `rosettes.formatters` | HTML formatter implementation |
-| `rosettes.lexers` | Language lexer state machines |
-| `rosettes.themes` | Theme and palette definitions |
+| [`rosettes`](./rosettes/) | Main package — `highlight()`, `tokenize()`, `highlight_many()` |
+| [`rosettes.formatters`](./rosettes/formatters/) | HTML formatter implementation |
+| [`rosettes.lexers`](./rosettes/lexers/) | Language lexer state machines |
+| [`rosettes.themes`](./rosettes/themes/) | Theme and palette definitions |
 
 ## See Also
 
