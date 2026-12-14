@@ -23,4 +23,4 @@ print(preview)
 
 Write `source` to disk. ANSI escape sequences belong in the terminal. If another command reads your output through a pipe, give it the unformatted version.
 
-[Use the terminal formatter →](/docs/formatters/terminal/)
+[Use the terminal formatter](/docs/formatters/terminal/)

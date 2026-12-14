@@ -24,4 +24,4 @@ print(console)
 
 Inspect `page` in a browser with a matching stylesheet. Check `console` in a terminal that supports ANSI colors. If you save the output to a file, decide whether the reader needs color codes or plain source.
 
-[Choose a formatter →](/docs/formatters/)
+[Choose a formatter](/docs/formatters/)
