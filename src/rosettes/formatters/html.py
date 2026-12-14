@@ -32,7 +32,7 @@ advanced features when needed:
 1. Fast path when no line highlighting needed
 2. Pre-computed escape table (C-level `str.translate`)
 3. Pre-built span templates (avoid f-string in loop)
-4. Direct token type value access (StrEnum)
+4. Single lookup per token, including in hybrid mode
 5. Streaming output (generator, no intermediate list)
 
 Benchmarks (100-line Python file):
@@ -65,8 +65,10 @@ html = "".join(formatter.format(tokens))
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
+from functools import cache
+from types import MappingProxyType
 from typing import Literal
 
 from rosettes._config import FormatConfig, HighlightConfig
@@ -121,27 +123,44 @@ _SEMANTIC_CLASS: dict[SyntaxRole, str] = {
 _SPAN_CLOSE = "</span>"
 
 
-def _build_semantic_spans(prefix: str = "") -> dict[SyntaxRole, str]:
-    """Build semantic span open tags from class names, with optional prefix."""
-    return {
-        role: f'<span class="{prefix}{class_name}">'
-        for role, class_name in _SEMANTIC_CLASS.items()
-        if class_name
+def _span_open(token_type: TokenType, style: CssClassStyle, prefix: str) -> str | None:
+    """Resolve a token's opening tag, including both classes in hybrid mode."""
+    if token_type in _NO_SPAN_TYPES:
+        return None
+    if style not in ("semantic", "semantic-hybrid"):
+        return f'<span class="{prefix}{token_type.value}">'
+
+    role = ROLE_MAPPING.get(token_type, SyntaxRole.TEXT)
+    role_class = _SEMANTIC_CLASS.get(role)
+    if style == "semantic-hybrid":
+        token_class = _TOKEN_TYPE_CLASS[token_type]
+        classes = f"{prefix}{token_class}"
+        if role_class:
+            classes = f"{prefix}{role_class} {classes}"
+        return f'<span class="{classes}">'
+    return f'<span class="{prefix}{role_class}">' if role_class else None
+
+
+# All workers share these read-only lookups. No code or user prefixes are retained.
+_STYLES: tuple[CssClassStyle, ...] = ("semantic", "semantic-hybrid", "pygments")
+_SPANS = MappingProxyType(
+    {
+        style: MappingProxyType({tt: _span_open(tt, style, "") for tt in TokenType})
+        for style in _STYLES
     }
+)
 
 
-def _build_pygments_spans(prefix: str = "") -> dict[str, str]:
-    """Build Pygments span open tags from token types, with optional prefix."""
-    return {
-        tt.value: f'<span class="{prefix}{tt.value}">'
-        for tt in TokenType
-        if tt not in _NO_SPAN_TYPES
-    }
+def _span_lookup(style: CssClassStyle, prefix: str) -> Callable[[TokenType], str | None]:
+    if not prefix:
+        return _SPANS.get(style, _SPANS["pygments"]).get
 
+    # A prefix belongs to one render. Build tags only for the types encountered.
+    @cache
+    def prefixed(token_type: TokenType) -> str | None:
+        return _span_open(token_type, style, prefix)
 
-# Pre-build default (no-prefix) span templates
-_SPAN_OPEN: dict[str, str] = _build_pygments_spans()
-_SEMANTIC_SPAN_OPEN: dict[SyntaxRole, str] = _build_semantic_spans()
+    return prefixed
 
 
 @dataclass(frozen=True, slots=True)
@@ -212,13 +231,8 @@ class HtmlFormatter:
         if config is None:
             config = FormatConfig()
 
-        is_semantic = self.css_class_style == "semantic"
-        is_semantic_hybrid = self.css_class_style == "semantic-hybrid"
-
-        # Cache lookups
-        no_span = _NO_SPAN_TYPES
+        span_open = _span_lookup(self.css_class_style, config.class_prefix)
         escape = escape_html
-        prefix = config.class_prefix
         container = config.css_class if config.css_class else self.container_class
 
         span_close = _SPAN_CLOSE
@@ -230,82 +244,18 @@ class HtmlFormatter:
             )
             yield f'<div class="{container}"{data_lang_attr}><pre><code>'
 
-        # Hot path - format each token
-        if is_semantic_hybrid:
-            for token_type, value in tokens:
-                if token_type in no_span:
-                    yield escape(value)
-                else:
-                    role = ROLE_MAPPING.get(token_type, SyntaxRole.TEXT)
-                    role_class = _SEMANTIC_CLASS.get(role)
-                    token_type_class = _TOKEN_TYPE_CLASS.get(token_type)
-                    if token_type_class:
-                        parts = [f"{prefix}{token_type_class}"]
-                        if role_class:
-                            parts.insert(0, f"{prefix}{role_class}")
-                        class_attr = " ".join(parts)
-                        yield f'<span class="{class_attr}">'
-                        yield escape(value)
-                        yield span_close
-                    else:
-                        yield escape(value)
-        elif is_semantic:
-            semantic_span_open: dict[SyntaxRole, str] = (
-                _build_semantic_spans(prefix) if prefix else _SEMANTIC_SPAN_OPEN
-            )
-            for token_type, value in tokens:
-                if token_type in no_span:
-                    yield escape(value)
-                else:
-                    role = ROLE_MAPPING.get(token_type, SyntaxRole.TEXT)
-                    template = semantic_span_open.get(role)
-                    if template:
-                        yield template
-                        yield escape(value)
-                        yield span_close
-                    else:
-                        yield escape(value)
-        else:
-            pygments_span_open: dict[str, str] = (
-                _build_pygments_spans(prefix) if prefix else _SPAN_OPEN
-            )
-            for token_type, value in tokens:
-                if token_type in no_span:
-                    yield escape(value)
-                else:
-                    tv = token_type.value
-                    template = pygments_span_open.get(tv)
-                    if template:
-                        yield template
-                        yield escape(value)
-                        yield span_close
-                    else:
-                        yield escape(value)
+        for token_type, value in tokens:
+            template = span_open(token_type)
+            if template:
+                yield template
+                yield escape(value)
+                yield span_close
+            else:
+                yield escape(value)
 
         # Closing tags
         if config.wrap_code:
             yield "</code></pre></div>"
-
-    def _resolve_span_table(
-        self,
-        prefix: str,
-    ) -> tuple[dict[SyntaxRole, str] | None, dict[str, str] | None]:
-        """Resolve the correct span lookup table for the current CSS class style.
-
-        Returns a (semantic, pygments) tuple. For semantic-hybrid, semantic is None
-        (handled dynamically in _format_with_hl_lines).
-        """
-        if self.css_class_style == "semantic":
-            return (
-                _build_semantic_spans(prefix) if prefix else _SEMANTIC_SPAN_OPEN,
-                None,
-            )
-        if self.css_class_style == "semantic-hybrid":
-            return (None, None)  # Handled dynamically
-        return (
-            None,
-            _build_pygments_spans(prefix) if prefix else _SPAN_OPEN,
-        )
 
     def format(
         self,
@@ -340,21 +290,13 @@ class HtmlFormatter:
         and token formatting. Called only when hl_lines is non-empty.
         """
         hl_lines = self.config.hl_lines
-        is_semantic = self.css_class_style == "semantic"
-        is_semantic_hybrid = self.css_class_style == "semantic-hybrid"
-        prefix = config.class_prefix
+        span_open = _span_lookup(self.css_class_style, config.class_prefix)
         container = config.css_class if config.css_class else self.container_class
 
         # Cache hot-path lookups
-        no_span = _NO_SPAN_TYPES
         escape = escape_html
         hl_span_open = f'<span class="{self.config.hl_line_class}">'
         span_close = _SPAN_CLOSE
-
-        # Resolve span lookup tables
-        semantic_span_open, pygments_span_open = self._resolve_span_table(
-            config.class_prefix,
-        )
 
         if config.wrap_code:
             data_lang_attr = (
@@ -381,37 +323,13 @@ class HtmlFormatter:
 
             # Format token
             escaped = escape(token.value)
-            if token.type in no_span:
+            template = span_open(token.type)
+            if template:
+                yield template
                 yield escaped
-            elif is_semantic_hybrid:
-                role = ROLE_MAPPING.get(token.type, SyntaxRole.TEXT)
-                role_class = _SEMANTIC_CLASS.get(role)
-                token_type_class = _TOKEN_TYPE_CLASS.get(token.type)
-                if token_type_class:
-                    parts = [f"{prefix}{token_type_class}"]
-                    if role_class:
-                        parts.insert(0, f"{prefix}{role_class}")
-                    class_attr = " ".join(parts)
-                    yield f'<span class="{class_attr}">'
-                    yield escaped
-                    yield span_close
-                else:
-                    yield escaped
+                yield span_close
             else:
-                if is_semantic and semantic_span_open is not None:
-                    role = ROLE_MAPPING.get(token.type, SyntaxRole.TEXT)
-                    template = semantic_span_open.get(role)
-                elif pygments_span_open is not None:
-                    template = pygments_span_open.get(token.type.value)
-                else:
-                    template = None
-
-                if template:
-                    yield template
-                    yield escaped
-                    yield span_close
-                else:
-                    yield escaped
+                yield escaped
 
             # Track embedded newlines
             value = token.value
