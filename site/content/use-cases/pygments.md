@@ -25,4 +25,4 @@ Look for the `highlight` wrapper and the `kd` token on `def`. Inspect the matchi
 
 If the wrapper matches but a color differs, inspect the [token types](/docs/reference/token-types/) before changing your global CSS.
 
-[Read the migration guide →](/docs/tutorials/migrate-from-pygments/)
+[Read the migration guide](/docs/tutorials/migrate-from-pygments/)

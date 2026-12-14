@@ -1,8 +1,64 @@
-/* Product surfaces opt in. Articles and the search dialog inherit Lagoon. */
-#page-root .engraving {
+/* Shared identity for the site, search and the Lagoon reader. */
+body.fura-root[data-fura-presentation] {
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: "SFMono-Regular", Menlo, Consolas, monospace;
   --book: Georgia, "Times New Roman", serif;
+  --head: "Baskerville", "Times New Roman", serif;
+  --ink: light-dark(#191518, #fff5df);
+  --bg: light-dark(#f7f3e9, #231d21);
+  --accent: light-dark(#b32615, #ffa78d);
+  --heading-weight: 400;
+  --paper: var(--bg);
+  --top: var(--bg);
+  --card: color-mix(in srgb, var(--bg), light-dark(white, black) 35%);
+  --quiet: color-mix(in srgb, var(--ink) 76%, var(--bg));
+  --hair: color-mix(in srgb, var(--ink) 22%, var(--bg));
+  --fine: var(--hair);
+  --muted: var(--quiet);
+  --jade: var(--accent);
+  --gold: var(--accent);
+  --selection: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  --wash: var(--selection);
+  --interface: var(--sans);
+  --code: #251e21;
+  --vignette: linear-gradient(118deg, var(--bg), var(--selection));
+}
+#page-root .site-chrome.engraving {
+  min-height: 0;
+  overflow: visible;
+}
+#page-root .site-chrome footer {
+  padding-block: 24px;
+}
+#page-root .lagoon-bar .site-chrome header {
+  height: 68px;
+  margin-inline: 0;
+  padding-inline: max(5vw, (100vw - 1160px) / 2);
+  border-bottom: 1px solid var(--hair);
+}
+#page-root .lagoon-bar .site-chrome .logo {
+  color: var(--ink);
+}
+#page-root .lagoon-bar .site-chrome .logo svg {
+  background: transparent;
+}
+#page-root:has(.lagoon-bar) {
+  --bar-height: 68px;
+  background: var(--bg);
+  color: var(--ink);
+}
+@media (max-width: 720px) {
+  #page-root .lagoon-bar .site-chrome header {
+    height: auto;
+    padding-block: 12px;
+    row-gap: 10px;
+  }
+  #page-root:has(.lagoon-bar) {
+    --bar-height: 94px;
+  }
+}
+
+#page-root .engraving {
   font: 400 16px/normal var(--sans);
   text-align: left;
   -webkit-font-smoothing: antialiased;
@@ -211,11 +267,7 @@
     gap: 8px;
   }
   & {
-    --bg: #f7f3e9;
-    --ink: #191518;
-    --accent: #b32615;
     --other: #782678;
-    --head: "Baskerville", "Times New Roman", serif;
   }
   &:has([name="inks"][value="1"]:checked) {
     --accent: #214498;
@@ -407,9 +459,6 @@
   }
   & .type h1 {
     letter-spacing: -0.068em;
-  }
-  &.inner {
-    min-height: 100vh;
   }
   &.inner article {
     padding: 0 var(--g);
@@ -1021,9 +1070,6 @@ html:is([data-theme="dark"], [data-theme="oled"]) #page-root .engraving .switch 
   }
 }
 html:is([data-theme="dark"], [data-theme="oled"]) #page-root .engraving {
-  --ink: #fff5df;
-  --bg: #231d21;
-  --accent: #ffa78d;
   --other: #efbaff;
   & .engraving-plate img {
     border-radius: 50%;

@@ -25,4 +25,4 @@ print(html)
 
 Line numbers start at one. Inspect the markup for `hll` on the second line. Pair the visual emphasis with the instruction “Change the greeting in the assignment to `message`” so the step still works without color.
 
-[Highlight specific lines →](/docs/highlighting/line-highlighting/)
+[Highlight specific lines](/docs/highlighting/line-highlighting/)

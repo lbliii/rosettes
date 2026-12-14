@@ -31,4 +31,4 @@ Look for `<span class="syntax-declaration">def</span>`. Your stylesheet can targ
 
 Render the block against your actual page background. Check the contrast in both themes before applying the same rule to every code block.
 
-[Explore CSS classes →](/docs/styling/css-classes/)
+[Explore CSS classes](/docs/styling/css-classes/)
