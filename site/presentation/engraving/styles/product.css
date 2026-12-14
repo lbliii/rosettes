@@ -230,13 +230,13 @@ body.fura-root[data-fura-presentation] {
     width: fit-content;
   }
   & .cta {
-    background: var(--ink);
-    color: var(--bg);
+    background: var(--kit-button, var(--ink));
+    color: var(--kit-label, var(--bg));
     padding: 16px 24px;
   }
   & .cta:hover {
-    text-decoration: none;
-    filter: brightness(1.12);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
   & .under {
     text-underline-offset: 6px;
@@ -327,7 +327,7 @@ body.fura-root[data-fura-presentation] {
     border-radius: 40px;
   }
   & .cta:hover {
-    background: var(--accent);
+    background: var(--kit-button, var(--accent));
   }
   & .proof figure {
     align-self: center;
@@ -1085,7 +1085,7 @@ html:is([data-theme="dark"], [data-theme="oled"]) #page-root .engraving {
     color: #91eaca;
   }
   & .cta:hover {
-    color: #231d21;
+    color: var(--kit-label, #231d21);
   }
 }
 #page-root .engraving figcaption {
