@@ -20,7 +20,8 @@ body.fura-root[data-fura-presentation] {
   --selection: color-mix(in srgb, var(--accent) 14%, var(--bg));
   --wash: var(--selection);
   --interface: var(--sans);
-  --code: #251e21;
+  --reader-code-bg: color-mix(in srgb, var(--bg) 95%, var(--ink));
+  --reader-literal: light-dark(#663572, #e6bcef);
   --vignette: linear-gradient(118deg, var(--bg), var(--selection));
 }
 #page-root .site-chrome.engraving {
@@ -267,15 +268,15 @@ body.fura-root[data-fura-presentation] {
     gap: 8px;
   }
   & {
-    --other: #782678;
+    --other: light-dark(#782678, #efbaff);
   }
   &:has([name="inks"][value="1"]:checked) {
-    --accent: #214498;
-    --other: #046352;
+    --accent: light-dark(#214498, #aecaff);
+    --other: light-dark(#046352, #88dfd1);
   }
   &:has([name="inks"][value="2"]:checked) {
-    --accent: #861b86;
-    --other: #ad351b;
+    --accent: light-dark(#861b86, #efbaff);
+    --other: light-dark(#ad351b, #ffa78d);
   }
   & header {
     border-bottom: 1.3px solid;
@@ -434,7 +435,7 @@ body.fura-root[data-fura-presentation] {
   }
   & .set pre u {
     text-decoration: none;
-    color: #11634c;
+    color: light-dark(#11634c, #a8d7cb);
   }
   & .selector {
     margin-bottom: 24px;
@@ -575,20 +576,6 @@ body.fura-root[data-fura-presentation] {
   }
   & .body h2 {
     font-weight: 400;
-  }
-  & .body pre {
-    background: #ede7d9;
-    color: #38243a;
-    border-left: 4px solid var(--accent);
-  }
-  & .body pre * {
-    color: inherit;
-  }
-  & .body pre :is(.syntax-declaration, .syntax-control) {
-    color: var(--accent);
-  }
-  & .body .syntax-string {
-    color: #11634c;
   }
   & .choices label:hover {
     box-shadow: 0 0 0 1px currentColor;
@@ -995,22 +982,10 @@ html:is([data-theme="dark"], [data-theme="oled"]) #page-root .engraving .switch 
     }
   }
 }
-/* Keep syntax colors legible against the example's own paper in either reader mode. */
+/* The shared reader owns the code surface and syntax roles. */
 #page-root .engraving {
   & .body .rosettes pre {
     padding-top: 20px;
-  }
-  & .body .rosettes pre code span {
-    color: inherit;
-  }
-  & .body .rosettes pre code :is(.syntax-keyword, .syntax-control, .syntax-declaration, .syntax-tag) {
-    color: var(--key-ink, #ffafa1);
-  }
-  & .body .rosettes pre code :is(.syntax-string, .syntax-literal) {
-    color: var(--literal-ink, #ffdf90);
-  }
-  & .body .rosettes pre code :is(.syntax-comment, .syntax-docstring) {
-    color: var(--note-ink, #b7cfc6);
   }
   & .body .code-block-wrapper {
     border-radius: 3px;
@@ -1038,6 +1013,7 @@ html:is([data-theme="dark"], [data-theme="oled"]) #page-root .engraving .switch 
 }
 #page-root .engraving {
   & .engraving-plate img {
+    border-radius: 50%;
     display: block;
     width: 100%;
     height: auto;
@@ -1070,34 +1046,10 @@ html:is([data-theme="dark"], [data-theme="oled"]) #page-root .engraving .switch 
   }
 }
 html:is([data-theme="dark"], [data-theme="oled"]) #page-root .engraving {
-  --other: #efbaff;
-  & .engraving-plate img {
-    border-radius: 50%;
-  }
-  & .set pre u {
-    color: #a8d7cb;
-  }
-  & .body pre {
-    background: #30282b;
-    color: #ffefe5;
-  }
-  & .body .syntax-string {
-    color: #91eaca;
-  }
   & .cta:hover {
     color: var(--kit-label, #231d21);
   }
 }
 #page-root .engraving figcaption {
   color: var(--ink);
-}
-#page-root .engraving {
-  --key-ink: #831941;
-  --literal-ink: #126052;
-  --note-ink: #54445a;
-}
-html:is([data-theme="dark"], [data-theme="oled"]) #page-root .engraving {
-  --key-ink: #ffafa1;
-  --literal-ink: #99dfcf;
-  --note-ink: #cebbc7;
 }
