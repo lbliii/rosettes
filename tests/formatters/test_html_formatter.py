@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from rosettes import Token, TokenType, highlight
-from rosettes._config import FormatConfig
+from rosettes._config import FormatConfig, HighlightConfig
 from rosettes.formatters import HtmlFormatter
 
 
@@ -45,6 +45,40 @@ class TestHtmlFormatterBasics:
         assert "syntax-name-builtin" in html
         assert "syntax-variable" in html
         assert "syntax-name" in html
+
+    def test_hybrid_prefix_is_local_to_each_stream(self) -> None:
+        """Two streams from one formatter can interleave without sharing prefixes."""
+        formatter = HtmlFormatter(css_class_style="semantic-hybrid")
+        tokens = [(TokenType.NAME_BUILTIN, "print"), (TokenType.GENERIC, "<&")]
+        left = formatter.format_fast(iter(tokens), FormatConfig(class_prefix="a-", wrap_code=False))
+        right = formatter.format_fast(
+            iter(tokens), FormatConfig(class_prefix="b-", wrap_code=False)
+        )
+        assert next(left) == '<span class="a-syntax-function a-syntax-name-builtin">'
+        assert next(right) == '<span class="b-syntax-function b-syntax-name-builtin">'
+        for stream, prefix in ((left, "a-"), (right, "b-")):
+            assert list(stream) == [
+                "print",
+                "</span>",
+                f'<span class="{prefix}syntax-generic">',
+                "&lt;&amp;",
+                "</span>",
+            ]
+
+    def test_hybrid_highlighted_line_preserves_span_chunks(self) -> None:
+        formatter = HtmlFormatter(
+            config=HighlightConfig(hl_lines=frozenset({1})),
+            css_class_style="semantic-hybrid",
+        )
+        tokens = [Token(TokenType.STRING, "abc"), Token(TokenType.WHITESPACE, " ")]
+        assert list(formatter.format(iter(tokens), FormatConfig(wrap_code=False))) == [
+            '<span class="hll">',
+            '<span class="syntax-string syntax-string">',
+            "abc",
+            "</span>",
+            " ",
+            "</span>",
+        ]
 
     def test_wrapper_class_semantic_hybrid(self) -> None:
         """semantic-hybrid mode should use 'rosettes' wrapper class."""
