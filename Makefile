@@ -16,7 +16,7 @@ help:
 	@echo "Available commands:"
 	@echo "  make setup      - Create virtual environment with Python $(PYTHON_VERSION)"
 	@echo "  make install    - Install dependencies in development mode"
-	@echo "  make install-docs - Install docs dependencies (Furatena checkout in .publisher)"
+	@echo "  make install-docs - Install docs dependencies (site/publisher.txt)"
 	@echo "  make test       - Run the test suite"
 	@echo "  make test-cov   - Run tests with coverage report"
 	@echo "  make bench      - Run benchmarks"
@@ -46,8 +46,10 @@ install:
 	@bash -c 'source "$(VENV_DIR)/bin/activate" && uv sync --active --group dev --frozen'
 
 install-docs:
-	@echo "Installing docs dependencies (Furatena checkout in .publisher)..."
-	uv sync --project .publisher --python 3.14t --locked --no-dev
+	@echo "Installing docs dependencies (site/publisher.txt)..."
+	test -x .publisher/.venv/bin/python || uv venv --python 3.14t .publisher/.venv
+	uv pip install --python .publisher/.venv/bin/python -r site/publisher.txt
+	uv pip check --python .publisher/.venv/bin/python
 
 test:
 	uv run pytest
