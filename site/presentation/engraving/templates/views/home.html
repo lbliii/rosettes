@@ -11,21 +11,21 @@
         <a class="under" href="/product/tokens/">Inspect tokens</a>
       </div>
     </div>
-    <figure>
+    <figure data-plume-timeline="fura-press">
       <div class="plate">
-        <div class="engraving-plate">
+        <div class="engraving-plate" data-plume-track="print">
           <img src="/docs-presentation/engraving/branding/vermilion.webp" width="1200" height="1200" alt="Vermilion engraving" fetchpriority="high">
           <img src="/docs-presentation/engraving/branding/marine.webp" width="1200" height="1200" alt="Marine engraving" loading="lazy">
           <img src="/docs-presentation/engraving/branding/orchid.webp" width="1200" height="1200" alt="Orchid engraving" loading="lazy">
-        </div><b>+</b><b>+</b><b>+</b><b>+</b>
+        </div><b data-plume-track="registration">+</b><b data-plume-track="registration">+</b><b data-plume-track="registration">+</b><b data-plume-track="registration">+</b>
       </div>
-      <figcaption><span id="inkname" aria-live="polite"><span>PL. 01 / Vermilion</span><span>PL. 02 / Marine</span><span>PL. 03 / Orchid</span></span>
+      <figcaption><span id="inkname" data-plume-track="caption" aria-live="polite"><span>PL. 01 / Vermilion</span><span>PL. 02 / Marine</span><span>PL. 03 / Orchid</span></span>
         <div class="choices inks" role="radiogroup" aria-label="Print palette">
-          <label><input type="radio" class="sr" name="inks" value="0" checked><span class="chips ink0"><i></i><i></i><i></i></span><span class="sr">Vermilion</span>
+          <label><input type="radio" class="sr" name="inks" data-fura-cue value="0" checked><span class="chips ink0"><i></i><i></i><i></i></span><span class="sr">Vermilion</span>
           </label>
-          <label><input type="radio" class="sr" name="inks" value="1"><span class="chips ink1"><i></i><i></i><i></i></span><span class="sr">Marine</span>
+          <label><input type="radio" class="sr" name="inks" data-fura-cue value="1"><span class="chips ink1"><i></i><i></i><i></i></span><span class="sr">Marine</span>
           </label>
-          <label><input type="radio" class="sr" name="inks" value="2"><span class="chips ink2"><i></i><i></i><i></i></span><span class="sr">Orchid</span>
+          <label><input type="radio" class="sr" name="inks" data-fura-cue value="2"><span class="chips ink2"><i></i><i></i><i></i></span><span class="sr">Orchid</span>
           </label>
         </div>
       </figcaption>
@@ -55,4 +55,5 @@
     <h2>Run it locally</h2>
     {{ node | doc_body | boost_doc_links }}
   </section>
+  {% include "runtime/motion.html" %}
 {% end %}
