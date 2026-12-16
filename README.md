@@ -1,240 +1,93 @@
-# ⌾⌾⌾ Rosettes
+# [![Rosettes — syntax highlighting for Python](https://raw.githubusercontent.com/lbliii/rosettes/main/site/brand/assets/readme.webp)](https://lbliii.github.io/rosettes/)
 
 [![PyPI version](https://img.shields.io/pypi/v/rosettes.svg)](https://pypi.org/project/rosettes/)
 [![Build Status](https://github.com/lbliii/rosettes/actions/workflows/tests.yml/badge.svg)](https://github.com/lbliii/rosettes/actions/workflows/tests.yml)
 [![Python 3.14+](https://img.shields.io/badge/python-3.14+-blue.svg)](https://pypi.org/project/rosettes/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-**Keep your code colors when you switch highlighters**
+**Highlight code in Python and keep the stylesheet you already use.**
 
-Render a snippet and compare its token classes with the selectors in your Pygments stylesheet.
+Rosettes turns source code into HTML, terminal output or tokens for a custom renderer.
+Generate HTML when you build your docs and readers get highlighted examples
+even with JavaScript turned off. The package has no runtime dependencies.
 
-[Highlight code](https://lbliii.github.io/rosettes/docs/get-started/) · [Style the output](https://lbliii.github.io/rosettes/docs/styling/) · [Architecture](docs/architecture-guide.md)
+[Patitas](https://github.com/lbliii/patitas/blob/main/src/patitas/highlighting.py)
+uses Rosettes for fenced code blocks when you install `patitas[syntax]`.
+That’s how a Python example in a [Furatena](https://github.com/lbliii/furatena) guide gets its
+syntax colors.
 
-**Beta · Python 3.14+**
+[Try the palettes](https://lbliii.github.io/rosettes/) · [Styling guide](https://lbliii.github.io/rosettes/docs/styling/) · [API reference](https://lbliii.github.io/rosettes/docs/reference/)
 
-```bash
-pip install rosettes
+## Highlight your first snippet
+
+Install on Python 3.14 or later.
+
+```sh
+python -m pip install rosettes
 ```
 
 ```python
 from rosettes import highlight
 
-print(highlight("def hello(): pass", "python"))
-print(highlight("def hello(): pass", "python", css_class_style="pygments"))
+code = "def greet(): pass"
+print(highlight(code, "python"))
+print(highlight(code, "python", css_class_style="pygments"))
 ```
 
-Look for the token around `def`. The default formatter emits
-`syntax-declaration`. The Pygments option emits `kd`. Compare the emitted classes against your theme on one
-page before replacing your current formatter. [Choose a style](https://lbliii.github.io/rosettes/docs/styling/).
+Look for the word `def` in the two outputs.
 
-## Usage
+| Style | Wrapper | Declaration |
+| --- | --- | --- |
+| Default | `.rosettes` | `<span class="syntax-declaration">def</span>` |
+| Pygments | `.highlight` | `<span class="kd">def</span>` |
 
-<details>
-<summary><strong>Basic Highlighting</strong> — Generate HTML from code</summary>
-
-```python
-from rosettes import highlight
-
-# Basic highlighting
-html = highlight("def foo(): pass", "python")
-# <div class="rosettes" data-language="python">...</div>
-
-# With line numbers
-html = highlight(code, "python", show_linenos=True)
-
-# Highlight specific lines
-html = highlight(code, "python", hl_lines={2, 3, 4})
-```
-
-</details>
-
-<details>
-<summary><strong>Parallel Processing</strong> — Speed up multiple blocks</summary>
-
-For 8+ code blocks, use `highlight_many()` for parallel processing:
-
-```python
-from rosettes import highlight_many
-
-blocks = [
-    ("def foo(): pass", "python"),
-    ("const x = 1;", "javascript"),
-    ("fn main() {}", "rust"),
-]
-
-# Highlight in parallel
-results = highlight_many(blocks)
-```
-
-On Python 3.14t with free-threading, this provides 1.5-2x speedup for 50+ blocks.
-
-</details>
-
-<details>
-<summary><strong>Tokenization</strong> — Raw tokens for custom processing</summary>
-
-```python
-from rosettes import tokenize
-
-tokens = tokenize("x = 42", "python")
-for token in tokens:
-    print(f"{token.type.name}: {token.value!r}")
-# NAME: 'x'
-# WHITESPACE: ' '
-# OPERATOR: '='
-# WHITESPACE: ' '
-# NUMBER_INTEGER: '42'
-```
-
-</details>
-
-<details>
-<summary><strong>CSS Class Styles</strong> — Semantic or Pygments</summary>
-
-**Semantic (default)** — Readable, self-documenting:
-
-```python
-html = highlight(code, "python")
-# <span class="syntax-keyword">def</span>
-# <span class="syntax-function">hello</span>
-```
+Starting fresh? Add this rule to your page to give declarations their own color.
 
 ```css
-.syntax-keyword { color: #ff79c6; }
-.syntax-function { color: #50fa7b; }
-.syntax-string { color: #f1fa8c; }
+.rosettes .syntax-declaration {
+  color: #873249;
+  font-weight: bold;
+}
 ```
 
-**Pygments-compatible** — Use existing themes:
+## Switching from Pygments
+
+Choose Rosettes when you want descriptive CSS selectors, a dependency-free
+Python install or a batch API for a site build. If you depend on a particular
+Pygments plugin, check that Rosettes covers the same language and output first.
+
+Try one real page with `css_class_style="pygments"` and your existing CSS.
+The option maps class names. Two lexers can classify the same word differently,
+so compare your declarations, strings and comments in light and dark themes.
+[Check your theme](https://lbliii.github.io/rosettes/docs/styling/pygments-themes/).
+
+## More ways to use the same lexer
 
 ```python
-html = highlight(code, "python", css_class_style="pygments")
-# <span class="k">def</span>
-# <span class="nf">hello</span>
+from rosettes import highlight, highlight_many, supports_language, tokenize
+
+# Explain a change in a tutorial.
+snippet = "x = 42\nprint(x)"
+html = highlight(snippet, "python", show_linenos=True, hl_lines={2})
+print(highlight(snippet, "python", formatter="terminal"))
+
+# Render the code fences in a document in input order.
+blocks = [(snippet, "python"), ("const x = 42;", "javascript")]
+fragments = highlight_many(blocks)
+
+# Check a language tag and inspect the tokens for a custom renderer.
+if supports_language("python"):
+    for token in tokenize("x = 42", "python"):
+        print(token.type.name, repr(token.value))
 ```
 
-</details>
-
----
-
-## Supported Languages
-
-<details>
-<summary><strong>55 languages</strong> with full syntax support</summary>
-
-| Category | Languages |
-|----------|-----------|
-| **Core** | Python, JavaScript, TypeScript, JSON, YAML, TOML, Bash, HTML, CSS, Diff |
-| **Systems** | C, C++, Rust, Go, Zig |
-| **JVM** | Java, Kotlin, Scala, Groovy, Clojure |
-| **Apple** | Swift |
-| **Scripting** | Ruby, Perl, PHP, Lua, R, PowerShell |
-| **Functional** | Haskell, Elixir |
-| **Data/Query** | SQL, CSV, GraphQL |
-| **Markup** | Markdown, XML |
-| **Config** | INI, Nginx, Dockerfile, Makefile, HCL |
-| **Schema** | Protobuf |
-| **Modern** | Dart, Julia, Nim, Gleam, V |
-| **AI/ML** | Mojo, Triton, CUDA, Stan |
-| **Other** | PKL, CUE, Tree, Kida, Jinja, Plaintext |
-
-</details>
-
----
-
-## Architecture
-
-<details>
-<summary><strong>State Machine Lexers</strong> — O(n) guaranteed</summary>
-
-Every lexer is a hand-written finite state machine:
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    State Machine Lexer                       │
-│                                                              │
-│  ┌─────────┐   char    ┌─────────┐   char    ┌─────────┐   │
-│  │ INITIAL │ ────────► │ STRING  │ ────────► │ ESCAPE  │   │
-│  │ STATE   │           │ STATE   │           │ STATE   │   │
-│  └─────────┘           └─────────┘           └─────────┘   │
-│      │                      │                     │         │
-│      │ emit                 │ emit                │ emit    │
-│      ▼                      ▼                     ▼         │
-│  [Token]               [Token]               [Token]        │
-└─────────────────────────────────────────────────────────────┘
-```
-
-**Key properties:**
-- Single character lookahead (O(n) guaranteed)
-- No backtracking (no ReDoS possible)
-- Immutable state (thread-safe)
-- Local variables only (no shared mutable state)
-
-</details>
-
-<details>
-<summary><strong>Thread Safety</strong> — Free-threading ready</summary>
-
-All public APIs are thread-safe:
-- Lexers use only local variables during tokenization
-- Formatter state is immutable
-- Registry uses `functools.cache` for memoization
-- Module declares itself safe for free-threading (PEP 703)
-
-</details>
-
----
-
-## Performance
-
-On a 10,000-line Python file:
-
-- **Tokenize** — ~12ms
-- **Highlight** — ~18ms
-- **Parallel highlighting** — Run `python benchmarks/benchmark_parallel.py` to see scaling on your machine. Example with 100 code blocks on 8-core:
-
-  ```
-    Threads    Time      Speedup
-    1          0.04s     1.00x
-    2          0.02s     1.61x
-    4          0.02s     2.53x
-    8          0.02s     2.10x
-  ```
-
----
-
-## Documentation
-
-📚 **[lbliii.github.io/rosettes](https://lbliii.github.io/rosettes/)**
-
-| Section | Description |
-|---------|-------------|
-| [Get Started](https://lbliii.github.io/rosettes/docs/get-started/) | Installation and quickstart |
-| [Highlighting](https://lbliii.github.io/rosettes/docs/highlighting/) | Core highlighting APIs |
-| [Styling](https://lbliii.github.io/rosettes/docs/styling/) | CSS classes and themes |
-| [Reference](https://lbliii.github.io/rosettes/docs/reference/) | Complete API documentation |
-| [About](https://lbliii.github.io/rosettes/docs/about/) | Architecture and design |
-
----
+Rosettes uses hand-written state machines to identify tokens. Formatting
+happens separately, so a terminal tool and a documentation site can share
+the same lexer. On free-threaded Python, independent blocks can run in
+parallel. Measure your own workload with the [parallel benchmark](benchmarks/benchmark_parallel.py).
 
 ## Development
 
-```bash
-git clone https://github.com/lbliii/rosettes.git
-cd rosettes
-uv sync --group dev
-pytest
-```
+From a source checkout, run `uv sync --group dev` and `uv run pytest`.
 
-**Run parallel benchmark** (free-threading scaling demo):
-
-```bash
-python benchmarks/benchmark_parallel.py
-```
-
----
-
-## License
-
-MIT License — see [LICENSE](LICENSE) for details.
+[Getting started](https://lbliii.github.io/rosettes/docs/get-started/) · [Formatters](https://lbliii.github.io/rosettes/docs/formatters/) · [Architecture](docs/architecture-guide.md) · [MIT license](LICENSE)
