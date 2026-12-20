@@ -123,7 +123,7 @@ from rosettes.profiling import HighlightAccumulator, get_accumulator, profiled_h
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 __all__ = [
     "FormatConfig",
