@@ -19,6 +19,42 @@ icon: arrow-right
 
 Try one page before switching your whole site. Keep a copy of the original so you can compare colors and line formatting.
 
+## Compare the copied code
+
+A reader copying `a < b` needs the literal less-than sign. Compare the text
+first, then the colors. Run this with Pygments and Rosettes installed.
+
+```python
+from html.parser import HTMLParser
+from pygments import highlight as pygments_html
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import PythonLexer
+from rosettes import highlight
+
+class Text(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+source = 'print("a < b")'
+before = pygments_html(source, PythonLexer(), HtmlFormatter())
+after = highlight(source, "python", css_class_style="pygments")
+for fragment in (before, after):
+    parser = Text()
+    parser.feed(fragment)
+    assert "".join(parser.parts).rstrip("\n") == source
+    assert 'class="highlight"' in fragment
+```
+
+This allows a final newline. Both blocks preserve the sample and use the
+[default Pygments wrapper](https://pygments.org/docs/formatters/#HtmlFormatter),
+but individual tokens can still get different classes. If the sample looks
+plain, [match the stylesheet to the actual spans](https://lbliii.github.io/rosettes/docs/styling/css-classes/#why-python-markdown-code-blocks-have-no-colors).
+If other parts of the published page changed too, [trace the docs build](https://lbliii.github.io/lbliii/python-docs-troubleshooting/).
+
 ## Prerequisites
 
 - Python 3.14+

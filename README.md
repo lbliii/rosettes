@@ -76,6 +76,10 @@ Check one real page in both light and dark themes. Lexers can classify the
 same word differently. Check any languages, plugins and output formats you
 depend on before [migrating](https://lbliii.github.io/rosettes/docs/tutorials/migrate-from-pygments/).
 
+[Compare the copied code with Pygments](https://lbliii.github.io/rosettes/docs/tutorials/migrate-from-pygments/#compare-the-copied-code).
+If [Python-Markdown shows code without colors](https://lbliii.github.io/rosettes/docs/styling/css-classes/#why-python-markdown-code-blocks-have-no-colors), inspect the wrapper and token classes.
+[Trace other problems in the published page](https://lbliii.github.io/lbliii/python-docs-troubleshooting/).
+
 ## More ways to use the same lexer
 
 ```python
