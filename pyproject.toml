@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rosettes"
-version = "0.2.0"
+version = "0.2.1"
 description = "Python syntax highlighter and Pygments alternative for secure code highlighting and existing CSS themes"
 readme = "README.md"
 requires-python = ">=3.14"
