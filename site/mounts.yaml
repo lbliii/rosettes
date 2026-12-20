@@ -1,6 +1,0 @@
-mounts:
-  - id: rosettes
-    label: Rosettes
-    content_root: content
-    default: true
-    extensions: [".md"]
