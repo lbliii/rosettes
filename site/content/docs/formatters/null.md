@@ -34,16 +34,13 @@ print(raw == code)  # True
 
 ## Why use a Null Formatter?
 
-While it may seem counter-intuitive for a syntax highlighter, the Null Formatter is useful for:
-
-1. **Benchmarking**: Measure the performance of lexers alone, excluding the overhead of HTML or ANSI formatting.
-2. **Analysis**: Process code through the tokenization pipeline without generating a styled output.
-3. **Fallback**: Provide a safe fallback when no highlighting is desired but you still want to use the `highlight()` API.
-4. **Integration Testing**: Verify that the tokenization process doesn't lose or alter any characters from the source code.
+Use a round trip to check that tokenization preserves the source.
+For a plain download, keep the original string. The null formatter
+doesn’t HTML-escape it.
 
 ## Performance
 
-The Null Formatter uses the **Fast Path** exclusively, simply joining token values together. It is the fastest possible "formatting" path in Rosettes.
+The timing includes lexing and joining the token values. Compare with HTML to estimate the extra work of adding markup.
 
 ---
 
@@ -51,4 +48,3 @@ The Null Formatter uses the **Fast Path** exclusively, simply joining token valu
 
 - [[docs/formatters/terminal|Terminal Formatter]] — ANSI colors for consoles
 - [[docs/formatters/html|HTML Formatter]] — Optimized HTML output
-

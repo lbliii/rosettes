@@ -20,7 +20,7 @@ icon: info
 
 ### What is Rosettes?
 
-Rosettes is a pure-Python syntax highlighter designed for Python 3.14t's free-threading era. It uses hand-written state machine lexers instead of regex, guaranteeing O(n) performance and eliminating ReDoS vulnerabilities.
+Rosettes turns source code into HTML, ANSI text or tokens. [Try it on a web page](../../get-started/quickstart/).
 
 ### Why "Rosettes"?
 
@@ -36,15 +36,15 @@ Python 3.14 and later. Rosettes is designed for modern Python with free-threadin
 
 ### How many languages are supported?
 
-55 languages including Python, JavaScript, TypeScript, Rust, Go, C, C++, Java, Ruby, PHP, and more.
+[60 languages and formats](../../reference/languages/) in 0.2.0, including Python, JavaScript, TypeScript, Rust, Go, C, C++, Java, Ruby, PHP, and more.
 
 ### Why not 500+ languages like Pygments?
 
-Quality over quantity. Each Rosettes lexer is a hand-written state machine optimized for performance and correctness. Adding a language requires careful implementation, not just regex patterns.
+Each language needs a hand-written lexer. Check the list for your project before switching.
 
 ### Can I request a new language?
 
-Yes! Open an issue on GitHub. Popular languages are prioritized.
+[Open an issue](https://github.com/lbliii/rosettes/issues) with a short example and the language label you use.
 
 ### Does Rosettes support automatic language detection?
 
@@ -56,7 +56,7 @@ No. Rosettes requires explicit language specification. For auto-detection, use f
 
 ### How much faster is Rosettes than Pygments?
 
-2-4x faster for typical code blocks:
+Earlier estimates varied by input size. For a current comparison, [run the benchmark](../performance/) on the same Python build.
 
 | Code Size | Speedup |
 |-----------|---------|
@@ -64,17 +64,17 @@ No. Rosettes requires explicit language specification. For auto-detection, use f
 | Large (~500+ lines) | 3-5x |
 | Parallel (8+ blocks) | Additional gains on 3.14t |
 
-Run `python -m benchmarks.benchmark_vs_pygments` for your hardware.
+Compare single-block times separately from batch processing.
 
 ### What is ReDoS and why should I care?
 
 ReDoS (Regular Expression Denial of Service) occurs when a regex pattern exhibits exponential backtracking on certain inputs. A crafted string can freeze your application for hours.
 
-Rosettes is immune to ReDoS because it doesn't use regex for lexing.
+Rosettes uses state machines to avoid regex backtracking in the lexer. Large inputs still take time and memory.
 
 ### When should I use `highlight_many()`?
 
-For 8 or more code blocks. The thread pool overhead makes it slower for small batches.
+Use it for a collection of code blocks. Rosettes processes fewer than eight sequentially and starts a thread pool for larger batches.
 
 ---
 
@@ -82,22 +82,19 @@ For 8 or more code blocks. The thread pool overhead makes it slower for small ba
 
 ### Can I use my existing Pygments themes?
 
-Yes! Use `css_class_style="pygments"`:
+Try `css_class_style="pygments"` with your existing CSS. [Check the selectors](../../styling/pygments-themes/) on a familiar snippet.
 
 ```python
-html = highlight(code, "python", css_class_style="pygments")
+from rosettes import highlight
+
+html = highlight("def greet(): pass", "python", css_class_style="pygments")
 ```
 
 ### What's the difference between semantic and Pygments classes?
 
-| Style | Example Class | Readable |
-|-------|---------------|----------|
-| Semantic | `.syntax-function` | ✅ Yes |
-| Pygments | `.nf` | ❌ Cryptic |
-
-Semantic classes are self-documenting. Pygments classes are compatible with existing themes.
-
----
+For `def`, semantic mode uses `.rosettes .syntax-declaration`.
+Pygments mode uses `.highlight .kd`. [Hybrid mode](../../styling/css-classes/#hybrid-mode)
+adds token types to the semantic classes.
 
 ## Integration
 
@@ -127,7 +124,7 @@ Yes. All public APIs are thread-safe:
 
 ### Does Rosettes work with Python 3.14t free-threading?
 
-Yes. Rosettes declares itself safe for free-threading via `_Py_mod_gil` (PEP 703). The `highlight_many()` function provides true parallelism on 3.14t.
+Yes. Check that the GIL is disabled before measuring [parallel performance](../thread-safety/).
 
 ---
 
@@ -179,4 +176,3 @@ Open an issue on GitHub with:
 - Rosettes version
 - Minimal reproducing code
 - Expected vs actual output
-

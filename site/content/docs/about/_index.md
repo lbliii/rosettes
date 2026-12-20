@@ -2,7 +2,7 @@
 title: About
 description: Architecture, comparisons, and design philosophy for the Rosettes Python syntax highlighter
 draft: false
-weight: 00
+weight: 60
 lang: en
 type: doc
 cascade:
@@ -21,24 +21,20 @@ icon: info
 
 # About Rosettes
 
-Rosettes is a modern syntax highlighter designed for Python 3.14's free-threading era.
-This section explains why it fits teams that care about safe highlighting,
-predictable performance, and Pygments-compatible output.
+Rosettes started as the syntax highlighter for the Bengal static site generator.
+Its name comes from the markings on a Bengal cat.
 
 ## Core Principles
 
-| Principle | Meaning |
-|-----------|---------|
-| **O(n) guaranteed** | Linear time complexity, no exponential blowup |
-| **Zero ReDoS** | No regex patterns that can be exploited |
-| **Thread-safe by design** | Immutable state, no global mutable data |
-| **Pygments compatible** | Drop-in CSS class compatibility |
+A lexer reads the source and labels each piece of text. A formatter turns
+those tokens into HTML, ANSI text or plain text. You can use the same lexer
+for a page and a command-line preview.
 
 ## Why Rosettes?
 
-Traditional syntax highlighters use regular expressions, which can exhibit exponential worst-case behavior (ReDoS). A carefully crafted input can freeze your application for minutes or hours.
-
-Rosettes eliminates this risk entirely by using hand-written state machine lexers. Every lexer processes input character-by-character with no backtracking, guaranteeing O(n) time complexity.
+The package runs on Python 3.14+ without runtime dependencies. Check your
+[languages](../reference/languages/) and [output formats](../formatters/)
+first. If build time matters, [measure a representative page](./performance/).
 
 ## In This Section
 
@@ -47,4 +43,3 @@ Rosettes eliminates this risk entirely by using hand-written state machine lexer
 :include: pages
 :fields: title, description, icon
 :::
-

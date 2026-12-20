@@ -1,6 +1,6 @@
 ---
 title: API Reference
-description: Complete API documentation with signatures and examples
+description: Signatures and examples for highlighting, tokenizing and choosing a formatter.
 draft: false
 weight: 10
 lang: en
@@ -18,7 +18,7 @@ icon: code
 
 # API Reference
 
-Complete reference for all public functions and classes.
+For the published 0.2.0 API, start with `highlight()` for a string or `tokenize()` for tokens. The [module index](/api/) tracks the source checkout.
 
 ## High-Level Functions
 
@@ -49,29 +49,25 @@ def highlight(
 | `language` | `str` | required | Language name or alias |
 | `formatter` | `str \| Formatter` | `"html"` | Formatter name or instance |
 | `hl_lines` | `set[int] \| None` | `None` | 1-based line numbers to highlight |
-| `show_linenos` | `bool` | `False` | Include line numbers in output |
+| `show_linenos` | `bool` | `False` | Accepted in 0.2.0, no numbers in HTML |
 | `css_class` | `str \| None` | `None` | Container CSS class (HTML only) |
-| `css_class_style` | `str` | `"semantic"` | `"semantic"` or `"pygments"` (HTML only) |
+| `css_class_style` | `str` | `"semantic"` | `"semantic"`, `"semantic-hybrid"` or `"pygments"` (HTML only) |
 | `start` | `int` | `0` | Starting index in source string |
-| `end` | `int \| None` | `None` | Ending index in source string |
+| `end` | `int \| None` | `None` | Exclusive end index in source string |
 
 **Returns:** Formatted string with syntax-highlighted code.
 
-**Raises:** `LookupError` if language or formatter is not supported.
+**Raises** `LookupError` for an unknown language or formatter and `ValueError` for an invalid range.
 
 **Example:**
 
 ```python
 from rosettes import highlight
 
-# HTML output (default)
-html = highlight("def foo(): pass", "python")
-
-# Terminal output
-ansi = highlight("def foo(): pass", "python", formatter="terminal")
-
-# With line highlighting (HTML only)
-html = highlight(code, "python", hl_lines={2, 3}, show_linenos=True)
+code = 'def greet():\n    return "Hello"'
+html = highlight(code, "python")
+ansi = highlight(code, "python", formatter="terminal")
+marked = highlight(code, "python", hl_lines={2})
 ```
 
 ---
@@ -96,11 +92,11 @@ def tokenize(
 | `code` | `str` | required | Source code to tokenize |
 | `language` | `str` | required | Language name or alias |
 | `start` | `int` | `0` | Starting index in source string |
-| `end` | `int \| None` | `None` | Ending index in source string |
+| `end` | `int \| None` | `None` | Exclusive end index in source string |
 
 **Returns:** List of `Token` objects.
 
-**Raises:** `LookupError` if language is not supported.
+**Raises** `LookupError` for an unknown language and `ValueError` for an invalid range.
 
 **Example:**
 
@@ -118,11 +114,11 @@ for token in tokens:
 
 ### `highlight_many()`
 
-Highlight multiple code blocks in parallel.
+Return one result per input block. Batches of fewer than eight run sequentially.
 
 ```python
 def highlight_many(
-    items: Iterable[tuple[str, str]],
+    items: Iterable[tuple[str, str] | HighlightItem],
     *,
     formatter: str | Formatter = "html",
     max_workers: int | None = None,
@@ -134,12 +130,12 @@ def highlight_many(
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `items` | `Iterable[tuple[str, str]]` | required | (code, language) tuples |
+| `items` | `Iterable` | required | (code, language) pairs or `HighlightItem` objects |
 | `formatter` | `str \| Formatter` | `"html"` | Formatter name or instance |
 | `max_workers` | `int \| None` | `min(4, cpu_count)` | Thread count |
 | `css_class_style` | `str` | `"semantic"` | Class style for all blocks (HTML only) |
 
-**Returns:** List of HTML strings in same order as input.
+**Returns:** List of formatted strings in same order as input.
 
 **Example:**
 
@@ -225,8 +221,8 @@ def list_languages() -> list[str]: ...
 from rosettes import list_languages
 
 languages = list_languages()
-print(len(languages))  # 55
-print(languages[:5])   # ['bash', 'c', 'clojure', 'cpp', 'css']
+print(len(languages))  # 60 in 0.2.0
+print(languages[:5])   # ['bash', 'c', 'clojure', 'cpp', 'csharp']
 ```
 
 ---
@@ -358,10 +354,13 @@ Protocol for lexer implementations.
 class Lexer(Protocol):
     name: str
     aliases: tuple[str, ...]
+    filenames: tuple[str, ...]
+    mimetypes: tuple[str, ...]
     
     def tokenize(
         self,
         code: str,
+        config: LexerConfig | None = None,
         start: int = 0,
         end: int | None = None,
     ) -> Iterator[Token]: ...
@@ -371,7 +370,7 @@ class Lexer(Protocol):
         code: str,
         start: int = 0,
         end: int | None = None,
-    ) -> Iterator[Token]: ...
+    ) -> Iterator[tuple[TokenType, str]]: ...
 ```
 
 ---
@@ -399,17 +398,21 @@ class Formatter(Protocol):
 
 ---
 
+The protocol also requires `format_string()` and `format_string_fast()` with the same inputs and a `str` result. See [custom formatters](../../extending/custom-formatter/).
+
 ## Configuration Classes
 
 ### `FormatConfig`
 
-Configuration for HTML output.
+These are the low-level defaults. [Configuration](../configuration/) explains how `highlight()` chooses a wrapper.
 
 ```python
 @dataclass(frozen=True)
 class FormatConfig:
-    css_class: str = "rosettes"
-    data_language: str = ""
+    css_class: str = "highlight"
+    wrap_code: bool = True
+    class_prefix: str = ""
+    data_language: str | None = None
 ```
 
 ### `HighlightConfig`
@@ -421,7 +424,9 @@ Configuration for line highlighting.
 class HighlightConfig:
     hl_lines: frozenset[int] = frozenset()
     show_linenos: bool = False
-    css_class: str = "rosettes"
+    css_class: str = "highlight"
+    lineno_class: str = "lineno"
+    hl_line_class: str = "hll"
 ```
 
 ---
@@ -434,6 +439,5 @@ Current version string.
 
 ```python
 from rosettes import __version__
-print(__version__)  # "0.1.0"
+print(__version__)
 ```
-

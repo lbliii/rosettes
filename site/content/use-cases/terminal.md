@@ -12,11 +12,12 @@ weight: 12
 A command can show the source it is about to write. Keep the printable version separate from the file content.
 
 ```python
+import sys
 from rosettes import highlight
 
 source = "answer = 42"
 preview = highlight(source, "python", formatter="terminal")
-print(preview)
+print(preview if sys.stdout.isatty() else source)
 ```
 
 ## Keep the saved file clean

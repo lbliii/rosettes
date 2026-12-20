@@ -17,9 +17,9 @@ icon: code
 
 # API Reference
 
-Auto-generated documentation from Rosettes source code.
-
-Browse the complete API with docstrings, type annotations, and source links.
+This index follows the source on the main branch. It can include changes since
+the last release. For examples tested with Rosettes 0.2.0, see the
+[guide to the public API](/docs/reference/api/).
 
 ## Modules
 
@@ -34,7 +34,7 @@ Browse the complete API with docstrings, type annotations, and source links.
 | Module | Description |
 |--------|-------------|
 | [`rosettes`](./rosettes/) | Main package — `highlight()`, `tokenize()`, `highlight_many()` |
-| [`rosettes.formatters`](./rosettes/formatters/) | HTML formatter implementation |
+| [`rosettes.formatters`](./rosettes/formatters/) | HTML, terminal and plain text |
 | [`rosettes.lexers`](./rosettes/lexers/) | Language lexer state machines |
 | [`rosettes.themes`](./rosettes/themes/) | Theme and palette definitions |
 
@@ -42,5 +42,4 @@ Browse the complete API with docstrings, type annotations, and source links.
 
 - [[docs/reference/api|Hand-written API Reference]] — Curated API documentation with examples
 - [[docs/reference/token-types|Token Types]] — Complete TokenType enum reference
-- [[docs/reference/languages|Supported Languages]] — All 55 languages
-
+- [[docs/reference/languages|Supported Languages]] — Language names and aliases

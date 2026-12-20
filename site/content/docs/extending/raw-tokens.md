@@ -58,14 +58,14 @@ Each `Token` is an immutable `NamedTuple`:
 from rosettes import Token, TokenType
 
 token = Token(
-    type=TokenType.KEYWORD,
+    type=TokenType.KEYWORD_DECLARATION,
     value="def",
     line=1,
     column=1,
 )
 
 # Access fields
-token.type      # TokenType.KEYWORD
+token.type      # TokenType.KEYWORD_DECLARATION
 token.value     # "def"
 token.line      # 1 (1-based)
 token.column    # 1 (1-based)
@@ -132,6 +132,9 @@ print(strip_comments(code, "python"))
 ```
 
 ### Extract Identifiers
+
+This groups names by their token types. The Python lexer labels `greet` in
+`def greet():` as `NAME`. Use a parser for a complete list of function definitions.
 
 Find all function and variable names:
 
@@ -240,4 +243,3 @@ The `tokenize_fast()` method returns `(TokenType, str)` tuples without line/colu
 - [[docs/reference/token-types|Token Types]] — Complete token type reference
 - [[docs/extending/custom-formatter|Custom Formatter]] — Build custom output formats
 - [[docs/reference/api|API Reference]] — Full API documentation
-

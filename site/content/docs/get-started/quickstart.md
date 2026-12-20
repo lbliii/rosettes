@@ -1,6 +1,6 @@
 ---
 title: Quickstart
-description: Highlight code in 2 minutes
+description: Write a complete HTML page with Python and CSS, then open it in a browser.
 draft: false
 weight: 20
 lang: en
@@ -17,83 +17,104 @@ icon: zap
 
 # Quickstart
 
-Highlight your first code block in under 2 minutes.
+The page will show this function.
+
+```python
+def greet():
+    return "Hello"
+```
 
 ## 1. Install
 
+Use Python 3.14 or later. If you use uv, see [installation](../installation/).
+
 ```bash
-pip install rosettes
+python -m pip install rosettes
 ```
 
 ## 2. Highlight Code
 
+Save this as `example.py` in an empty folder.
+
 ```python
+from pathlib import Path
 from rosettes import highlight
 
-code = '''
-def greet(name: str) -> str:
-    """Return a greeting."""
-    return f"Hello, {name}!"
-'''
-
-html = highlight(code, "python")
-print(html)
+source = '''def greet():
+    return "Hello"'''
+html = highlight(source, "python")
+css = """
+.rosettes pre {
+  background: #f7f3e9;
+  color: #191518;
+  padding: 1em;
+  overflow: auto;
+}
+.rosettes .syntax-declaration,
+.rosettes .syntax-control { color: #b32615; }
+.rosettes .syntax-variable { color: #782678; }
+.rosettes .syntax-string { color: #11634c; }
+"""
+page = f"""<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Greeting</title>
+<style>{css}</style>
+<body>{html}</body>
+</html>"""
+output = Path("greeting.html")
+output.write_text(page, encoding="utf-8")
 ```
 
-Output:
+Run `python example.py` and open `greeting.html`. You’ll see a red `def`, a purple
+`greet` and a green `"Hello"`. Change `#11634c` and run the script again to recolor the string.
 
-```html
-<div class="rosettes" data-language="python">
-  <pre><code><span class="syntax-keyword">def</span> <span class="syntax-function">greet</span>...
-```
+**Adding the snippet to an existing page?** Put the CSS in your stylesheet and
+insert the HTML fragment in the body. Rosettes includes the surrounding
+`<div class="rosettes">`, `<pre>` and `<code>`. If you see literal tags,
+check whether your template escaped the fragment. Keep escaping enabled for other data.
+
+**No color?** Inspect `def`. Its span has the class `syntax-declaration`.
+If your stylesheet targets `.highlight .kd`, [use Pygments classes](../../styling/pygments-themes/).
 
 ## 3. Try Different Languages
 
+Replace the assignments to `source` and `html` with these two lines. Run the script again and refresh the page.
+
 ```python
-from rosettes import highlight
-
-# JavaScript
-js_html = highlight("const x = 42;", "javascript")
-
-# Rust
-rust_html = highlight("fn main() { println!(\"Hello\"); }", "rust")
-
-# JSON
-json_html = highlight('{"key": "value"}', "json")
+source = 'const greeting = "Hello"'
+html = highlight(source, "javascript")
 ```
 
 ## 4. Check Available Languages
 
+Rosettes takes a language name or alias. Use `plaintext` for a fence with an unknown label.
+
 ```python
 from rosettes import list_languages, supports_language
 
-# List all 55 supported languages
+print(supports_language("js"))  # True
 print(list_languages())
-# ['bash', 'c', 'clojure', 'cpp', 'css', ...]
-
-# Check if a language is supported
-print(supports_language("python"))  # True
-print(supports_language("cobol"))   # False
 ```
 
 ## 5. Add Line Numbers
 
-```python
-html = highlight(code, "python", show_linenos=True)
-```
+Rosettes 0.2.0 accepts `show_linenos=True` but its HTML formatter emits no numbers.
+If you need a gutter, [add numbers in your page](../../highlighting/line-highlighting/#line-numbers).
 
 ## 6. Highlight Specific Lines
 
+With the original greeting, change the call and add one CSS rule to draw attention to `return`.
+Lines start at one.
+
 ```python
-html = highlight(code, "python", hl_lines={2, 3})
+html = highlight(source, "python", hl_lines={2})
 ```
 
-Lines 2 and 3 receive the `.hll` CSS class for highlighting.
+```css
+.rosettes .hll { background: #ffe6a3; }
+```
 
 ## Next Steps
 
-- [[docs/highlighting/basic-usage|Basic Usage]] — Full `highlight()` and `tokenize()` API
-- [[docs/highlighting/parallel|Parallel Processing]] — Speed up with `highlight_many()`
-- [[docs/styling/css-classes|CSS Classes]] — Style your highlighted code
-- [[docs/reference/languages|Languages]] — All 55 supported languages
-
+[Find a language](../../reference/languages/) · [Build a theme](../../styling/custom-themes/) · [Render several blocks](../../highlighting/parallel/)

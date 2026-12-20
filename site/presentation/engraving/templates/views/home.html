@@ -4,11 +4,14 @@
     <div class="type">
       <div class="kicker"><i></i>Syntax highlighting for Python</div>
       <h1>Rosettes</h1>
-      <h2>New highlighter.<br><em>Same colors.</em></h2>
-      <p>Highlight code in Python. Keep your Pygments stylesheet or build a palette around descriptive token names.</p>
+      <p>Rosettes turns source code into HTML. Your stylesheet gives the words their colors.</p>
+      <div class="sample">
+        <div class="rosettes" data-language="python"><pre><code><span class="syntax-declaration">def</span> <span class="syntax-variable">greet</span><span class="syntax-punctuation">(</span><span class="syntax-punctuation">)</span><span class="syntax-punctuation">:</span>
+    <span class="syntax-control">return</span> <span class="syntax-string">&quot;Hello&quot;</span></code></pre></div>
+      </div>
       <div class="row">
-        <a class="cta" href="/docs/get-started/">Highlight code {% include "partials/arrow.html" %}</a>
-        <a class="under" href="/product/tokens/">Inspect tokens</a>
+        <a class="cta" href="/docs/get-started/quickstart/">Make a page {% include "partials/arrow.html" %}</a>
+        <a class="under" href="#run">See the script</a>
       </div>
     </div>
     <figure data-plume-timeline="fura-press">
@@ -31,17 +34,21 @@
       </figcaption>
     </figure>
   </section>
+  <section class="body start docs-content" id="run">
+    <h2>Run it locally</h2>
+    {{ node | doc_body | boost_doc_links }}
+  </section>
   <section class="press">
-    <div><span class="kicker">The specimen</span>
-      <h2>Same ink, different selectors.</h2>
+    <div><span class="kicker">Using Pygments?</span>
+      <h2>Match your stylesheet</h2>
+      <p>Compare the classes on <code>def</code> and <code>"Hello"</code> in the greeting above.</p>
     </div>
     <div class="set">
-      <pre><b>def</b> <i>greet</i>(<i>name</i>):
-    <b>return</b> <u>"Hello"</u></pre>
       <div class="choices selector" role="radiogroup" aria-label="Class style">
         <label><input type="radio" class="sr" name="selector" value="0" checked>Rosettes</label>
         <label><input type="radio" class="sr" name="selector" value="1">Pygments</label>
-      </div><code id="printout" aria-live="polite"><span>.syntax-declaration → def<br>.syntax-string → "Hello"</span><span>.kd → def<br>.s → "Hello"</span></code>
+      </div><code id="printout" aria-live="polite"><span>.rosettes .syntax-declaration → def<br>.rosettes .syntax-string → "Hello"</span><span>.highlight .kd → def<br>.highlight .s → "Hello"</span></code>
+      <a class="under" href="/docs/styling/pygments-themes/">Try your theme</a>
     </div>
   </section>
   <nav class="next" aria-label="Product guides and use cases">
@@ -51,9 +58,5 @@
     <a href="/use-cases/tutorials/">Explain a code change</a>
     <a href="/use-cases/terminal/">Preview code in a CLI</a>
   </nav>
-  <section class="body start docs-content">
-    <h2>Run it locally</h2>
-    {{ node | doc_body | boost_doc_links }}
-  </section>
   {% include "runtime/motion.html" %}
 {% end %}

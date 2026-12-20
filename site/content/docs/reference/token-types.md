@@ -1,6 +1,6 @@
 ---
 title: Token Types
-description: Complete reference for all TokenType values
+description: Look up token names, short classes and semantic roles.
 draft: false
 weight: 20
 lang: en
@@ -17,7 +17,7 @@ icon: tag
 
 # Token Types
 
-Complete reference for the `TokenType` enumeration. Each token type maps to a Pygments-compatible CSS class.
+Use `token.type.name` for the enum name and `token.type.value` for the short code. Plain text and whitespace can appear without spans.
 
 ## Keywords
 
@@ -156,10 +156,10 @@ from rosettes import tokenize, TokenType
 tokens = tokenize("def foo(): pass", "python")
 
 for token in tokens:
-    if token.type == TokenType.KEYWORD:
+    if token.type == TokenType.KEYWORD_DECLARATION:
         print(f"Keyword: {token.value}")
-    elif token.type == TokenType.NAME_FUNCTION:
-        print(f"Function: {token.value}")
+    elif token.type == TokenType.NAME:
+        print(f"Name: {token.value}")
 ```
 
 ---
@@ -170,12 +170,12 @@ For semantic CSS classes, each TokenType maps to a readable class name:
 
 | TokenType | Semantic Class |
 |-----------|----------------|
-| `KEYWORD` | `.syntax-keyword` |
+| `KEYWORD` | `.syntax-control` |
+| `KEYWORD_DECLARATION` | `.syntax-declaration` |
 | `NAME_FUNCTION` | `.syntax-function` |
-| `NAME_CLASS` | `.syntax-class` |
+| `NAME_CLASS` | `.syntax-type` |
 | `STRING` | `.syntax-string` |
 | `NUMBER` | `.syntax-number` |
 | `COMMENT` | `.syntax-comment` |
 
 See [[docs/styling/css-classes|CSS Classes]] for the complete mapping.
-

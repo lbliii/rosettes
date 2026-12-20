@@ -1,6 +1,6 @@
 ---
 title: HTML Formatter
-description: High-performance HTML output with semantic or Pygments styling
+description: Return an HTML fragment and choose the classes for your stylesheet.
 draft: false
 weight: 10
 lang: en
@@ -17,7 +17,7 @@ icon: html
 
 # HTML Formatter
 
-The default formatter for Rosettes, generating optimized HTML output.
+The default renderer escapes source text and wraps it in `<div><pre><code>`. [Add CSS](../../get-started/quickstart/) to see colors.
 
 ## Usage
 
@@ -26,6 +26,7 @@ The HTML formatter is used by default if no `formatter` is specified:
 ```python
 from rosettes import highlight
 
+code = 'def greet():\n    return "Hello"'
 html = highlight(code, "python")
 # or explicitly:
 html = highlight(code, "python", formatter="html")
@@ -33,15 +34,15 @@ html = highlight(code, "python", formatter="html")
 
 ## Styling Modes
 
-The HTML formatter supports two different CSS class naming styles via the `css_class_style` parameter.
+Use `css_class_style` to match your stylesheet. [Hybrid mode](../../styling/css-classes/#hybrid-mode) adds token-specific classes to semantic roles.
 
 ### Semantic Style (Default)
 
-Uses readable, semantic class names (e.g., `.syntax-function`, `.syntax-keyword`).
+Uses readable, semantic class names (e.g., `.syntax-function`, `.syntax-declaration`).
 
 ```python
 html = highlight(code, "python", css_class_style="semantic")
-# Output: <span class="syntax-keyword">def</span>
+# Output: <span class="syntax-declaration">def</span>
 ```
 
 ### Pygments Style
@@ -50,40 +51,31 @@ Uses short, Pygments-compatible class names (e.g., `.nf`, `.k`). This allows you
 
 ```python
 html = highlight(code, "python", css_class_style="pygments")
-# Output: <span class="k">def</span>
+# Output: <span class="kd">def</span>
 ```
 
 ## Advanced Configuration
 
-You can pass a custom `HtmlFormatter` instance to control internal behavior:
+For a custom class on a selected line, call the formatter directly.
+The high-level function builds its own line configuration.
 
 ```python
-from rosettes import highlight
-from rosettes.formatters import HtmlFormatter
-from rosettes import HighlightConfig
+from rosettes import FormatConfig, HighlightConfig, HtmlFormatter, tokenize
 
-# Custom configuration
-config = HighlightConfig(
-    hl_lines={1, 2},
-    hl_line_class="my-highlight",
-    lineno_class="my-lineno"
-)
-
-formatter = HtmlFormatter(config=config, css_class_style="pygments")
-html = highlight(code, "python", formatter=formatter)
+source = 'def greet():\n    return "Hello"'
+config = HighlightConfig(hl_lines=frozenset({2}), hl_line_class="changed")
+formatter = HtmlFormatter(config=config)
+wrapper = FormatConfig(css_class="rosettes", data_language="python")
+html = formatter.format_string(iter(tokenize(source, "python")), wrapper)
+assert '<span class="changed">' in html
 ```
 
 ## Optimizations
 
-The HTML formatter is designed for maximum speed:
-1. **Pre-built Templates**: HTML span tags for all token types are pre-computed.
-2. **Fast Path**: Uses a specialized zero-allocation loop when line highlighting is disabled.
-3. **Translates**: Uses C-optimized `str.translate` for HTML escaping.
-
----
+Without line options, `highlight()` uses pairs of token types and values.
+With `hl_lines`, the formatter also needs source positions.
 
 ## Next Steps
 
 - [[docs/styling/css-classes|CSS Classes]] — Reference for available classes
 - [[docs/styling/pygments-themes|Pygments Themes]] — Using external CSS
-

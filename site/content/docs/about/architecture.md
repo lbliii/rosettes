@@ -18,7 +18,7 @@ icon: cpu
 
 # Architecture
 
-Rosettes uses hand-written state machine lexers instead of regular expressions. This design guarantees O(n) time complexity and eliminates ReDoS vulnerabilities.
+A lexer tracks where it is in the source. The same quote can open a string, close it or follow an escape character.
 
 ## State Machine Lexers
 
@@ -35,10 +35,10 @@ flowchart LR
 
 ### Key Properties
 
-| Property | Guarantee |
+| Property | Purpose |
 |----------|-----------|
-| **Single-character lookahead** | O(n) time complexity |
-| **No backtracking** | No ReDoS possible |
+| **Forward scan** | Aim for linear work as the input grows |
+| **Explicit transitions** | Avoid regex backtracking |
 | **Immutable state** | Thread-safe |
 | **Local variables only** | No shared mutable state |
 
@@ -98,7 +98,7 @@ State Machine:
 :::{/step}
 :::{step} Predictable performance
 
-Because each character is processed exactly once, time complexity is always O(n):
+The original design sketch illustrates linear growth against a hypothetical backtracking pattern. For measurements, see [performance](../performance/).
 
 | Input Size | Time (State Machine) | Time (Regex worst case) |
 |------------|---------------------|-------------------------|
@@ -281,4 +281,3 @@ class MyLangStateMachineLexer(StateMachineLexer):
 
 - [[docs/about/thread-safety|Thread Safety]] — How thread safety is achieved
 - [[docs/about/performance|Performance]] — Benchmarks and optimization
-

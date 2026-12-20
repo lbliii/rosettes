@@ -1,6 +1,6 @@
 ---
 title: Tutorials
-description: Step-by-step guides for common Rosettes workflows, styling, and migration scenarios
+description: Reuse a Pygments theme and check the rendered result.
 draft: false
 weight: 45
 lang: en
@@ -20,8 +20,7 @@ icon: notepad
 
 # Tutorials
 
-Step-by-step guides for common Rosettes use cases, migration paths, and highlighting
-workflows.
+Try a page with a declaration, a comment and a string. These tokens help you spot differences between highlighters.
 
 ## Available Tutorials
 
@@ -33,7 +32,6 @@ workflows.
 
 ## Quick Links
 
-- [[docs/get-started/quickstart|Quickstart]] — Get started in 2 minutes
-- [[docs/highlighting/parallel|Parallel Processing]] — Speed up with `highlight_many()`
+- [[docs/get-started/quickstart|Quickstart]] — Save a working page
+- [[docs/highlighting/parallel|Parallel Processing]] — Render a batch with `highlight_many()`
 - [[docs/styling/custom-themes|Custom Themes]] — Build your own theme
-

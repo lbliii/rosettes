@@ -39,24 +39,23 @@ Create a custom syntax highlighting theme with semantic classes.
 }
 
 /* Keywords */
-.syntax-keyword { color: #cba6f7; }
-.syntax-keyword-constant { color: #fab387; }
-.syntax-keyword-type { color: #89dceb; }
+.syntax-declaration, .syntax-control { color: #cba6f7; }
+.syntax-boolean { color: #fab387; }
+.syntax-import { color: #89dceb; }
 
 /* Names */
 .syntax-function { color: #89b4fa; }
-.syntax-class { color: #f9e2af; }
-.syntax-decorator { color: #f5c2e7; }
-.syntax-builtin { color: #fab387; }
+.syntax-type { color: #f9e2af; }
+.syntax-attribute { color: #f5c2e7; }
 .syntax-variable { color: #cdd6f4; }
 
 /* Literals */
 .syntax-string { color: #a6e3a1; }
-.syntax-string-escape { color: #f5c2e7; }
+.syntax-escape { color: #f5c2e7; }
 .syntax-number { color: #fab387; }
 
 /* Comments */
-.syntax-comment { color: #6c7086; font-style: italic; }
+.syntax-comment { color: #a6adc8; font-style: italic; }
 
 /* Operators */
 .syntax-operator { color: #89dceb; }
@@ -76,7 +75,7 @@ Create a custom syntax highlighting theme with semantic classes.
   color: #4c4f69;
 }
 
-.rosettes.light .syntax-keyword { color: #8839ef; }
+.rosettes.light .syntax-declaration, .rosettes.light .syntax-control { color: #8839ef; }
 .rosettes.light .syntax-function { color: #1e66f5; }
 .rosettes.light .syntax-string { color: #40a02b; }
 .rosettes.light .syntax-comment { color: #9ca0b0; }
@@ -91,7 +90,7 @@ Create a custom syntax highlighting theme with semantic classes.
   color: #4c4f69;
 }
 
-.syntax-keyword { color: #8839ef; }
+.syntax-declaration, .syntax-control { color: #8839ef; }
 
 /* Dark mode */
 @media (prefers-color-scheme: dark) {
@@ -100,7 +99,7 @@ Create a custom syntax highlighting theme with semantic classes.
     color: #cdd6f4;
   }
   
-  .syntax-keyword { color: #cba6f7; }
+  .syntax-declaration, .syntax-control { color: #cba6f7; }
 }
 ```
 
@@ -109,6 +108,9 @@ Create a custom syntax highlighting theme with semantic classes.
 ## Line Features
 
 ### Line Numbers
+
+This rule applies if [your template adds line numbers](../../highlighting/line-highlighting/#line-numbers).
+Rosettes 0.2.0 emits no `.lineno` spans.
 
 ```css
 .rosettes .lineno {
@@ -128,9 +130,7 @@ Create a custom syntax highlighting theme with semantic classes.
 ```css
 .rosettes .hll {
   background: rgba(203, 166, 247, 0.1);
-  display: block;
-  margin: 0 -1em;
-  padding: 0 1em;
+  padding-inline: 0.15em;
   border-left: 3px solid #cba6f7;
 }
 ```
@@ -143,18 +143,18 @@ Use `data-language` for language-specific styling:
 
 ```css
 /* Python-specific */
-.rosettes[data-language="python"] .syntax-decorator {
+.rosettes[data-language="python"] .syntax-attribute {
   color: #f5c2e7;
   font-weight: bold;
 }
 
 /* Rust-specific */
-.rosettes[data-language="rust"] .syntax-keyword-type {
+.rosettes[data-language="rust"] .syntax-type {
   color: #fab387;
 }
 
-/* JSON keys */
-.rosettes[data-language="json"] .syntax-attribute {
+/* JSON keys and string values */
+.rosettes[data-language="json"] .syntax-string {
   color: #89b4fa;
 }
 ```
@@ -202,16 +202,16 @@ Here's a complete "Catppuccin Mocha" inspired theme:
   overflow-x: auto;
 }
 
-.syntax-keyword { color: var(--ctp-mauve); }
-.syntax-keyword-constant { color: var(--ctp-peach); }
+.syntax-declaration, .syntax-control { color: var(--ctp-mauve); }
+.syntax-boolean { color: var(--ctp-peach); }
 .syntax-function { color: var(--ctp-blue); }
-.syntax-class { color: var(--ctp-yellow); }
+.syntax-type { color: var(--ctp-yellow); }
 .syntax-string { color: var(--ctp-green); }
 .syntax-number { color: var(--ctp-peach); }
-.syntax-comment { color: var(--ctp-overlay0); font-style: italic; }
+.syntax-comment { color: var(--ctp-overlay2); font-style: italic; }
 .syntax-operator { color: var(--ctp-sky); }
-.syntax-decorator { color: var(--ctp-pink); }
-.syntax-builtin { color: var(--ctp-red); }
+.syntax-attribute { color: var(--ctp-pink); }
+.syntax-import { color: var(--ctp-red); }
 ```
 
 ---
@@ -220,4 +220,3 @@ Here's a complete "Catppuccin Mocha" inspired theme:
 
 - [[docs/styling/css-classes|CSS Classes]] — Full class reference
 - [[docs/reference/token-types|Token Types]] — Understand token categories
-

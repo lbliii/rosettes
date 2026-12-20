@@ -17,162 +17,87 @@ icon: settings
 
 # Configuration
 
-Rosettes uses immutable dataclasses for configuration. All configuration is optional—sensible defaults are provided.
+For most pages, pass options to [highlight()](../api/). Use the frozen
+configuration objects when calling a lexer or formatter directly.
 
 ## FormatConfig
 
-Configuration for HTML output formatting.
-
-```python
-from dataclasses import dataclass
-
-@dataclass(frozen=True)
-class FormatConfig:
-    css_class: str = "rosettes"
-    data_language: str = ""
-```
-
 ### Fields
 
-| Field | Type | Default | Description |
-|-------|------|---------|-------------|
-| `css_class` | `str` | `"rosettes"` | Container `<div>` CSS class |
-| `data_language` | `str` | `""` | Value for `data-language` attribute |
+| Field | Default | Effect |
+| --- | --- | --- |
+| `css_class` | `"highlight"` | Wrapper class |
+| `wrap_code` | `True` | Include the wrapper, pre and code elements |
+| `class_prefix` | `""` | Prefix token classes |
+| `data_language` | `None` | Optional language attribute on the wrapper |
 
 ### Example
 
 ```python
-from rosettes.formatters import HtmlFormatter
-from rosettes import get_lexer, FormatConfig
+from rosettes import FormatConfig, HtmlFormatter, get_lexer
 
-lexer = get_lexer("python")
-formatter = HtmlFormatter()
-
-config = FormatConfig(
-    css_class="my-code-block",
-    data_language="python",
-)
-
-tokens = lexer.tokenize("x = 1")
-html = formatter.format_string(tokens, config)
-# <div class="my-code-block" data-language="python">...
+tokens = get_lexer("python").tokenize("x = 1")
+wrapper = FormatConfig(css_class="my-code", data_language="python")
+html = HtmlFormatter().format_string(tokens, wrapper)
+print(html)
 ```
-
----
 
 ## HighlightConfig
 
-Configuration for line highlighting and line numbers.
-
-```python
-from dataclasses import dataclass
-
-@dataclass(frozen=True)
-class HighlightConfig:
-    hl_lines: frozenset[int] = frozenset()
-    show_linenos: bool = False
-    css_class: str = "rosettes"
-```
-
 ### Fields
 
-| Field | Type | Default | Description |
-|-------|------|---------|-------------|
-| `hl_lines` | `frozenset[int]` | `frozenset()` | 1-based line numbers to highlight |
-| `show_linenos` | `bool` | `False` | Include line numbers in output |
-| `css_class` | `str` | `"rosettes"` | Container CSS class |
+| Field | Default | Effect |
+| --- | --- | --- |
+| `hl_lines` | `frozenset()` | Lines to mark, starting at one |
+| `hl_line_class` | `"hll"` | Class on the marked span |
+| `css_class` | `"highlight"` | Container setting. Pass the wrapper through `FormatConfig` when formatting directly. |
+| `show_linenos` | `False` | Accepted in 0.2.0, no numbers in HTML |
+| `lineno_class` | `"lineno"` | Reserved for number styling |
 
 ### Example
 
 ```python
-from rosettes import HighlightConfig
-from rosettes.formatters import HtmlFormatter
+from rosettes import HighlightConfig, HtmlFormatter, get_lexer
 
-config = HighlightConfig(
-    hl_lines=frozenset({2, 3}),
-    show_linenos=True,
-)
-
+config = HighlightConfig(hl_lines=frozenset({2}), hl_line_class="changed")
 formatter = HtmlFormatter(config=config)
+tokens = get_lexer("python").tokenize("x = 1\nprint(x)")
+print(formatter.format_string(tokens))
 ```
-
----
 
 ## LexerConfig
 
-Configuration for lexer behavior (rarely needed).
-
-```python
-from dataclasses import dataclass
-
-@dataclass(frozen=True)
-class LexerConfig:
-    pass  # Reserved for future lexer options
-```
-
-Currently empty—reserved for future lexer-specific options.
-
----
+`LexerConfig(strip_whitespace=False, tab_size=4)` holds whitespace and tab settings.
+Check the lexer you use for support. The high-level functions don’t take a lexer configuration.
 
 ## High-Level API Defaults
 
-The `highlight()` function uses these defaults:
-
-| Parameter | Default | Derived From |
-|-----------|---------|--------------|
-| `css_class` | `"rosettes"` (semantic) or `"highlight"` (pygments) | `css_class_style` |
-| `css_class_style` | `"semantic"` | |
-| `show_linenos` | `False` | |
-| `hl_lines` | `None` | |
-
-```python
-# These are equivalent
-highlight(code, "python")
-highlight(
-    code,
-    "python",
-    hl_lines=None,
-    show_linenos=False,
-    css_class=None,  # Auto: "rosettes"
-    css_class_style="semantic",
-)
-```
-
----
+`highlight(code, "python")` uses the HTML formatter, semantic classes, no line
+options and the wrapper `.rosettes`. Hybrid mode keeps this wrapper.
+Pygments mode selects `.highlight`. Override either with `css_class`.
 
 ## Immutability
 
-All configuration classes are frozen dataclasses:
+Use `replace()` to keep one configuration and change a field for a second page.
 
 ```python
+from dataclasses import replace
 from rosettes import FormatConfig
 
-config = FormatConfig(css_class="code")
-
-# This raises FrozenInstanceError
-config.css_class = "other"  # ❌ Error
-
-# Create a new instance instead
-new_config = FormatConfig(css_class="other")  # ✅
+default = FormatConfig(css_class="code")
+tutorial = replace(default, css_class="example")
 ```
-
-This immutability ensures thread safety.
-
----
 
 ## Environment Variables
 
-Rosettes does not read environment variables. All configuration is explicit through function parameters or configuration classes.
-
-For build-time configuration in static site generators, pass options through your build system:
+Your build script can read an environment variable and pass the style explicitly.
 
 ```python
 import os
 from rosettes import highlight
 
-CSS_STYLE = os.getenv("ROSETTES_CSS_STYLE", "semantic")
-
-def highlight_code(code: str, language: str) -> str:
-    return highlight(code, language, css_class_style=CSS_STYLE)
+style = os.getenv("ROSETTES_CSS_STYLE", "semantic")
+if style not in {"semantic", "semantic-hybrid", "pygments"}:
+    raise ValueError("Unknown CSS style")
+html = highlight("print(42)", "python", css_class_style=style)
 ```
-

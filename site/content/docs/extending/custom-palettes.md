@@ -33,7 +33,7 @@ my_palette = SyntaxPalette(
     background="#1a1a2e",
     text="#eaeaea",
     control_flow="#e94560",
-    string="#0f3460",
+    string="#a8d7cb",
     # ... more colors
 )
 
@@ -221,11 +221,13 @@ Output:
 }
 ```
 
-Use these variables in your CSS:
+Put the generated variables on an ancestor with class `dracula`, then use them on the snippet.
 
 ```css
-.syntax-keyword { color: var(--syntax-control); }
-.syntax-function { color: var(--syntax-declaration); }
+.rosettes { background: var(--syntax-bg); color: #f8f8f2; }
+.syntax-control { color: var(--syntax-control); }
+.syntax-declaration { color: var(--syntax-declaration); }
+.syntax-function { color: var(--syntax-function); }
 .syntax-string { color: var(--syntax-string); }
 ```
 
@@ -301,4 +303,3 @@ register_palette(ACME_PALETTE)
 - [[docs/styling/custom-themes|Custom Themes]] — CSS-based theming
 - [[docs/styling/css-classes|CSS Classes]] — Full class reference
 - [[docs/reference/token-types|Token Types]] — Token to role mappings
-

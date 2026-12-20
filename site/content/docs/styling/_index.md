@@ -23,55 +23,40 @@ icon: palette
 
 # Styling
 
-Rosettes generates semantic HTML with CSS classes for styling. Choose between readable semantic classes or Pygments-compatible classes for drop-in theme support.
+Rosettes adds classes to the HTML. The browser needs rules for those classes.
+If the code looks like plain text, inspect a word such as `def` and match the
+class on the span to a rule in your stylesheet.
 
 ## Two Class Styles
 
-| Style | Classes | Use Case |
-|-------|---------|----------|
-| Semantic | `.syntax-keyword`, `.syntax-function` | Readable, self-documenting |
-| Pygments | `.k`, `.nf` | Drop-in Pygments theme compatibility |
+| For this stylesheet | Pass to `highlight()` | Selector for Python’s `def` |
+| --- | --- | --- |
+| New CSS | Use the default | `.rosettes .syntax-declaration` |
+| [Pygments theme](./pygments-themes/) | `css_class_style="pygments"` | `.highlight .kd` |
 
-```python
-# Semantic (default)
-html = highlight(code, "python")
-# <span class="syntax-keyword">def</span>
-
-# Pygments-compatible
-html = highlight(code, "python", css_class_style="pygments")
-# <span class="k">def</span>
-```
+For finer control, [hybrid mode](./css-classes/#hybrid-mode) adds a token class
+alongside the role. You can give built-ins like `print` a separate color.
 
 ## Quick Start
 
-Add this CSS to style semantic classes:
+Add these rules to your stylesheet for a dark version of the
+[quickstart](../get-started/quickstart/) greeting. Replace the original rules
+so the light background on `pre` doesn’t cover the dark one.
 
 ```css
-/* Dark theme basics */
-.rosettes {
-  background: #282a36;
-  padding: 1em;
-  border-radius: 4px;
-  overflow-x: auto;
-}
-
 .rosettes pre {
-  margin: 0;
-  font-family: 'Fira Code', monospace;
+  background: #282a36;
+  color: #f8f8f2;
+  padding: 1em;
+  overflow: auto;
 }
-
-.syntax-keyword { color: #ff79c6; }
-.syntax-function { color: #50fa7b; }
-.syntax-string { color: #f1fa8c; }
-.syntax-comment { color: #6272a4; }
-.syntax-number { color: #bd93f9; }
+.rosettes .syntax-declaration, .rosettes .syntax-control { color: #ff79c6; }
+.rosettes .syntax-variable { color: #8be9fd; }
+.rosettes .syntax-string { color: #f1fa8c; }
+.rosettes .syntax-comment { color: #afbada; }
+.rosettes .syntax-number { color: #bd93f9; }
 ```
 
 ## In This Section
 
-:::{child-cards}
-:columns: 1
-:include: pages
-:fields: title, description, icon
-:::
-
+[Look up selectors](./css-classes/) · [Reuse Pygments CSS](./pygments-themes/) · [Build a theme](./custom-themes/)

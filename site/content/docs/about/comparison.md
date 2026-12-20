@@ -19,33 +19,25 @@ icon: bar-chart
 
 # Choosing Rosettes
 
-Rosettes is a good fit when you need syntax highlighting with predictable performance,
-security, and a straightforward path from Pygments-compatible themes.
+Check one real page before switching highlighters. Start with the code fences
+you publish most often and one that needs a plugin.
 
 ## What Rosettes Offers
 
-- **O(n) guaranteed** — State machine lexers, no regex backtracking
-- **ReDoS safe** — Safe for untrusted input in web apps and APIs
-- **55 languages** — Python, JavaScript, Rust, Go, and other popular languages
-- **Free-threading ready** — Optimized for Python 3.14t
-- **Parallel highlighting** — `highlight_many()` for multiple blocks
-- **Zero dependencies** — Pure Python
-- **Pygments CSS compatibility** — Use existing themes with `css_class_style="pygments"`
-- **Python-native integration** — Easy to use from docs pipelines and web applications
+Rosettes is a pure Python package with no runtime dependencies. You can
+render HTML at build time, print ANSI text or pass tokens to your own renderer.
 
 ## When Rosettes Fits
 
-- Web applications highlighting user code or documentation
-- Static site generators (e.g., Bengal)
-- Python 3.14+ projects using free-threading
-- Projects where security and predictable performance matter
-- Teams that want a Pygments alternative without changing CSS themes
+- You build a site on Python 3.14 or later and want the code to work without browser scripts.
+- Your [language labels](../../reference/languages/) resolve and your theme can target the emitted classes.
+- You have independent blocks to render and want to [measure batch performance](../performance/).
 
 ## Limitations
 
-- **55 languages** — Covers popular languages; not the 500+ that some tools support
-- **HTML and terminal output** — No built-in LaTeX, RTF, or SVG formatters
-- **Python 3.14+** — Requires modern Python
+Keep your current renderer for unsupported languages, automatic language
+detection, built-in line numbers or output such as LaTeX, RTF or SVG.
+Rosettes accepts Pygments-style CSS names. Pygments plugins use a different API.
 
 ## Migration from Pygments
 
@@ -57,6 +49,7 @@ from pygments import highlight
 from pygments.lexers import get_lexer_by_name
 from pygments.formatters import HtmlFormatter
 
+code = "def greet(): pass"
 lexer = get_lexer_by_name("python")
 formatter = HtmlFormatter()
 html = highlight(code, lexer, formatter)
@@ -67,6 +60,6 @@ from rosettes import highlight
 html = highlight(code, "python", css_class_style="pygments")
 ```
 
-Your existing CSS themes work without changes.
+Compare the spans around `def` and `greet` before reusing your theme. Rosettes emits `.kd` and `.n` here.
 
 See [[docs/tutorials/migrate-from-pygments|Migration Guide]] for a complete walkthrough.

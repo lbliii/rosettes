@@ -9,12 +9,12 @@ weight: 11
 
 ## Choose the destination
 
-Keep the original string around. A formatter needs the source code, so feed it the same input for each destination.
+Use the original source for both calls. Passing the HTML to the terminal formatter would highlight the tags too.
 
 ```python
 from rosettes import highlight
 
-source = "print('Ready')"
+source = 'def greet():\n    return "Hello"'
 page = highlight(source, "python")
 console = highlight(source, "python", formatter="terminal")
 print(console)
@@ -22,6 +22,6 @@ print(console)
 
 ## Check the boundary
 
-Inspect `page` in a browser with a matching stylesheet. Check `console` in a terminal that supports ANSI colors. If you save the output to a file, decide whether the reader needs color codes or plain source.
+Insert `page` in the body of the [quickstart page](/docs/get-started/quickstart/). Print `console` in an ANSI terminal. For a downloadable Python file, save `source`.
 
 [Choose a formatter](/docs/formatters/)
