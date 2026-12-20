@@ -43,15 +43,15 @@ wheels = [
 
 [[package]]
 name = "bengal-pounce"
-version = "0.11.1"
+version = "0.11.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "h11" },
     { name = "milo-cli" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f8/d7/875829e504f08f3461756eb4ab9258080928759953eaa99040003a06969d/bengal_pounce-0.11.1.tar.gz", hash = "sha256:2eeb0c5718b62b7858aba32361ce0ffcb883bf34eb0583641da79c7231f8ad5b", size = 279679, upload-time = "2026-12-15T23:08:16.095Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/61/95/de112b3fd1da2134c0a2e4d20ff81b8a8728eec3fbd76eae68284f4d3e0d/bengal_pounce-0.11.2.tar.gz", hash = "sha256:af1de447956f9f1156acaea7b5d2666a5af4b8b588719b6d885f05e5d44e5482", size = 284919, upload-time = "2026-12-20T13:00:36.888Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2f/57/c679a403df6c6aac5f6dd705ef4e4ad7b4f6c33410e6f4c27e66415a5a54/bengal_pounce-0.11.1-py3-none-any.whl", hash = "sha256:c55796fb44f66c28b43bc12f736e481c2d27a293a91589d9710854338dcff486", size = 322967, upload-time = "2026-12-15T23:08:14.593Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/e9/74f2297a3a4b2710d3a69d20e8c75b0f824aa23d2ac0ee7c2b0ae26e6ce0/bengal_pounce-0.11.2-py3-none-any.whl", hash = "sha256:8adb6af364371bd687ee136a41c152ca146ceb39d226d5a8598d6dd391516a49", size = 324076, upload-time = "2026-12-20T13:00:35.01Z" },
 ]
 
 [[package]]
@@ -269,14 +269,14 @@ wheels = [
 
 [[package]]
 name = "patitas"
-version = "0.6.0"
+version = "0.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/27/fa/85c961c915b67f905733b2e5622ae51559fd74e56b7376af88495ee06c3a/patitas-0.6.0.tar.gz", hash = "sha256:27b42c7758918c1bd0dfbba0b592c070cf4975f85caa6f3abb1df7fc0b8d7c47", size = 334047, upload-time = "2026-12-14T14:17:01.829Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e8/99/c7c4ecb491c2057ff892812af0d943e29aed3738a694a03968f37f31c758/patitas-0.7.0.tar.gz", hash = "sha256:d442aea29c3566736583f071a0b48d67c980e068a8efdcdfaf0e2c3913546f55", size = 347565, upload-time = "2026-12-20T12:42:08.268Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f5/0f/47e33e5277b22143fce3c99493df70650b03962d760c3a9f83106281257d/patitas-0.6.0-py3-none-any.whl", hash = "sha256:febd23dfda0295333be7c6ab84429e42ab0177f6ff025be497d8ec0b0cb291ad", size = 263100, upload-time = "2026-12-14T14:17:00.401Z" },
+    { url = "https://files.pythonhosted.org/packages/34/bc/70ed6bd7a6e124516ad9aff01c0173a93d83c8f44cb927356b30e8abe527/patitas-0.7.0-py3-none-any.whl", hash = "sha256:49aa9fa92fd63ab3dafb362af207a3e360d2a7395be23cc1425696a1d34d898f", size = 268147, upload-time = "2026-12-20T12:42:06.967Z" },
 ]
 
 [[package]]
