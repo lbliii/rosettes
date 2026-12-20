@@ -30,6 +30,8 @@ You add a Python fence to a Markdown page. The indentation looks right, but ever
 | A `code` element with plain text inside | Specify `python` after the opening fence. Check that Pygments and [CodeHilite](https://python-markdown.github.io/extensions/code_hilite/) are enabled. |
 | `<span class="nb">print</span>` with no color | The lexer recognized the word. Check the stylesheet and its wrapper selector. |
 
+[Switch class styles on one sample](https://lbliii.github.io/lbliii/syntax-highlighting-playground/) and inspect the generated CSS. Once the colors match, [compare the time to highlight one Python function](https://lbliii.github.io/lbliii/pygments-rosettes-highlighting/). That measurement covers generating HTML before the browser applies a stylesheet.
+
 ### Reproduce the missing color with one line
 
 Install `Markdown` and `Pygments` in the same Python environment. Run this example in a scratch directory. It writes a small preview you can open in a browser.
