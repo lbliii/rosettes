@@ -1,6 +1,7 @@
 ---
-title: Line Highlighting
-description: Highlight specific lines and add line numbers
+title: "Highlight specific lines in HTML code blocks with Python"
+nav_title: "Line Highlighting"
+description: "Use Rosettes hl_lines to mark one line or a range, style the hll class with CSS and check how blank lines affect numbering."
 draft: false
 weight: 30
 lang: en
@@ -30,6 +31,18 @@ html = highlight(source, "python", hl_lines={2})
 print(html)
 ```
 
+### Why is the line still plain?
+
+Open the generated HTML and find `class="hll"`. If it is missing, check
+the line count. Adding a blank line before `return` moves the statement
+to line three, so the call needs `hl_lines={3}`.
+
+If the span is present, try the CSS below. A stylesheet scoped to
+`.highlight` or `.codehilite` will miss a Rosettes wrapper. When debugging
+[Python Markdown with CodeHilite](https://python-markdown.github.io/extensions/code_hilite/),
+enable fenced code, declare the language and check that the generated
+Pygments stylesheet uses the same wrapper class as the page.
+
 ### Multiple Lines
 
 Use `hl_lines={2, 4}` for two separate lines or `hl_lines=set(range(2, 5))` for lines 2 through 4.
@@ -40,6 +53,19 @@ Add a background to the selected text. Keep the span inline because the source a
 
 ```css
 .rosettes .hll { background: #ffe6a3; color: #191518; }
+```
+
+To see the result, add the following to the first Python example and open
+`greeting.html`. The return line gets a pale yellow background.
+
+```python
+from pathlib import Path
+
+style = ".rosettes .hll { background: #ffe6a3; color: #191518; }"
+Path("greeting.html").write_text(
+    f"<!doctype html><title>Greeting</title><style>{style}</style>{html}",
+    encoding="utf-8",
+)
 ```
 
 Check the token colors against the new background. Name the change in the surrounding text too, for example “Replace the greeting on line 2.”
