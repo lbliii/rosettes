@@ -10,6 +10,8 @@ gives the words their colors. Readers can see the result with JavaScript off.
 
 [Try the colors](https://lbliii.github.io/rosettes/) · [Languages](https://lbliii.github.io/rosettes/docs/reference/languages/) · [API reference](https://lbliii.github.io/rosettes/docs/reference/api/)
 
+[Highlight a line in a Python code sample](https://lbliii.github.io/rosettes/docs/highlighting/line-highlighting/)
+
 ## Highlight your first snippet
 
 Make a page that shows this function.
