@@ -20,6 +20,8 @@ icon: palette
 
 Check a familiar snippet against your stylesheet. Rosettes can use Pygments class names, but the lexers can assign different classes to the same word.
 
+If your stylesheet loads and the block still looks plain, [inspect the wrapper around one token](../css-classes/#why-python-markdown-code-blocks-have-no-colors).
+
 ## Enable Pygments Classes
 
 ```python

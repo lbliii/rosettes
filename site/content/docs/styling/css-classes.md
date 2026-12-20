@@ -1,6 +1,7 @@
 ---
-title: CSS Classes
-description: Complete reference for semantic and Pygments CSS classes
+title: Syntax highlighting CSS classes for Rosettes and Pygments
+nav_title: CSS Classes
+description: Diagnose Python Markdown code fences without colors. Match CodeHilite, Pygments and Rosettes wrappers to the right CSS selectors and inspect the rendered HTML.
 draft: false
 weight: 10
 lang: en
@@ -15,9 +16,68 @@ keywords:
 icon: tag
 ---
 
-# CSS Classes
+<span id="css-classes"></span>
 
 Choose semantic classes for a new stylesheet, Pygments classes for an existing one or hybrid mode for token-level rules.
+
+## Why Python Markdown code blocks have no colors
+
+You add a Python fence to a Markdown page. The indentation looks right, but every word is the same color. Before changing highlighters, inspect one word in the browser. The HTML around `print` tells you which step to check.
+
+| What you see in the rendered page | What to check next |
+|---|---|
+| Literal backticks | Enable [fenced code](https://python-markdown.github.io/extensions/fenced_code_blocks/) and put the fence at the document root. |
+| A `code` element with plain text inside | Specify `python` after the opening fence. Check that Pygments and [CodeHilite](https://python-markdown.github.io/extensions/code_hilite/) are enabled. |
+| `<span class="nb">print</span>` with no color | The lexer recognized the word. Check the stylesheet and its wrapper selector. |
+
+### Reproduce the missing color with one line
+
+Install `Markdown` and `Pygments` in the same Python environment. Run this example in a scratch directory. It writes a small preview you can open in a browser.
+
+```python
+from pathlib import Path
+from markdown import markdown
+
+source = "```python\nprint(\"hello\")\n```"
+block = markdown(source, extensions=["fenced_code", "codehilite"])
+print(block)
+
+style = ".highlight .nb { color: #6b21a8; }"
+Path("preview.html").write_text(
+    f"<!doctype html><style>{style}</style>{block}", encoding="utf-8"
+)
+```
+
+Open `preview.html`. The rule asks for a word inside `.highlight`. CodeHilite wraps this block in `.codehilite`, so the rule never reaches `print`.
+
+```text
+div.codehilite
+└── pre
+    └── code
+        └── span.nb    print
+```
+
+Replace `.highlight` in the Python string with `.codehilite` and run it again. Refresh the preview. Only `print` turns purple. Now you know the selector reaches the right token.
+
+For a complete theme, generate the stylesheet with that same wrapper and link `syntax.css` from the page.
+
+```bash
+pygmentize -S default -f html -a .codehilite > syntax.css
+```
+
+If your site already loads CSS for `.highlight`, you can instead pass `extension_configs={"codehilite": {"css_class": "highlight"}}` to `markdown()`. Check the browser’s Styles panel for a missing stylesheet or an overriding rule if a matching selector still has no effect.
+
+### Match the same word in Rosettes
+
+Run `highlight('print("hello")', "python")` with `highlight` imported from `rosettes`. The default HTML gives `print` a semantic class. Keep that class when writing new CSS, or [use Pygments classes](../pygments-themes/) to keep your current theme.
+
+| Renderer for this Python line | Wrapper | Selector for `print` |
+|---|---|---|
+| Python Markdown with CodeHilite | `codehilite` | `.codehilite .nb` |
+| Rosettes defaults | `rosettes` | `.rosettes .syntax-function` |
+| Rosettes with `css_class_style="pygments"` | `highlight` | `.highlight .nb` |
+
+The names depend on the language and token. If you want to mark an entire line, [style the highlighted line](../../highlighting/line-highlighting/) instead.
 
 ## Semantic Classes
 
