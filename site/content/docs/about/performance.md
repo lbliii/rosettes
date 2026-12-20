@@ -18,11 +18,28 @@ icon: zap
 
 # Performance
 
-Rosettes is designed for predictable, high performance. State machine lexers provide O(n) time complexity with no worst-case surprises.
+Measure the time to render the code on a typical page. Include short snippets,
+large files and the languages you publish. Compare the same output options
+and record the Python build, package versions and worker count.
 
 ## Benchmarks
 
-Tested on a 10,000-line Python file:
+For a comparison with Pygments, run the repository benchmark from a checkout
+in a fresh virtual environment. The checkout can differ from the PyPI release.
+
+```bash
+python -m pip install -e . pytest pygments
+python -m benchmarks.benchmark_vs_pygments
+```
+
+Divide the Pygments time by the Rosettes time. A ratio above one favors
+Rosettes for that input. The batch test compares concurrent Rosettes with
+sequential Pygments. For the cost of threading alone, compare a loop with
+`highlight_many()` on the same interpreter.
+
+The tables below preserve earlier measurements and illustrative estimates.
+They predate the current guide and do not establish release targets.
+The original 10,000-line Python example reported these times on an Apple M1 Pro with Python 3.14.
 
 | Operation | Time |
 |-----------|------|
@@ -30,15 +47,11 @@ Tested on a 10,000-line Python file:
 | Highlight | 18ms |
 | Parallel (8 blocks) | 22ms |
 
-*Benchmarked on Apple M1 Pro, Python 3.14. Results vary by hardware—run `python -m benchmarks.benchmark_vs_pygments` to measure on your system.*
-
----
-
 ## Time Complexity
 
-### O(n) Guaranteed
+### O(n) guaranteed?
 
-Rosettes processes each character exactly once:
+Linear time is the design goal. These estimates illustrate linear scaling. They do not prove a worst-case bound for every lexer.
 
 | Input Size | Time |
 |------------|------|
@@ -47,7 +60,7 @@ Rosettes processes each character exactly once:
 | 100,000 chars | ~10ms |
 | 1,000,000 chars | ~100ms |
 
-Linear scaling—no exponential blowup.
+The model assumes a fixed cost per character.
 
 ### Why State Machines?
 
@@ -65,7 +78,7 @@ Rosettes: Linear time (n character reads)
 
 ## Memory Usage
 
-Rosettes uses minimal memory:
+Earlier size estimates depend on the Python build and exclude some referenced objects.
 
 | Component | Memory |
 |-----------|--------|
@@ -81,15 +94,20 @@ Tokens are `NamedTuple`s—lightweight and cache-friendly.
 
 ### Use `highlight_many()` for Multiple Blocks
 
-For 8+ code blocks, parallel processing is faster:
+Rosettes starts a thread pool at eight blocks. Compare both paths before choosing a worker count.
 
 ```python
-# Slow: sequential
+from rosettes import highlight, highlight_many
+
+blocks = [("print(42)", "python")] * 8
+# Sequential
 results = [highlight(code, lang) for code, lang in blocks]
 
-# Fast: parallel (for 8+ blocks)
+# Batch
 results = highlight_many(blocks)
 ```
+
+The four-block row is a historical comparison. The current batch function skips the thread pool at that size.
 
 | Blocks | Sequential | Parallel | Speedup |
 |--------|------------|----------|---------|
@@ -100,18 +118,18 @@ results = highlight_many(blocks)
 
 ### Skip Line Features When Not Needed
 
-Line numbers and line highlighting use the slower code path:
+Line emphasis requires position tracking.
 
 ```python
-# Fast path (no line features)
+code = "x = 1\nprint(x)"
+# Without line features
 html = highlight(code, "python")
 
-# Slow path (line features enabled)
-html = highlight(code, "python", show_linenos=True)
-html = highlight(code, "python", hl_lines={1, 2, 3})
+# With line emphasis
+html = highlight(code, "python", hl_lines={2})
 ```
 
-The difference is ~15% for typical code blocks.
+The earlier guide estimated about 15% overhead. The cost depends on line length and token count.
 
 ### Reuse Lexer Instances
 
@@ -134,7 +152,7 @@ No need to manually cache lexers.
 
 ### GIL Python (3.13 and earlier)
 
-With the GIL, parallel highlighting provides limited benefit:
+Historical comparison only. Rosettes 0.2.0 requires Python 3.14 or later. A GIL-enabled interpreter limits CPU-bound Python threads.
 
 | Workers | Speedup |
 |---------|---------|
@@ -143,7 +161,7 @@ With the GIL, parallel highlighting provides limited benefit:
 | 4 | 1.15x |
 | 8 | 1.2x |
 
-The GIL prevents true parallelism, but I/O overlapping provides some benefit.
+Threads can still overlap I/O while the GIL is enabled.
 
 ### Free-Threading (3.14t)
 
@@ -156,7 +174,7 @@ With free-threading enabled, true parallelism is achieved:
 | 4 | 3.2x |
 | 8 | 4.5x |
 
-Near-linear scaling up to 4 workers, then diminishing returns due to memory bandwidth.
+In this example the gain per extra worker falls after four workers.
 
 ---
 
@@ -192,17 +210,8 @@ print(f"Average: {time/100*1000:.2f}ms")
 
 ## Characteristics
 
-| Feature | Rosettes |
-|---------|----------|
-| Time complexity | O(n) guaranteed |
-| ReDoS vulnerable | No |
-| Parallel support | Native `highlight_many()` |
-| Free-threading | Optimized |
-| Memory per token | 72 bytes |
-| Dependencies | None |
-
----
+Compare complete builds as well as individual calls. A change that speeds up
+one lexer may have little effect on a site that spends most of its time reading files.
 
 ## Next Steps
 - [[docs/highlighting/parallel|Parallel Processing]] — Using `highlight_many()`
-

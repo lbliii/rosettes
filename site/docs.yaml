@@ -5,12 +5,11 @@ brand: true
 site:
   name: Rosettes
   tagline: Syntax highlighting in Python
-  description: Render a snippet and compare its token classes with the selectors in
-    your Pygments stylesheet.
+  description: Turn source code into HTML with Python and style it with CSS.
   mark: R
   home:
     cta_primary:
-      label: Highlight code
+      label: Get started
       href: /docs/get-started/
     cta_secondary:
       label: Style the output
@@ -23,24 +22,23 @@ site:
         href: /docs/
         kicker: Explore
         title: Rosettes
-        blurb: Render a snippet and compare its token classes with the selectors in
-          your Pygments stylesheet.
+        blurb: Turn source code into HTML with Python and style it with CSS.
       links:
       - href: /docs/get-started/
-        label: Highlight code
-        blurb: Syntax highlighting in Python
+        label: Get started
+        blurb: Write a complete web page with highlighted code.
         icon: book-open
       - href: /docs/styling/
         label: Style the output
-        blurb: Rosettes documentation
+        blurb: Match CSS rules to tokens or reuse a Pygments theme.
         icon: code
       - href: /product/
-        label: Product
-        blurb: See how the library works.
+        label: How it works
+        blurb: Inspect tokens and compare output formats.
         icon: layers
       - href: /use-cases/
-        label: Use cases
-        blurb: Follow a task from example to result.
+        label: Examples
+        blurb: Mark a line, try a theme or preview code in a terminal.
         icon: code
     develop:
       menu_label: Tools

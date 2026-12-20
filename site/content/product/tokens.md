@@ -9,16 +9,17 @@ weight: 10
 
 ## Find the selector
 
-A highlighter classifies text. A stylesheet decides how those classes look. Start with a small example so that you can see where the two meet.
+Print the HTML for the greeting on the homepage. Find `def` and `return` in the output.
 
 ```python
 from rosettes import highlight
 
-html = highlight("def hello(): pass", "python")
+source = 'def greet():\n    return "Hello"'
+html = highlight(source, "python")
 print(html)
 ```
 
-Look for `<span class="syntax-declaration">def</span>`. Your stylesheet can target that token without changing how other words appear.
+Look for `<span class="syntax-declaration">def</span>`. The word `return` has the class `syntax-control`, so the rule below changes only `def` in this example.
 
 ## Give declarations their own color
 
@@ -29,6 +30,6 @@ Look for `<span class="syntax-declaration">def</span>`. Your stylesheet can targ
 }
 ```
 
-Render the block against your actual page background. Check the contrast in both themes before applying the same rule to every code block.
+Add the rule to the [quickstart page](/docs/get-started/quickstart/) after its other rules. Check the contrast in both themes before applying the same rule to every code block.
 
 [Explore CSS classes](/docs/styling/css-classes/)

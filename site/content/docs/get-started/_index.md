@@ -1,6 +1,6 @@
 ---
 title: Get Started
-description: Install Rosettes and highlight your first code block with a Python syntax highlighter built for secure HTML output
+description: Install Rosettes and inspect the HTML for a Python function.
 draft: false
 weight: 10
 lang: en
@@ -21,63 +21,38 @@ cascade:
 icon: arrow-clockwise
 ---
 
+[Make a page with CSS](./quickstart/) or inspect the HTML first.
+
 ## Install
 
+In a Python 3.14+ environment, run this command.
+
 ```bash
-pip install rosettes
+python -m pip install rosettes
 ```
 
-Requires Python 3.14 or later. See [[docs/get-started/installation|installation]] for alternative methods.
+[Other installation options](./installation/)
 
 ## Highlight Code
 
 ```python
 from rosettes import highlight
 
-html = highlight("def hello(): print('world')", "python")
+source = '''def greet():
+    return "Hello"'''
+html = highlight(source, "python")
 print(html)
 ```
 
-Output:
-
-```html
-<div class="rosettes" data-language="python">
-  <pre><code><span class="syntax-keyword">def</span> ...
-```
+Look for `<span class="syntax-declaration">def</span>` in the output.
+Rosettes marks each part of the function. CSS supplies the colors.
 
 ## What's Next?
 
-:::{cards}
-:columns: 1-2-3
-:gap: medium
-
-:::{card} Quickstart
-:icon: zap
-:link: ./quickstart
-:description: Highlight code in 2 minutes
-:badge: Start Here
-Complete walkthrough from install to styled output.
-:::{/card}
-
-:::{card} Parallel Processing
-:icon: cpu
-:link: ../highlighting/parallel
-:description: Process multiple blocks concurrently
-For sites with many code blocks, `highlight_many()` provides 1.5-2x speedup.
-:::{/card}
-
-:::{card} Styling
-:icon: palette
-:link: ../styling/
-:description: CSS classes and themes
-Use semantic classes or Pygments-compatible themes.
-:::{/card}
-
-:::{/cards}
+- [Save the greeting as a web page](./quickstart/) with a small stylesheet.
+- [Print it in a terminal](../formatters/terminal/) with ANSI colors.
+- [Match an existing Pygments theme](../styling/pygments-themes/).
 
 ## Quick Links
 
-- [[docs/reference/api|API Reference]] — Complete function signatures
-- [[docs/reference/languages|Languages]] — All 55 supported languages
-- [[docs/about/comparison|vs Pygments]] — Feature and performance comparison
-
+[Languages and aliases](../reference/languages/) · [API reference](../reference/api/) · [Choosing Rosettes](../about/comparison/)

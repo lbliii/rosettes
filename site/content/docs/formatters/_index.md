@@ -20,11 +20,9 @@ icon: format_paint
 
 # Formatters
 
-Rosettes supports multiple output formats through a modular formatter system.
+Pick the format for the destination. Keep the original source if you also offer a download.
 
 ## Available Formatters
-
-Rosettes comes with three built-in formatters:
 
 | Formatter | Alias | Output | Description |
 |-----------|-------|--------|-------------|
@@ -39,7 +37,7 @@ You can specify a formatter by name in the `highlight()` function:
 ```python
 from rosettes import highlight
 
-# Default is HTML
+code = 'def greet():\n    return "Hello"'
 html = highlight(code, "python")
 
 # Use terminal output
@@ -88,12 +86,9 @@ print(formatter.name)  # 'terminal'
 
 ## Performance & Optimization
 
-Built-in formatters are optimized for performance:
-- **Fast Path**: When no line numbers or highlighting are needed, formatters use a zero-allocation path.
-- **Pre-computation**: Static elements like ANSI codes or HTML spans are pre-computed at module load time.
-- **Streaming**: Formatters yield chunks instead of building large strings in memory.
-
----
+`highlight()` returns a complete string. If you need chunks, call a formatter’s
+`format()` method with an iterator of tokens. To compare costs on your data,
+see [performance](../about/performance/).
 
 ## Next Steps
 
@@ -101,4 +96,3 @@ Built-in formatters are optimized for performance:
 - [[docs/formatters/terminal|Terminal Formatter]] — ANSI colors for consoles
 - [[docs/formatters/null|Null Formatter]] — Raw text output
 - [[docs/extending/custom-formatter|Custom Formatter]] — Build your own formatter
-

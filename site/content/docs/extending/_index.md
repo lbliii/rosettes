@@ -2,7 +2,7 @@
 title: Extending
 description: Custom formatters, palettes, and advanced integration
 draft: false
-weight: 40
+weight: 48
 lang: en
 type: doc
 cascade:
@@ -20,7 +20,7 @@ icon: starburst
 
 # Extending
 
-Build custom formatters, color palettes, and integrate Rosettes into your application.
+Use [CSS](../styling/) to change colors on a single page. For a shared palette, a new output format or code analysis, work with the Python API.
 
 ## Overview
 
@@ -39,4 +39,3 @@ Rosettes provides three extension points:
 :include: pages
 :fields: title, description, icon
 :::
-

@@ -24,7 +24,7 @@ icon: bookmark
 
 # Reference
 
-Complete technical documentation for Rosettes' APIs, types, and configuration.
+These examples target Rosettes 0.2.0. The [module index](/api/) follows the repository and can include unreleased changes.
 
 ## What Do You Need?
 
@@ -42,8 +42,3 @@ Complete technical documentation for Rosettes' APIs, types, and configuration.
 | "How do I highlight multiple blocks?" | [[docs/highlighting/parallel|Parallel Processing]] |
 | "What token types exist?" | [[docs/reference/token-types|Token Types]] |
 | "How do I style highlighted code?" | [[docs/styling/|Styling]] |
-
-:::{note}
-**Reference** documents *what* is available (exhaustive, lookup-oriented). **Guides** explain *how* to accomplish tasks (goal-oriented).
-:::
-

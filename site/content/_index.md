@@ -1,31 +1,29 @@
 ---
 title: Rosettes | Syntax highlighting in Python
-description: Render a snippet and compare its token classes with the selectors in your Pygments stylesheet.
+description: Highlight source code in Python and put the result on a web page with a few lines of CSS.
 layout: home
 ---
 
-**Beta · Python 3.14+**
+Install Rosettes in a Python 3.14+ environment. The package is in beta and has no runtime dependencies.
 
 ```bash
-pip install rosettes
+python -m pip install rosettes
 ```
 
 ```python
 from rosettes import highlight
 
-print(highlight("def hello(): pass", "python"))
-print(highlight("def hello(): pass", "python", css_class_style="pygments"))
+source = '''def greet():
+    return "Hello"'''
+html = highlight(source, "python")
+print(html)
 ```
 
-Look for the token around `def`. The default formatter emits
-`syntax-declaration`. The Pygments option emits `kd`. Compare the emitted classes against your theme on one
-page before replacing your current formatter. [Choose a style](/docs/styling/).
+The result is an HTML fragment. Look for `<span class="syntax-declaration">def</span>`.
+Your CSS sets the color of every declaration.
+
+[Save a complete page with CSS](/docs/get-started/quickstart/)
 
 ## Continue
 
-- [Product overview](/product/)
-- [Use cases](/use-cases/)
-- [Highlight code](/docs/get-started/)
-- [Style the output](/docs/styling/)
-- [Browse the documentation](/docs/)
-- [How Rosettes works](https://github.com/lbliii/rosettes/blob/main/docs/architecture-guide.md)
+[Supported languages](/docs/reference/languages/) · [Styling](/docs/styling/) · [API reference](/docs/reference/api/) · [Architecture](https://github.com/lbliii/rosettes/blob/main/docs/architecture-guide.md)

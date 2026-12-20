@@ -17,7 +17,17 @@ icon: globe
 
 # Supported Languages
 
-Rosettes supports 60 languages and formats with hand-written state machine lexers.
+Pass a name from the first column or one of its aliases. Rosettes 0.2.0
+recognizes 60 languages and formats. If a code fence has no label, use
+`plaintext` to keep the HTML wrapper and escape the text.
+
+```python
+from rosettes import highlight, supports_language
+
+label = "js"
+language = label if supports_language(label) else "plaintext"
+print(highlight('const greeting = "Hello"', language))
+```
 
 ## Language List
 
@@ -151,7 +161,7 @@ Rosettes supports 60 languages and formats with hand-written state machine lexer
 |----------|---------|-------------|
 | `pkl` | | Apple Pkl configuration |
 | `cue` | | CUE configuration |
-| `tree` | | Tree-sitter output |
+| `tree` | | Tree-sitter queries |
 | `kida` | | Kida template language |
 | `jinja` | `jinja2`, `j2` | Jinja2 templates |
 | `plaintext` | `text`, `txt` | Plain text (no highlighting) |
@@ -165,7 +175,7 @@ from rosettes import list_languages, supports_language
 
 # List all languages
 print(list_languages())
-# ['bash', 'c', 'clojure', 'cpp', 'css', ...]
+# ['bash', 'c', 'clojure', 'cpp', 'csharp', ...]
 
 # Check specific language
 supports_language("python")   # True
@@ -182,6 +192,7 @@ All aliases map to their canonical language:
 ```python
 from rosettes import highlight
 
+code = "x = 1"
 # These are all equivalent
 highlight(code, "python")
 highlight(code, "py")
@@ -209,4 +220,3 @@ html = highlight(code, "python")
 ```
 
 For automatic detection, consider using a separate library like `pygments.lexers.guess_lexer()` or filename-based detection.
-

@@ -17,7 +17,7 @@ icon: arrow-right
 
 # Migrate from Pygments
 
-Switch from Pygments to Rosettes for faster, safer HTML syntax highlighting.
+Try one page before switching your whole site. Keep a copy of the original so you can compare colors and line formatting.
 
 ## Prerequisites
 
@@ -28,7 +28,7 @@ Switch from Pygments to Rosettes for faster, safer HTML syntax highlighting.
 ## Step 1: Install Rosettes
 
 ```bash
-pip install rosettes
+python -m pip install rosettes
 ```
 
 ## Step 2: Update Imports
@@ -37,7 +37,8 @@ pip install rosettes
 
 ```python
 from pygments import highlight
-from pygments.lexers import get_lexer_by_name, PythonLexer
+from pygments.lexers import get_lexer_by_name, TextLexer
+from pygments.util import ClassNotFound
 from pygments.formatters import HtmlFormatter
 ```
 
@@ -72,24 +73,22 @@ def highlight_code(code: str, language: str) -> str:
     return highlight(code, language, css_class_style="pygments")
 ```
 
-Key differences:
-- Single import instead of three
-- `css_class_style="pygments"` for theme compatibility
-- `supports_language()` for validation
+The fallback keeps the text of unknown code fences and escapes it for HTML.
 
 ## Step 4: Keep Your CSS
 
-Your existing Pygments CSS theme works unchanged:
+Load your existing stylesheet. Check that it has rules for the classes Rosettes emits.
 
 ```css
 /* Your existing Pygments theme */
-.highlight { background: #272822; }
+.highlight { background: #272822; color: #f8f8f2; }
+.highlight .kd { color: #66d9ef; }
 .highlight .k { color: #66d9ef; }
 .highlight .nf { color: #a6e22e; }
 /* ... */
 ```
 
-Rosettes generates the same CSS classes when using `css_class_style="pygments"`.
+For Python, look for `.kd` on `def` and `.n` on the name that follows. A rule for `.nf` won’t reach that name.
 
 ## Step 5: Update Line Highlighting (Optional)
 
@@ -108,11 +107,12 @@ formatter = HtmlFormatter(
 html = highlight(
     code,
     language,
-    show_linenos=True,
     hl_lines={2, 3, 4},  # Note: set, not list
     css_class_style="pygments",
 )
 ```
+
+Rosettes 0.2.0 wraps selected lines in `.hll`. If your theme needs a numbered gutter, [add it in the template](../../highlighting/line-highlighting/#line-numbers) or keep your current renderer.
 
 ## Step 6: Update Parallel Highlighting (Optional)
 
@@ -138,7 +138,7 @@ def highlight_many_rosettes(blocks):
     return highlight_many(blocks, css_class_style="pygments")
 ```
 
-Built-in, optimized, and thread-safe.
+Results follow the input order. For unknown languages, apply the same fallback as above.
 
 ## Complete Migration Example
 
@@ -147,7 +147,7 @@ Built-in, optimized, and thread-safe.
 ```python
 from pygments import highlight
 from pygments.lexers import get_lexer_by_name, TextLexer
-from pygments.lexers import ClassNotFound
+from pygments.util import ClassNotFound
 from pygments.formatters import HtmlFormatter
 
 class CodeHighlighter:
@@ -201,7 +201,6 @@ class CodeHighlighter:
         return highlight(
             code,
             language,
-            show_linenos=True,
             hl_lines=hl_lines,
             css_class_style="pygments",
         )
@@ -224,37 +223,37 @@ class CodeHighlighter:
 |----------|----------|
 | `get_lexer_by_name(lang)` | `get_lexer(lang)` |
 | `ClassNotFound` exception | `LookupError` exception |
-| `supports_language()` check | `supports_language(lang)` |
+| Check for `ClassNotFound` | `supports_language(lang)` |
 | `HtmlFormatter(cssclass=...)` | `highlight(..., css_class=...)` |
-| `HtmlFormatter(linenos=True)` | `highlight(..., show_linenos=True)` |
+| `HtmlFormatter(linenos=True)` | Add numbers in the template |
 | `hl_lines=[1,2,3]` | `hl_lines={1,2,3}` (set) |
 
 ## Known Differences
 
 | Aspect | Pygments | Rosettes |
 |--------|----------|----------|
-| Languages | 500+ | 55 |
-| Output formats | HTML, LaTeX, RTF, etc. | HTML only |
+| Languages | Broader coverage and plugins | [Check your languages](../../reference/languages/) |
+| Output formats | HTML, LaTeX, RTF, etc. | HTML, terminal, plain text |
 | `hl_lines` type | `list` | `set` or `frozenset` |
-| Line number format | Configurable | Fixed format |
+| Line number format | Configurable | Supplied by your page |
 
 ## Verification
 
-After migration, verify:
+Run these checks before switching the rest of the site.
 
-1. **Output looks the same**: Compare rendered HTML
-2. **CSS classes match**: Inspect generated class names
-3. **Performance improved**: Benchmark before/after
-4. **No errors**: Test with all your languages
+1. Compare the original and new pages in light and dark themes.
+2. Inspect the selectors on declarations, strings and comments.
+3. Time the same pages before and after.
+4. Test every language label, including an unknown one.
 
 ```python
 # Quick verification
 from rosettes import highlight
 
 html = highlight("def foo(): pass", "python", css_class_style="pygments")
-assert '<span class="k">def</span>' in html
-assert '<span class="nf">foo</span>' in html
-print("✅ Migration successful!")
+assert '<span class="kd">def</span>' in html
+assert '<span class="n">foo</span>' in html
+print("Both selectors match")
 ```
 
 ## Next Steps
@@ -262,4 +261,3 @@ print("✅ Migration successful!")
 - [[docs/highlighting/parallel|Parallel Processing]] — Optimize batch highlighting
 - [[docs/about/comparison|Comparison]] — Full Rosettes vs Pygments comparison
 - [[docs/styling/pygments-themes|Pygments Themes]] — Theme compatibility details
-

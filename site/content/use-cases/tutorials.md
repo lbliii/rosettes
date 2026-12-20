@@ -23,6 +23,12 @@ print(html)
 
 ## Verify the line
 
+Add this rule to a light page so the changed line stands out.
+
+```css
+.rosettes .hll { background: #ffe6a3; }
+```
+
 Line numbers start at one. Inspect the markup for `hll` on the second line. Pair the visual emphasis with the instruction “Change the greeting in the assignment to `message`” so the step still works without color.
 
 [Highlight specific lines](/docs/highlighting/line-highlighting/)

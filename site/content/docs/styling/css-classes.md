@@ -17,7 +17,7 @@ icon: tag
 
 # CSS Classes
 
-Rosettes outputs two class styles: semantic (readable) and Pygments (compatible).
+Choose semantic classes for a new stylesheet, Pygments classes for an existing one or hybrid mode for token-level rules.
 
 ## Semantic Classes
 
@@ -45,7 +45,7 @@ Semantic mode uses role-based class names. Each token maps to a `SyntaxRole`, wh
 | Class | Role | Example Tokens |
 |-------|------|----------------|
 | `.syntax-type` | TYPE | `MyClass`, `int`, `str`, `ValueError` |
-| `.syntax-function` | FUNCTION | `foo`, `print`, `len`, `range` |
+| `.syntax-function` | FUNCTION | `print`, `len`, `range` |
 | `.syntax-variable` | VARIABLE | `my_var`, `x`, `count` |
 | `.syntax-constant` | CONSTANT | `PI`, `MAX_SIZE`, `self`, `__name__` |
 | `.syntax-attribute` | ATTRIBUTE | `@property`, `.name`, `.value` |
@@ -84,7 +84,7 @@ Note: Plain text and whitespace receive no span (no class). They use the default
 
 ## Pygments Classes
 
-For drop-in compatibility with Pygments themes, use `css_class_style="pygments"`. Token types map directly to Pygments CSS class suffixes.
+To try a Pygments theme, use `css_class_style="pygments"`. Token types map directly to Pygments CSS class suffixes.
 
 ### Keywords
 
@@ -153,8 +153,8 @@ Output: `class="syntax-function syntax-name-builtin"` for `print`, `class="synta
 Override in CSS:
 
 ```css
-.syntax-name-builtin { color: var(--syntax-builtin); }
 .syntax-function { color: var(--syntax-function); }
+.syntax-name-builtin { color: var(--syntax-builtin); }
 ```
 
 ---
@@ -171,10 +171,8 @@ The HTML output is wrapped in a container:
 
 | Class | Description |
 |-------|-------------|
-| `.rosettes` | Container (semantic style) |
+| `.rosettes` | Container (semantic and hybrid styles) |
 | `.highlight` | Container (pygments style) |
-| `.lineno` | Line number |
-| `.line` | Line wrapper |
 | `.hll` | Highlighted line |
 
 ---

@@ -17,7 +17,7 @@ icon: code
 
 # Basic Usage
 
-The two primary functions for syntax highlighting.
+Use `highlight()` for a page or terminal. Use `tokenize()` to inspect the parts of the source yourself.
 
 ## `highlight()`
 
@@ -26,7 +26,8 @@ Generate HTML with syntax-highlighted code.
 ```python
 from rosettes import highlight
 
-html = highlight("def hello(): pass", "python")
+code = "def hello(): pass"
+html = highlight(code, "python")
 
 # Use terminal output
 ansi = highlight("def hello(): pass", "python", formatter="terminal")
@@ -40,13 +41,13 @@ ansi = highlight("def hello(): pass", "python", formatter="terminal")
 | `language` | `str` | required | Language name or alias |
 | `formatter` | `str \| Formatter` | `"html"` | Formatter name or instance |
 | `hl_lines` | `set[int]` | `None` | 1-based line numbers to highlight |
-| `show_linenos` | `bool` | `False` | Include line numbers |
+| `show_linenos` | `bool` | `False` | Accepted, no numbers in HTML 0.2.0 |
 | `css_class` | `str` | `None` | Container CSS class (HTML only) |
-| `css_class_style` | `str` | `"semantic"` | `"semantic"` or `"pygments"` (HTML only) |
+| `css_class_style` | `str` | `"semantic"` | `"semantic"`, `"semantic-hybrid"` or `"pygments"` (HTML only) |
 
 ### Language Aliases
 
-Languages accept multiple aliases:
+Use a [language name or alias](../../reference/languages/).
 
 ```python
 # These are equivalent
@@ -55,8 +56,8 @@ highlight(code, "py")
 highlight(code, "python3")
 
 # JavaScript aliases
-highlight(code, "javascript")
-highlight(code, "js")
+highlight("const x = 1", "javascript")
+highlight("const x = 1", "js")
 ```
 
 ### CSS Class Styles
@@ -65,16 +66,16 @@ highlight(code, "js")
 
 ```python
 html = highlight(code, "python")  # css_class_style="semantic"
-# <span class="syntax-keyword">def</span>
-# <span class="syntax-function">hello</span>
+# <span class="syntax-declaration">def</span>
+# <span class="syntax-variable">hello</span>
 ```
 
 **Pygments** — compatible with Pygments themes:
 
 ```python
 html = highlight(code, "python", css_class_style="pygments")
-# <span class="k">def</span>
-# <span class="nf">hello</span>
+# <span class="kd">def</span>
+# <span class="n">hello</span>
 ```
 
 ### Container Class
@@ -131,7 +132,7 @@ Each token is a `NamedTuple` with:
 
 ```python
 token = tokens[0]
-print(token.type)    # TokenType.NAME
+print(token.type.name)  # NAME
 print(token.value)   # 'x'
 print(token.line)    # 1
 print(token.column)  # 1
@@ -171,4 +172,3 @@ except LookupError as e:
 - [[docs/highlighting/parallel|Parallel Processing]] — `highlight_many()` for multiple blocks
 - [[docs/highlighting/line-highlighting|Line Highlighting]] — Highlight specific lines
 - [[docs/styling/css-classes|CSS Classes]] — Style your output
-

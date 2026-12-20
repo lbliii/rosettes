@@ -2,7 +2,11 @@
 
 import json
 import os
+import re
 import shutil
+import subprocess
+import sys
+import tempfile
 from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -31,6 +35,34 @@ def stage() -> None:
             portable = text.replace(root, "")
             json.loads(portable)
             metadata.write_text(portable)
+
+
+def verify_first_example() -> None:
+    """Keep the copyable script and the homepage tied to the publisher's PyPI wheel."""
+    from rosettes import highlight
+
+    def python_blocks(path: Path) -> list[str]:
+        return re.findall(r"^```python\n(.*?)^```$", path.read_text(), re.MULTILINE | re.DOTALL)
+
+    content = site / "content"
+    result, script, *_ = python_blocks(content / "docs/get-started/quickstart.md")
+    if python_blocks(site.parent / "README.md")[:2] != [result, script]:
+        raise ValueError("README and quickstart examples disagree")
+
+    fragment = highlight(result.rstrip("\n"), "python")
+    if fragment not in (public / "index.html").read_text():
+        raise ValueError("Homepage sample differs from the published formatter")
+
+    with tempfile.TemporaryDirectory() as directory:
+        example = Path(directory) / "example.py"
+        example.write_text(script)
+        subprocess.run([sys.executable, "-I", str(example)], cwd=directory, check=True)
+        page = (example.parent / "greeting.html").read_text()
+    if fragment not in page or not all(
+        f".rosettes .syntax-{role}" in page
+        for role in ("declaration", "variable", "control", "string")
+    ):
+        raise ValueError("Quickstart page lacks the greeting or its CSS")
 
 
 def verify_product_pages() -> None:
@@ -131,6 +163,7 @@ def verify_product_pages() -> None:
 
 
 def verify() -> None:
+    verify_first_example()
     verify_product_pages()
     catalog = json.loads((public / "catalog.json").read_text())
     if not catalog["pages"] or not (public / "search.json").stat().st_size:

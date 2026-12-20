@@ -14,7 +14,7 @@ Pick a page with declarations, strings and comments. Keep your existing CSS load
 ```python
 from rosettes import highlight
 
-sample = "def hello(): pass"
+sample = 'def greet():\n    return "Hello"  # change this string'
 html = highlight(sample, "python", css_class_style="pygments")
 print(html)
 ```

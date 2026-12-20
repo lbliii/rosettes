@@ -7,7 +7,7 @@ cascade:
   type: doc
   variant: standard
 category: documentation
-description: Documentation for the Rosettes Python syntax highlighter, including code highlighting, styling, and Pygments migration
+description: Put code on a page, style it or send it to a terminal.
 keywords:
 - documentation
 - syntax highlighting
@@ -28,81 +28,25 @@ icon: book-open
 
 ## Start Here
 
-New to Rosettes? Start here to highlight code, style the HTML output, process many
-blocks in parallel, and migrate from Pygments-compatible themes when needed.
+[Make a page with highlighted code](./get-started/quickstart/). Copy one Python script,
+open the file in a browser and change the color of a string.
 
-:::{cards}
-:columns: 2
-:gap: medium
-
-:::{card} Get Started
-:icon: arrow-clockwise
-:link: ./get-started/
-:description: Install Rosettes and highlight your first code block
-:::{/card}
-
-:::{card} API Reference
-:icon: bookmark
-:link: ./reference/api/
-:description: Complete API documentation with examples
-:::{/card}
-
-:::{/cards}
+Already using Pygments? [Test your stylesheet on one page](./tutorials/migrate-from-pygments/).
 
 ## Use Rosettes
 
-Learn how to highlight code, process blocks in parallel, style the output, and extend
-Rosettes for your workflows.
-
-:::{cards}
-:columns: 2
-:gap: medium
-
-:::{card} Highlighting
-:icon: code
-:link: ./highlighting/
-:description: Basic usage, parallel processing, and line highlighting
-:::{/card}
-
-:::{card} Styling
-:icon: palette
-:link: ./styling/
-:description: CSS classes, Pygments themes, and custom styling
-:::{/card}
-
-:::{card} Extending
-:icon: starburst
-:link: ./extending/
-:description: Custom formatters and advanced integration
-:::{/card}
-
-:::{card} Tutorials
-:icon: notepad
-:link: ./tutorials/
-:description: Step-by-step guides for common scenarios and migrations
-:::{/card}
-
-:::{/cards}
+| I want to… | Guide |
+| --- | --- |
+| Install with pip or uv | [Installation](./get-started/installation/) |
+| Turn a snippet into HTML | [Highlighting](./highlighting/basic-usage/) |
+| Point out an edit in a tutorial | [Highlight specific lines](./highlighting/line-highlighting/) |
+| Change the colors | [Styling](./styling/) |
+| Print code in a terminal | [Formatters](./formatters/) |
+| Render a site full of code fences | [Batch highlighting](./highlighting/parallel/) |
+| Write a renderer or inspect tokens | [Extending Rosettes](./extending/) |
 
 ## Look It Up
 
-Technical specifications, supported languages, and architecture details.
+[Languages and aliases](./reference/languages/) · [CSS classes](./styling/css-classes/) · [Function signatures](./reference/api/) · [Configuration](./reference/configuration/) · [Token types](./reference/token-types/)
 
-:::{cards}
-:columns: 2
-:gap: medium
-
-:::{card} Reference
-:icon: bookmark
-:link: ./reference/
-:description: API, token types, languages, and configuration
-:::{/card}
-
-:::{card} About
-:icon: info
-:link: ./about/
-:description: Architecture, performance, comparisons, and design philosophy
-:::{/card}
-
-:::{/cards}
-
+[Compare highlighters](./about/comparison/) · [Measure performance](./about/performance/) · [Architecture](./about/architecture/) · [Troubleshooting](./about/faq/)

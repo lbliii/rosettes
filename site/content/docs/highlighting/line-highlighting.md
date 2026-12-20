@@ -17,132 +17,71 @@ icon: list
 
 # Line Highlighting
 
-Draw attention to specific lines or add line numbers to code blocks.
-
 ## Highlight Specific Lines
 
-Use `hl_lines` to highlight specific lines:
+Use `hl_lines` to point to an edit. Count from one, including blank lines.
+This example puts a span with class `hll` around the second line, including its indentation.
 
 ```python
 from rosettes import highlight
 
-code = '''def greet(name):
-    message = f"Hello, {name}!"
-    return message
-'''
-
-# Highlight line 2 (1-based indexing)
-html = highlight(code, "python", hl_lines={2})
-```
-
-The highlighted line receives the `.hll` CSS class:
-
-```html
-<div class="rosettes" data-language="python">
-  <pre><code>
-    <span class="line">def greet(name):</span>
-    <span class="line hll">    message = f"Hello, {name}!"</span>
-    <span class="line">    return message</span>
-  </code></pre>
-</div>
+source = 'def greet():\n    return "Hello"'
+html = highlight(source, "python", hl_lines={2})
+print(html)
 ```
 
 ### Multiple Lines
 
-Pass a set of line numbers:
-
-```python
-# Highlight lines 2 and 3
-html = highlight(code, "python", hl_lines={2, 3})
-
-# Highlight a range
-html = highlight(code, "python", hl_lines=set(range(2, 5)))  # lines 2, 3, 4
-```
+Use `hl_lines={2, 4}` for two separate lines or `hl_lines=set(range(2, 5))` for lines 2 through 4.
 
 ### Styling Highlighted Lines
 
-```css
-/* Subtle background highlight */
-.rosettes .hll {
-  background-color: rgba(255, 255, 0, 0.1);
-  display: block;
-}
+Add a background to the selected text. Keep the span inline because the source already contains line breaks.
 
-/* Or with a border */
-.rosettes .hll {
-  border-left: 3px solid #f1fa8c;
-  padding-left: 0.5em;
-  margin-left: -0.5em;
-}
+```css
+.rosettes .hll { background: #ffe6a3; color: #191518; }
 ```
 
----
+Check the token colors against the new background. Name the change in the surrounding text too, for example “Replace the greeting on line 2.”
 
 ## Line Numbers
 
-Add line numbers with `show_linenos`:
+The HTML formatter in Rosettes 0.2.0 accepts `show_linenos=True` but emits
+neither numbers nor `.line` wrappers. For a gutter, put a separate column
+beside the complete fragment so the lexer can still read multiline strings.
 
 ```python
-html = highlight(code, "python", show_linenos=True)
-```
-
-Output structure:
-
-```html
-<div class="rosettes" data-language="python">
-  <pre><code>
-    <span class="lineno">1</span><span class="line">def greet(name):</span>
-    <span class="lineno">2</span><span class="line">    message = f"Hello, {name}!"</span>
-    <span class="lineno">3</span><span class="line">    return message</span>
-  </code></pre>
-</div>
+def numbered(source, html):
+    count = source.count("\n") + 1
+    numbers = "\n".join(str(i) for i in range(1, count + 1))
+    gutter = f'<pre class="lineno" aria-hidden="true">{numbers}</pre>'
+    return f'<div class="listing">{gutter}{html}</div>'
 ```
 
 ### Styling Line Numbers
 
-```css
-.rosettes .lineno {
-  color: #6272a4;
-  user-select: none;  /* Don't include in copy */
-  padding-right: 1em;
-  text-align: right;
-  min-width: 2em;
-  display: inline-block;
-}
-```
+Match the font, padding and line height in both columns. Let the whole listing scroll.
 
----
+```css
+.listing { display: flex; overflow: auto; }
+.listing pre { margin: 0; padding: 1em; font: 1rem/1.5 monospace; }
+.listing .lineno { opacity: 0.7; text-align: right; user-select: none; }
+```
 
 ## Combining Options
 
-Use both together:
+Pass the same source to both calls. Insert `listing` in the page body.
 
 ```python
-html = highlight(
-    code,
-    "python",
-    show_linenos=True,
-    hl_lines={2, 3},
-)
+html = highlight(source, "python", hl_lines={2})
+listing = numbered(source, html)
 ```
-
----
 
 ## Performance Note
 
-Line highlighting and line numbers use the "slow path" internally, which processes tokens line-by-line. For maximum performance without these features, the "fast path" streams tokens directly.
-
-| Mode | Use Case | Relative Speed |
-|------|----------|----------------|
-| Fast path | No line features | 1.0x |
-| Slow path | `hl_lines` or `show_linenos` | ~0.85x |
-
-The difference is negligible for most use cases.
-
----
+Line emphasis requires position tracking. For blocks without emphasized lines,
+omit `hl_lines` and leave `show_linenos` off.
 
 ## Next Steps
 
-- [[docs/styling/css-classes|CSS Classes]] — Full list of CSS classes
-- [[docs/highlighting/basic-usage|Basic Usage]] — Core `highlight()` API
-
+[Style the tokens](../../styling/css-classes/) · [Highlight multiple blocks](../parallel/)

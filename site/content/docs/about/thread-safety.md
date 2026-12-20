@@ -18,7 +18,7 @@ icon: shield
 
 # Thread Safety
 
-Rosettes is thread-safe by design, with explicit support for Python's free-threading mode (PEP 703, available in 3.13t+).
+Rosettes is thread-safe by design, with explicit support for Python's free-threading mode (PEP 703, available in 3.14t+).
 
 ## Thread-Safe Guarantees
 
@@ -112,21 +112,9 @@ class FormatConfig:
 
 ## Free-Threading Support (PEP 703)
 
-Rosettes declares itself safe for free-threaded Python via the `_Py_mod_gil` attribute:
-
-```python
-def __getattr__(name: str) -> object:
-    if name == "_Py_mod_gil":
-        return 0  # Py_MOD_GIL_NOT_USED
-    raise AttributeError(f"module 'rosettes' has no attribute {name!r}")
-```
-
-This tells free-threaded Python (3.13t+) that Rosettes:
-- Does not require the GIL
-- Can run with true parallelism
-- Is safe for concurrent access without locks
-
----
+Rosettes runs on standard and free-threaded Python 3.14+. Check the running
+interpreter with `sys._is_gil_enabled()`. Installing the package alone does
+not change the interpreter mode.
 
 ## Concurrent Usage Patterns
 
@@ -164,7 +152,7 @@ def process(code: str) -> list:
 from rosettes import highlight_many
 
 # Designed for parallel execution
-blocks = [(code, lang) for code, lang in code_blocks]
+blocks = [("print(42)", "python")] * 8
 results = highlight_many(blocks)  # Thread pool internally
 ```
 
@@ -192,7 +180,7 @@ rosettes.SOME_SETTING = True  # ❌ No effect, not supported
 
 ## Performance on Free-Threaded Python
 
-On free-threaded Python (3.13t+), `highlight_many()` provides true parallelism:
+Earlier measurements compared the same batches with and without the GIL.
 
 | Scenario | GIL Python | Free-Threading | Speedup |
 |----------|------------|----------------|---------|
@@ -202,7 +190,7 @@ On free-threaded Python (3.13t+), `highlight_many()` provides true parallelism:
 
 *Numbers are illustrative. Actual performance varies by hardware, code complexity, and Python version. See [[docs/about/performance|Performance]] for benchmarking details.*
 
-The speedup comes from true parallel execution without GIL contention.
+Measure your own workload. Thread setup can outweigh the savings for short blocks.
 
 ---
 
@@ -228,13 +216,12 @@ else:
 
 | Pattern | File |
 |---------|------|
-| PEP 703 declaration | [src/rosettes/__init__.py](https://github.com/lbliii/rosettes/blob/main/src/rosettes/__init__.py) |
+| Package entry point | [src/rosettes/__init__.py](https://github.com/lbliii/rosettes/blob/main/src/rosettes/__init__.py) |
 | Token (immutable NamedTuple) | [src/rosettes/_types.py](https://github.com/lbliii/rosettes/blob/main/src/rosettes/_types.py) |
 | Lexer registry (functools.cache) | [src/rosettes/_registry.py](https://github.com/lbliii/rosettes/blob/main/src/rosettes/_registry.py) |
-| highlight_many (parallel) | [src/rosettes/_parallel.py](https://github.com/lbliii/rosettes/blob/main/src/rosettes/_parallel.py) |
+| highlight_many (parallel) | [src/rosettes/__init__.py](https://github.com/lbliii/rosettes/blob/main/src/rosettes/__init__.py) |
 
 ## Next Steps
 
 - [[docs/highlighting/parallel|Parallel Processing]] — Using `highlight_many()`
 - [[docs/about/performance|Performance]] — Benchmarks and optimization
-

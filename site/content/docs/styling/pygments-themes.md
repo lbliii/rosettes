@@ -18,55 +18,46 @@ icon: palette
 
 # Pygments Themes
 
-Rosettes supports Pygments-compatible CSS classes, allowing you to use any existing Pygments theme.
+Check a familiar snippet against your stylesheet. Rosettes can use Pygments class names, but the lexers can assign different classes to the same word.
 
 ## Enable Pygments Classes
 
 ```python
 from rosettes import highlight
 
+code = 'def greet():\n    return "Hello"'
 html = highlight(code, "python", css_class_style="pygments")
 ```
 
-This generates HTML with Pygments class names:
+The wrapper is `.highlight`. The first two words get these spans.
 
 ```html
-<div class="highlight" data-language="python">
-  <pre><code><span class="k">def</span> <span class="nf">hello</span>...
+<span class="kd">def</span> <span class="n">greet</span>
 ```
 
 ## Using a Pygments Theme
 
 ### Option 1: CDN
 
-Popular themes are available via CDN:
-
-```html
-<!-- Monokai -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/monokai.min.css">
-
-<!-- Dracula -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/dracula.min.css">
-```
-
-:::{note}
-highlight.js themes work with Pygments classes since they use the same class names.
-:::
+If you host CSS on a CDN, link to your Pygments stylesheet in the page head.
+Check that the file contains selectors like `.highlight .kd`. A highlight.js
+theme uses different class names such as `.hljs-keyword`.
 
 ### Option 2: Generate from Pygments
 
 If you have Pygments installed:
 
 ```bash
-pygmentize -S monokai -f html > monokai.css
+pygmentize -S monokai -f html -a .highlight > monokai.css
 ```
 
 ### Option 3: Copy a Theme
 
-Here's Monokai as an example:
+For a small Monokai-style example, add these rules to your page.
 
 ```css
-.highlight { background: #272822; }
+.highlight { background: #272822; color: #f8f8f2; }
+.highlight .kd { color: #66d9ef; }
 .highlight .c { color: #75715e } /* Comment */
 .highlight .k { color: #66d9ef } /* Keyword */
 .highlight .n { color: #f8f8f2 } /* Name */
@@ -122,7 +113,7 @@ If you're switching from Pygments to Rosettes:
 
 1. Keep your existing CSS theme
 2. Use `css_class_style="pygments"`
-3. No CSS changes needed
+3. Check declarations, strings and comments in each theme. Add rules for any unmatched classes.
 
 ```python
 # Before (Pygments)
@@ -130,6 +121,7 @@ from pygments import highlight as pyg_highlight
 from pygments.lexers import PythonLexer
 from pygments.formatters import HtmlFormatter
 
+code = 'def greet():\n    return "Hello"'
 html = pyg_highlight(code, PythonLexer(), HtmlFormatter())
 
 # After (Rosettes)
@@ -144,4 +136,3 @@ html = highlight(code, "python", css_class_style="pygments")
 
 - [[docs/styling/custom-themes|Custom Themes]] — Build your own theme
 - [[docs/tutorials/migrate-from-pygments|Migration Guide]] — Full migration walkthrough
-

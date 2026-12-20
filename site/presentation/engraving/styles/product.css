@@ -421,21 +421,30 @@ body.fura-root[data-fura-presentation] {
     font-size: clamp(35px, 3.5vw, 56px);
     margin: 18px 0;
   }
-  & .set pre {
-    font-size: clamp(20px, 2.2vw, 35px);
-    line-height: 1.5;
-    margin-bottom: 25px;
+  & .sample pre {
+    font: clamp(18px, 2vw, 30px)/1.5 var(--mono);
+    margin-bottom: 28px;
+    padding: 0.65em 0.85em;
+    white-space: pre;
   }
-  & .set pre b {
+  & .sample code {
+    font: inherit;
+    color: var(--ink);
+  }
+  & .sample :is(.syntax-declaration, .syntax-control) {
     color: var(--accent);
   }
-  & .set pre i {
-    font-style: normal;
+  & .sample .syntax-variable {
     color: var(--other);
   }
-  & .set pre u {
-    text-decoration: none;
+  & .sample .syntax-string {
     color: light-dark(#11634c, #a8d7cb);
+  }
+  & .press {
+    border-top: 1px solid;
+  }
+  & .set .under {
+    margin-top: 18px;
   }
   & .selector {
     margin-bottom: 24px;
@@ -702,8 +711,8 @@ body.fura-root[data-fura-presentation] {
     & .press h2 {
       margin: 14px 0 27px;
     }
-    & .press pre {
-      font-size: 22px;
+    & .press .set {
+      margin-top: 24px;
     }
     & .selector {
       margin-bottom: 16px;

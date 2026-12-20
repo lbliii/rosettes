@@ -18,29 +18,25 @@ icon: cpu
 
 # Parallel Processing
 
-For sites with many code blocks, `highlight_many()` provides concurrent processing with 1.5-2x speedup on Python 3.14t.
+Collect the code fences in reading order. Each result has the same position
+as its source, so you can put it back in the right page.
 
 ## When to Use
 
-| Scenario | Recommendation |
-|----------|----------------|
-| < 8 blocks | Use `highlight()` in a loop |
-| 8+ blocks | Use `highlight_many()` |
-| 50+ blocks on 3.14t | Significant speedup |
-
-The overhead of thread management makes `highlight_many()` slower for small batches. Rosettes automatically falls back to sequential processing for < 8 blocks.
-
----
+Use `highlight()` for a single snippet. Use `highlight_many()` when you have
+a collection. Rosettes 0.2.0 runs fewer than eight blocks sequentially.
+At eight or more it creates a thread pool. Small snippets can take longer
+when thread setup costs more than the work.
 
 ## `highlight_many()`
 
-Highlight multiple code blocks in parallel.
+Mix ordinary pairs with `HighlightItem` when one block needs line emphasis.
 
 ```python
-from rosettes import highlight_many
+from rosettes import HighlightItem, highlight_many
 
 blocks = [
-    ("def foo(): pass", "python"),
+    HighlightItem("x = 1\nprint(x)", "python", hl_lines=frozenset({2})),
     ("const x = 1;", "javascript"),
     ("fn main() {}", "rust"),
     ('{"key": "value"}', "json"),
@@ -54,16 +50,16 @@ results = highlight_many(blocks)
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `items` | `Iterable[tuple[str, str]]` | required | (code, language) tuples |
+| `items` | `Iterable` | required | (code, language) pairs or `HighlightItem` |
 | `max_workers` | `int` | `min(4, cpu_count)` | Thread count |
-| `css_class_style` | `str` | `"semantic"` | `"semantic"` or `"pygments"` |
+| `css_class_style` | `str` | `"semantic"` | `"semantic"`, `"semantic-hybrid"` or `"pygments"` |
 
 ### Worker Count
 
-The default of 4 workers is optimal based on benchmarking:
+The default caps the pool at four workers. Try other limits on your workload.
 
 ```python
-# Default: 4 workers (optimal)
+# Default worker limit
 results = highlight_many(blocks)
 
 # Custom worker count
@@ -99,7 +95,7 @@ for i, tokens in enumerate(results):
 
 ## Free-Threading Performance
 
-On Python 3.14t with free-threading enabled (PEP 703), `highlight_many()` provides true parallelism:
+With the GIL disabled, separate blocks can run in parallel. These historical timings compare interpreter modes. They do not predict the gain on a new site.
 
 | Blocks | GIL Python | Free-Threading | Speedup |
 |--------|------------|----------------|---------|
@@ -109,20 +105,13 @@ On Python 3.14t with free-threading enabled (PEP 703), `highlight_many()` provid
 
 ### Why It Works
 
-Rosettes is thread-safe by design:
-
-1. **Immutable tokens**: `Token` is a `NamedTuple`
-2. **Local-only state**: Lexers use only local variables during tokenization
-3. **No shared mutable data**: No global state to contend for
-4. **PEP 703 declaration**: Module declares itself safe for free-threading
-
----
+Tokens are immutable and each lexer call keeps its own position. If you pass
+a custom formatter, make sure concurrent calls can safely share it.
 
 ## Example: Static Site Generator
 
 ```python
 from rosettes import highlight_many
-from pathlib import Path
 
 def highlight_all_code_blocks(pages: list[dict]) -> list[dict]:
     """Highlight all code blocks across all pages."""
@@ -152,4 +141,3 @@ def highlight_all_code_blocks(pages: list[dict]) -> list[dict]:
 
 - [[docs/about/thread-safety|Thread Safety]] — How Rosettes achieves thread safety
 - [[docs/about/performance|Performance]] — Benchmarks and optimization tips
-

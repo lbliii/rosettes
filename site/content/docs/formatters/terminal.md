@@ -35,9 +35,9 @@ print(ansi)  # Displays colored output in your terminal
 
 ## Features
 
-- **ANSI Colors**: Uses standard 16-color ANSI escape sequences compatible with almost all terminal emulators.
-- **High Performance**: Pre-computes escape sequences for all token types, ensuring the highlighting loop is as fast as possible.
-- **Zero Configuration**: Automatically maps semantic roles to appropriate terminal colors.
+The formatter maps roles to ANSI escape sequences. The terminal chooses the
+actual shades. [Check whether output is going to a terminal](/use-cases/terminal/)
+before printing colors in a command-line tool.
 
 ## Color Mapping
 
@@ -63,4 +63,3 @@ Like all Rosettes components, the `TerminalFormatter` is fully thread-safe and o
 
 - [[docs/formatters/html|HTML Formatter]] — Output for web browsers
 - [[docs/formatters/null|Null Formatter]] — Raw text output
-
