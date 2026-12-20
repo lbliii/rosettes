@@ -45,10 +45,7 @@ to line three, so the call needs `hl_lines={3}`.
 If the span is present, try the CSS below. A stylesheet scoped to
 `.highlight` or `.codehilite` will miss the default `.rosettes` wrapper.
 To keep your existing CSS, [enable Pygments class names](../../styling/pygments-themes/)
-and [compare the two highlighting calls](../../tutorials/migrate-from-pygments/). When debugging
-[Python Markdown with CodeHilite](https://python-markdown.github.io/extensions/code_hilite/),
-enable fenced code, declare the language and check that the generated
-Pygments stylesheet uses the same wrapper class as the page.
+and [compare the two highlighting calls](../../tutorials/migrate-from-pygments/). If every token looks the same, [trace a plain Python Markdown fence from HTML to CSS](../../styling/css-classes/#why-python-markdown-code-blocks-have-no-colors).
 
 ### Multiple Lines
 
