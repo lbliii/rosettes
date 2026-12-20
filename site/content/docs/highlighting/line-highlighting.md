@@ -1,7 +1,7 @@
 ---
 title: "Highlight specific lines in HTML code blocks with Python"
 nav_title: "Line Highlighting"
-description: "Use Rosettes hl_lines to mark one line or a range, style the hll class with CSS and check how blank lines affect numbering."
+description: "Highlight specific lines with Python, align line numbers when code wraps and reuse a Pygments theme with Rosettes."
 draft: false
 weight: 30
 lang: en
@@ -97,6 +97,51 @@ Match the font, padding and line height in both columns. Let the whole listing s
 .listing pre { margin: 0; padding: 1em; font: 1rem/1.5 monospace; }
 .listing .lineno { opacity: 0.7; text-align: right; user-select: none; }
 ```
+
+### Why do line numbers drift after I apply a Pygments theme?
+
+The code looks right on a wide screen. On a phone the long line wraps,
+and every number below it is one row early. A gutter counts source
+lines. A browser lays out visual rows.
+
+```text
+Wrapped code                 Scroll the whole listing
+1  def greeting(             1  def greeting(name):
+2      name):                2      return name
+       return name
+```
+
+Start with the `numbered` function above. If your custom stylesheet
+targets `.highlight .k`, ask Rosettes for Pygments-style classes.
+Inspect the actual tokens before reusing a [Pygments stylesheet](https://pygments.org/docs/quickstart/#bringing-in-the-styles).
+
+```python
+from pathlib import Path
+from rosettes import highlight
+
+source = 'def greeting(name):\n    return name'
+html = highlight(source, "python", css_class_style="pygments")
+assert 'class="highlight"' in html and 'class="k">return' in html
+css = """
+.listing { display:flex; overflow:auto; max-width:18ch; }
+.listing pre, .listing code { font: 1rem/1.5 monospace; white-space: pre; }
+.listing pre { margin:0; padding:0.5rem; }
+.listing .lineno { user-select:none; }
+.highlight .k, .highlight .kd { color:#7138a7; font-weight:bold; }
+"""
+Path("theme.html").write_text(
+    "<!doctype html><title>Gutter check</title><style>" + css + "</style>"
+    + numbered(source, html), encoding="utf-8"
+)
+```
+
+Open `theme.html`. Scroll sideways. The purple `return` stays beside
+2. If it drifts, inspect the computed line height and top padding on
+both `pre` elements, then check the nested `code`. If it stays aligned
+but loses color, look for `.rosettes .syntax-control` versus
+`.highlight .k`. The default [Patitas Markdown integration](https://lbliii.github.io/patitas/docs/syntax/code/)
+uses semantic classes. Match that wrapper and selector when styling a
+rendered guide.
 
 ## Combining Options
 
