@@ -31,6 +31,11 @@ html = highlight(source, "python", hl_lines={2})
 print(html)
 ```
 
+With a background on `.hll`, the return statement stands out.
+
+<pre><code>def greet():
+    <mark>return "Hello"</mark></code></pre>
+
 ### Why is the line still plain?
 
 Open the generated HTML and find `class="hll"`. If it is missing, check
@@ -38,7 +43,9 @@ the line count. Adding a blank line before `return` moves the statement
 to line three, so the call needs `hl_lines={3}`.
 
 If the span is present, try the CSS below. A stylesheet scoped to
-`.highlight` or `.codehilite` will miss a Rosettes wrapper. When debugging
+`.highlight` or `.codehilite` will miss the default `.rosettes` wrapper.
+To keep your existing CSS, [enable Pygments class names](../../styling/pygments-themes/)
+and [compare the two highlighting calls](../../tutorials/migrate-from-pygments/). When debugging
 [Python Markdown with CodeHilite](https://python-markdown.github.io/extensions/code_hilite/),
 enable fenced code, declare the language and check that the generated
 Pygments stylesheet uses the same wrapper class as the page.
