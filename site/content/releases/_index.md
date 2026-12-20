@@ -39,7 +39,7 @@ pip install --upgrade rosettes
 
 :::{/tab-set}
 
-## Browse Releases
+## Release notes by version
 
-Releases appear below in reverse chronological order (newest first). Click any release to read the full details.
-
+- **0.2.x** · [0.2.0](/releases/0.2.0/)
+- **0.1.x** · [0.1.0](/releases/0.1.0/)
