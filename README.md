@@ -80,6 +80,8 @@ depend on before [migrating](https://lbliii.github.io/rosettes/docs/tutorials/mi
 If [Python-Markdown shows code without colors](https://lbliii.github.io/rosettes/docs/styling/css-classes/#why-python-markdown-code-blocks-have-no-colors), inspect the wrapper and token classes.
 [Trace other problems in the published page](https://lbliii.github.io/lbliii/python-docs-troubleshooting/).
 
+[Preview syntax highlighting and CSS](https://lbliii.github.io/lbliii/syntax-highlighting-playground/) · [Download the Python example](https://lbliii.github.io/lbliii/assets/labs/rosettes.zip) · [Pygments vs Rosettes on Python source](https://lbliii.github.io/lbliii/pygments-rosettes-highlighting/)
+
 ## More ways to use the same lexer
 
 ```python
