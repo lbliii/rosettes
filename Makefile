@@ -79,11 +79,11 @@ ty:
 
 docs: install-docs
 	@echo "Building documentation site..."
-	PYTHON_GIL=0 .publisher/.venv/bin/fura --app-root site export --fresh
+	PYTHON_GIL=0 .publisher/.venv/bin/fura --app-root site build --full
 
 docs-serve: install-docs
 	@echo "Starting documentation dev server..."
-	PYTHON_GIL=0 .publisher/.venv/bin/fura --app-root site serve --author
+	PYTHON_GIL=0 .publisher/.venv/bin/fura --app-root site serve
 
 # =============================================================================
 # Build & Release
