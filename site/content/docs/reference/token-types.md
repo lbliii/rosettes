@@ -20,6 +20,20 @@ nav_title: "Token Types"
 
 Use `token.type.name` for the enum name and `token.type.value` for the short code. Plain text and whitespace can appear without spans.
 
+For example, find the selector for `if` in a Pygments stylesheet.
+
+```python
+from rosettes import tokenize
+
+keyword = next(iter(tokenize("if ready:", "python")))
+print(keyword.type.name, keyword.type.value)  # KEYWORD k
+```
+
+The first column below gives the name `KEYWORD`. In Pygments mode the
+corresponding CSS selector is `.k`. If you see a class starting with
+`syntax-` in your HTML, [check the class style](/docs/formatters/html/)
+before changing the color.
+
 ## Keywords
 
 | TokenType | Pygments Class | Description | Example |
