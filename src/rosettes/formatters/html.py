@@ -167,6 +167,9 @@ def _span_lookup(style: CssClassStyle, prefix: str) -> Callable[[TokenType], str
 class HtmlFormatter:
     """HTML formatter with streaming output.
 
+    To mark one line in a code sample, see the
+    [custom line class example](https://lbliii.github.io/rosettes/docs/formatters/html/#advanced-configuration).
+
     Thread-safe: all state is immutable or local to method calls.
     Instances are frozen dataclasses and can be safely shared across threads.
 
