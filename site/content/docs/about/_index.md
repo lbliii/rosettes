@@ -20,10 +20,11 @@ icon: info
 nav_title: "About"
 ---
 
-# About Rosettes
+# When to use Rosettes for syntax highlighting
 
-Rosettes started as the syntax highlighter for the Bengal static site generator.
-Its name comes from the markings on a Bengal cat.
+Use Rosettes when you want the same source code highlighted on a web page
+and in a terminal. Save the tokens in a list, then give each formatter
+its own iterator over that list.
 
 ## Core Principles
 
@@ -36,6 +37,9 @@ for a page and a command-line preview.
 The package runs on Python 3.14+ without runtime dependencies. Check your
 [languages](../reference/languages/) and [output formats](../formatters/)
 first. If build time matters, [measure a representative page](./performance/).
+
+Rosettes started as the syntax highlighter for the Bengal static site generator.
+Its name comes from the markings on a Bengal cat.
 
 ## In This Section
 
