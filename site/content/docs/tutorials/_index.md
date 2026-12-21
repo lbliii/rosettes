@@ -1,6 +1,6 @@
 ---
-title: Tutorials
-description: Reuse a Pygments theme and check the rendered result.
+title: "Rosettes tutorials for migrating a code renderer"
+description: "Move an existing Python highlighting workflow to Rosettes and check its output in a browser."
 draft: false
 weight: 45
 lang: en
@@ -16,9 +16,10 @@ keywords:
 - pygments migration
 - code highlighting
 icon: notepad
+nav_title: "Tutorials"
 ---
 
-# Tutorials
+# Rosettes tutorials for migrating a code renderer
 
 Try a page with a declaration, a comment and a string. These tokens help you spot differences between highlighters.
 

@@ -1,6 +1,6 @@
 ---
-title: Terminal Formatter
-description: ANSI-colored output for command-line interfaces
+title: "Print syntax-highlighted code in a Python terminal"
+description: "Use the terminal formatter to display source code with ANSI colors in a command-line application."
 draft: false
 weight: 20
 lang: en
@@ -14,9 +14,10 @@ keywords:
 - ansi colors
 - console output
 icon: terminal
+nav_title: "Terminal Formatter"
 ---
 
-# Terminal Formatter
+# Print syntax-highlighted code in a Python terminal
 
 Generates ANSI-colored text for display in terminal consoles.
 

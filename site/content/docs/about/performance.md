@@ -1,6 +1,6 @@
 ---
-title: Performance
-description: Benchmarks and performance characteristics
+title: "Measuring Rosettes syntax highlighting performance"
+description: "Check the benchmark workload and environment before comparing highlighting times with your own code."
 draft: false
 weight: 30
 lang: en
@@ -14,9 +14,10 @@ keywords:
 - speed
 - optimization
 icon: zap
+nav_title: "Performance"
 ---
 
-# Performance
+# Measuring Rosettes syntax highlighting performance
 
 Measure the time to render the code on a typical page. Include short snippets,
 large files and the languages you publish. Compare the same output options

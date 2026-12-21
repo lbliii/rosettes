@@ -1,6 +1,6 @@
 ---
-title: API Reference
-description: Signatures and examples for highlighting, tokenizing and choosing a formatter.
+title: "Rosettes Python function signatures and examples"
+description: "Check the arguments and return values for highlighting code, tokenizing source and selecting a formatter."
 draft: false
 weight: 10
 lang: en
@@ -14,9 +14,10 @@ keywords:
 - highlight
 - tokenize
 icon: code
+nav_title: "API Reference"
 ---
 
-# API Reference
+# Rosettes Python function signatures and examples
 
 For the published 0.2.0 API, start with `highlight()` for a string or `tokenize()` for tokens. The [module index](/api/) tracks the source checkout.
 

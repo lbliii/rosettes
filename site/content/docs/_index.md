@@ -1,5 +1,5 @@
 ---
-title: Documentation
+title: "Rosettes syntax highlighting for Python projects"
 draft: false
 weight: 5
 lang: en
@@ -7,7 +7,7 @@ cascade:
   type: doc
   variant: standard
 category: documentation
-description: Put code on a page, style it or send it to a terminal.
+description: "Choose HTML or terminal output, style the result and find the lexer for your source language."
 keywords:
 - documentation
 - syntax highlighting
@@ -22,9 +22,10 @@ tags:
 - documentation
 variant: overview
 icon: book-open
+nav_title: "Documentation"
 ---
 
-# Documentation
+# Rosettes syntax highlighting for Python projects
 
 ## Start Here
 

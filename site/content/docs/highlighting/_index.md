@@ -1,6 +1,6 @@
 ---
-title: Highlighting
-description: Core APIs and patterns for code highlighting, tokenization, and parallel highlighting in Rosettes
+title: "Highlight or tokenize source code with Rosettes"
+description: "Choose a highlighting call, inspect tokens, emphasize selected lines or process multiple code blocks."
 draft: false
 weight: 20
 lang: en
@@ -17,9 +17,10 @@ keywords:
 - code highlighting
 - parallel highlighting
 icon: code
+nav_title: "Highlighting"
 ---
 
-# Highlighting
+# Highlight or tokenize source code with Rosettes
 
 Rosettes provides two core functions: `highlight()` for HTML output and `tokenize()` for raw tokens.
 

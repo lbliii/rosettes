@@ -1,6 +1,6 @@
 ---
-title: FAQ
-description: Frequently asked questions about Rosettes
+title: "Rosettes syntax highlighting questions and answers"
+description: "Find answers about supported languages, highlighting behavior and using Rosettes in Python projects."
 draft: false
 weight: 50
 lang: en
@@ -12,9 +12,10 @@ keywords:
 - questions
 - help
 icon: info
+nav_title: "FAQ"
 ---
 
-# FAQ
+# Rosettes syntax highlighting questions and answers
 
 ## General
 

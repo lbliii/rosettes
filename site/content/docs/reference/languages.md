@@ -1,6 +1,6 @@
 ---
-title: Supported Languages
-description: All 60 supported languages and formats with aliases
+title: "Rosettes language names and lexer aliases"
+description: "Find the identifier to pass to highlight() for a programming language or file format."
 draft: false
 weight: 30
 lang: en
@@ -13,9 +13,10 @@ keywords:
 - supported
 - lexers
 icon: globe
+nav_title: "Supported Languages"
 ---
 
-# Supported Languages
+# Rosettes language names and lexer aliases
 
 Pass a name from the first column or one of its aliases. Rosettes 0.2.0
 recognizes 60 languages and formats. If a code fence has no label, use

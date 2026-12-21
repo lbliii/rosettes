@@ -1,6 +1,6 @@
 ---
-title: Architecture
-description: State machine lexer design and internals
+title: "How the Rosettes lexer turns source into tokens"
+description: "Follow the lexer state machine as it recognizes source text and passes tokens to a formatter."
 draft: false
 weight: 10
 lang: en
@@ -14,9 +14,10 @@ keywords:
 - lexer
 - design
 icon: cpu
+nav_title: "Architecture"
 ---
 
-# Architecture
+# How the Rosettes lexer turns source into tokens
 
 A lexer tracks where it is in the source. The same quote can open a string, close it or follow an escape character.
 

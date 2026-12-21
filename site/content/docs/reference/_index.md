@@ -1,6 +1,6 @@
 ---
-title: Reference
-description: Complete API documentation for Rosettes highlighting functions, token types, languages, and configuration
+title: "Rosettes API, language aliases and token reference"
+description: "Look up a function, find a lexer name or match a token type to a CSS class."
 draft: false
 weight: 50
 lang: en
@@ -20,9 +20,10 @@ menu:
   main:
     weight: 30
 icon: bookmark
+nav_title: "Reference"
 ---
 
-# Reference
+# Rosettes API, language aliases and token reference
 
 These examples target Rosettes 0.2.0. The [module index](/api/) follows the repository and can include unreleased changes.
 

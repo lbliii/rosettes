@@ -1,6 +1,6 @@
 ---
-title: Quickstart
-description: Write a complete HTML page with Python and CSS, then open it in a browser.
+title: "Create a syntax-highlighted HTML page with Python"
+description: "Render a Python function with Rosettes, add CSS and open the finished HTML file in a browser."
 draft: false
 weight: 20
 lang: en
@@ -13,11 +13,12 @@ keywords:
 - first steps
 - hello world
 icon: zap
+nav_title: "Quickstart"
 ---
 
-# Quickstart
+# Create a syntax-highlighted HTML page with Python
 
-The page will show this function.
+Rosettes produces a fragment of HTML. To see colors in a browser, put that fragment and a matching stylesheet in the same document. Start with this function.
 
 ```python
 def greet():

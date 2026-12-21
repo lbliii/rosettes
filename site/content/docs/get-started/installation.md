@@ -1,6 +1,6 @@
 ---
-title: Installation
-description: Install Rosettes using pip, uv, or from source
+title: "Install Rosettes with pip, uv or a source checkout"
+description: "Choose an installation method for a Python project or set up a local checkout for development."
 draft: false
 weight: 10
 lang: en
@@ -13,9 +13,10 @@ keywords:
 - uv
 - python 3.14
 icon: download
+nav_title: "Installation"
 ---
 
-# Installation
+# Install Rosettes with pip, uv or a source checkout
 
 ## Requirements
 

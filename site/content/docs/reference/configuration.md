@@ -1,6 +1,6 @@
 ---
-title: Configuration
-description: Configuration classes and options
+title: "Configure Rosettes lexers and formatters"
+description: "Compare formatter defaults for wrapper elements, class prefixes and language attributes with per-call options."
 draft: false
 weight: 40
 lang: en
@@ -13,9 +13,10 @@ keywords:
 - options
 - settings
 icon: settings
+nav_title: "Configuration"
 ---
 
-# Configuration
+# Configure Rosettes lexers and formatters
 
 For most pages, pass options to [highlight()](../api/). Use the frozen
 configuration objects when calling a lexer or formatter directly.
