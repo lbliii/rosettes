@@ -1,6 +1,6 @@
 ---
-title: Custom Formatter
-description: Build custom output formats beyond HTML
+title: "Write a custom Rosettes token formatter"
+description: "Turn a stream of syntax tokens into an output format your application can consume."
 draft: false
 weight: 10
 lang: en
@@ -13,9 +13,10 @@ keywords:
 - terminal
 - latex
 icon: code
+nav_title: "Custom Formatter"
 ---
 
-# Custom Formatter
+# Write a custom Rosettes token formatter
 
 Build custom formatters for terminal output, LaTeX, or any other format.
 

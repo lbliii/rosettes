@@ -1,5 +1,5 @@
 ---
-title: Choosing Rosettes
+title: "Choosing between Rosettes and Pygments"
 description: When Rosettes fits, how it compares to Pygments-style highlighters, and when to choose alternatives
 draft: false
 weight: 40
@@ -15,9 +15,10 @@ keywords:
 - pygments alternative
 - python syntax highlighter
 icon: bar-chart
+nav_title: "Choosing Rosettes"
 ---
 
-# Choosing Rosettes
+# Choosing between Rosettes and Pygments
 
 Check one real page before switching highlighters. Start with the code fences
 you publish most often and one that needs a plugin.

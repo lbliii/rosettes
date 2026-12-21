@@ -1,6 +1,6 @@
 ---
-title: About
-description: Architecture, comparisons, and design philosophy for the Rosettes Python syntax highlighter
+title: "When to use Rosettes for syntax highlighting"
+description: "Explore the lexer design, compare output options and check the performance evidence for your workload."
 draft: false
 weight: 60
 lang: en
@@ -17,6 +17,7 @@ keywords:
 - python syntax highlighter
 - pygments alternative
 icon: info
+nav_title: "About"
 ---
 
 # About Rosettes

@@ -1,6 +1,6 @@
 ---
-title: Thread Safety
-description: Thread-safe design and free-threading support
+title: "Using Rosettes from multiple Python threads"
+description: "Learn what to share across highlighting tasks and how Rosettes handles concurrent calls on free-threaded Python."
 draft: false
 weight: 20
 lang: en
@@ -14,9 +14,10 @@ keywords:
 - PEP 703
 - concurrent
 icon: shield
+nav_title: "Thread Safety"
 ---
 
-# Thread Safety
+# Using Rosettes from multiple Python threads
 
 Rosettes is thread-safe by design, with explicit support for Python's free-threading mode (PEP 703, available in 3.14t+).
 

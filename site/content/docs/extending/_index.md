@@ -1,6 +1,6 @@
 ---
-title: Extending
-description: Custom formatters, palettes, and advanced integration
+title: "Extend Rosettes with custom output formats"
+description: "Choose a formatter or palette when the built-in HTML and terminal output do not match your application."
 draft: false
 weight: 48
 lang: en
@@ -16,9 +16,10 @@ keywords:
 - formatter
 - palette
 icon: starburst
+nav_title: "Extending"
 ---
 
-# Extending
+# Extend Rosettes with custom output formats
 
 Use [CSS](../styling/) to change colors on a single page. For a shared palette, a new output format or code analysis, work with the Python API.
 

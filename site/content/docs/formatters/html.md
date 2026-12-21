@@ -1,6 +1,6 @@
 ---
-title: HTML Formatter
-description: Return an HTML fragment and choose the classes for your stylesheet.
+title: "Generate highlighted HTML fragments with Rosettes"
+description: "Inspect the wrapper and token classes so your CSS selectors match the HTML a page receives."
 draft: false
 weight: 10
 lang: en
@@ -13,9 +13,10 @@ keywords:
 - semantic
 - pygments
 icon: html
+nav_title: "HTML Formatter"
 ---
 
-# HTML Formatter
+# Generate highlighted HTML fragments with Rosettes
 
 The default renderer escapes source text and wraps it in `<div><pre><code>`. [Add CSS](../../get-started/quickstart/) to see colors.
 

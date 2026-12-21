@@ -1,6 +1,6 @@
 ---
-title: Custom Themes
-description: Build your own syntax highlighting theme
+title: "Create a custom syntax theme for Rosettes"
+description: "Write CSS for the wrapper and token classes you want to color, then test the theme on a code sample."
 draft: false
 weight: 30
 lang: en
@@ -13,9 +13,10 @@ keywords:
 - colors
 - styling
 icon: palette
+nav_title: "Custom Themes"
 ---
 
-# Custom Themes
+# Create a custom syntax theme for Rosettes
 
 Create a custom syntax highlighting theme with semantic classes.
 

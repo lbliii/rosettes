@@ -1,6 +1,6 @@
 ---
-title: Token Types
-description: Look up token names, short classes and semantic roles.
+title: "Map Rosettes tokens to CSS classes"
+description: "Find the semantic role and short class name behind a token before adjusting your stylesheet."
 draft: false
 weight: 20
 lang: en
@@ -13,9 +13,10 @@ keywords:
 - TokenType
 - enum
 icon: tag
+nav_title: "Token Types"
 ---
 
-# Token Types
+# Map Rosettes tokens to CSS classes
 
 Use `token.type.name` for the enum name and `token.type.value` for the short code. Plain text and whitespace can appear without spans.
 

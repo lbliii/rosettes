@@ -1,6 +1,6 @@
 ---
-title: Formatters
-description: Output formatters for HTML, terminal, and more
+title: "Choose an output formatter for Rosettes"
+description: "Compare HTML, ANSI terminal colors and unformatted text for the same source code."
 draft: false
 weight: 40
 lang: en
@@ -16,9 +16,10 @@ keywords:
 - html
 - null
 icon: format_paint
+nav_title: "Formatters"
 ---
 
-# Formatters
+# Choose an output formatter for Rosettes
 
 Pick the format for the destination. Keep the original source if you also offer a download.
 

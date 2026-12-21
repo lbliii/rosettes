@@ -1,6 +1,6 @@
 ---
-title: Styling
-description: CSS classes, themes, and visual customization for Rosettes and Pygments-compatible output
+title: "Style syntax-highlighted code from Rosettes"
+description: "Choose semantic classes or Pygments-compatible output and troubleshoot selectors that leave code unstyled."
 draft: false
 weight: 30
 lang: en
@@ -19,9 +19,10 @@ keywords:
 - pygments themes
 - syntax highlighting css
 icon: palette
+nav_title: "Styling"
 ---
 
-# Styling
+# Style syntax-highlighted code from Rosettes
 
 Rosettes adds classes to the HTML. The browser needs rules for those classes.
 If the code looks like plain text, inspect a word such as `def` and match the

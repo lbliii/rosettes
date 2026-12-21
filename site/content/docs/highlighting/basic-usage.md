@@ -1,6 +1,6 @@
 ---
-title: Basic Usage
-description: Using highlight() and tokenize() for syntax highlighting
+title: "When to use highlight() or tokenize() in Rosettes"
+description: "Generate colored output for a browser or terminal, or inspect the individual tokens for your own formatter."
 draft: false
 weight: 10
 lang: en
@@ -13,9 +13,10 @@ keywords:
 - tokenize
 - basic usage
 icon: code
+nav_title: "Basic Usage"
 ---
 
-# Basic Usage
+# When to use highlight() or tokenize() in Rosettes
 
 Use `highlight()` for a page or terminal. Use `tokenize()` to inspect the parts of the source yourself.
 

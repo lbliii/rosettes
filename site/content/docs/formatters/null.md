@@ -1,6 +1,6 @@
 ---
-title: Null Formatter
-description: Raw, unformatted text output
+title: "Return plain text with the Rosettes null formatter"
+description: "Keep the original text when a destination cannot display HTML or ANSI colors."
 draft: false
 weight: 30
 lang: en
@@ -13,9 +13,10 @@ keywords:
 - raw text
 - benchmarking
 icon: blur_off
+nav_title: "Null Formatter"
 ---
 
-# Null Formatter
+# Return plain text with the Rosettes null formatter
 
 The Null Formatter yields raw, unformatted text.
 

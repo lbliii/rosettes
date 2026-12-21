@@ -1,6 +1,6 @@
 ---
-title: Pygments Themes
-description: Use existing Pygments themes with Rosettes
+title: "Use a Pygments stylesheet with Rosettes HTML"
+description: "Enable Pygments class names and inspect the emitted spans when a theme leaves some tokens unstyled."
 draft: false
 weight: 20
 lang: en
@@ -14,9 +14,10 @@ keywords:
 - monokai
 - dracula
 icon: palette
+nav_title: "Pygments Themes"
 ---
 
-# Pygments Themes
+# Use a Pygments stylesheet with Rosettes HTML
 
 Check a familiar snippet against your stylesheet. Rosettes can use Pygments class names, but the lexers can assign different classes to the same word.
 

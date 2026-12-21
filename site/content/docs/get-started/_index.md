@@ -1,6 +1,6 @@
 ---
-title: Get Started
-description: Install Rosettes and inspect the HTML for a Python function.
+title: "Start highlighting code with Rosettes"
+description: "Install the package, highlight a small Python function and inspect the HTML it returns."
 draft: false
 weight: 10
 lang: en
@@ -19,6 +19,7 @@ category: onboarding
 cascade:
   type: doc
 icon: arrow-clockwise
+nav_title: "Get Started"
 ---
 
 [Make a page with CSS](./quickstart/) or inspect the HTML first.

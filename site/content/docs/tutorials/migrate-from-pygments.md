@@ -1,6 +1,6 @@
 ---
-title: Migrate from Pygments
-description: Switch from Pygments to Rosettes for HTML highlighting
+title: "Replace Pygments highlighting calls with Rosettes"
+description: "Translate a Python HTML highlighting call and compare the resulting markup before changing your renderer."
 draft: false
 weight: 10
 lang: en
@@ -13,9 +13,10 @@ keywords:
 - pygments
 - switch
 icon: arrow-right
+nav_title: "Migrate from Pygments"
 ---
 
-# Migrate from Pygments
+# Replace Pygments highlighting calls with Rosettes
 
 Try one page before switching your whole site. Keep a copy of the original so you can compare colors and line formatting.
 
