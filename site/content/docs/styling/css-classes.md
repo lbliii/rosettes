@@ -81,6 +81,35 @@ Run `highlight('print("hello")', "python")` with `highlight` imported from `rose
 
 The names depend on the language and token. If you want to mark an entire line, [style the highlighted line](../../highlighting/line-highlighting/) instead.
 
+### Can I keep my Pygments stylesheet?
+
+Your existing theme colors Python declarations with `.highlight .kd`.
+Changing the highlighter leaves the word `def` on the screen, but the
+rule stops matching. Before rewriting the theme, try the same line with
+two output settings.
+
+```python
+from rosettes import highlight
+
+source = "def total(price, tax):\n    return price + tax"
+print(highlight(source, "python", css_class_style="semantic"))
+print(highlight(source, "python", css_class_style="pygments"))
+```
+
+| Rosettes setting | Selector for this `def` | Does the old rule match? |
+|---|---|---|
+| `semantic` | `.rosettes .syntax-declaration` | No |
+| `pygments` | `.highlight .kd` | Yes |
+
+[Keep the CSS still and switch the markup](https://lbliii.github.io/lbliii/syntax-highlighting-playground/#compare).
+The download writes two Python fragments. Inspect the outer element
+and the span around `def` in each one.
+
+If you maintain a Pygments theme, the second setting lets you reuse
+this rule while migrating one page at a time. If you own a new theme,
+the first gives you readable names. Check the rest of your languages
+before switching the whole site. Token choices can differ between lexers.
+
 ## Semantic Classes
 
 Semantic mode uses role-based class names. Each token maps to a `SyntaxRole`, which determines the CSS class. Themes define colors for roles, not individual token types.
