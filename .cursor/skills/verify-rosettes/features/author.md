@@ -24,5 +24,5 @@ Runs an API driver over snippets, all languages, token fixtures, and palettes, t
 
 ## Gotchas
 
-- show_linenos=True currently does not change the output.
+- show_linenos=True emits `<span class="lineno">` numbers.
 - The adaptive github palette uses generate_css().

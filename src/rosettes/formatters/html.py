@@ -8,6 +8,7 @@ Thread-safe by design — no mutable shared state.
 - Dual CSS class output: semantic (.syntax-function) or Pygments (.nf)
 - CSS custom properties for runtime theming
 - Line highlighting (hl_lines parameter)
+- Line numbers (show_linenos parameter)
 - Streaming output (generator-based)
 
 **Design Philosophy:**
@@ -267,20 +268,31 @@ class HtmlFormatter:
     ) -> Iterator[str]:
         """Format tokens as HTML with streaming output.
 
-        Dispatches to the fast path when no line highlighting is needed,
-        otherwise delegates to _format_with_hl_lines().
+        Dispatches to the fast path when no line highlighting or line numbers
+        are needed, otherwise delegates to the line-number or hl_lines path.
         """
         if config is None:
             config = FormatConfig()
 
-        # Fast path: no line highlighting
-        if not self.config.hl_lines:
+        # Fast path: no line highlighting or line numbers
+        if not self.config.hl_lines and not self.config.show_linenos:
             fast_tokens = ((t.type, t.value) for t in tokens)
             yield from self.format_fast(fast_tokens, config)
             return
 
-        # Slow path: line highlighting
+        # Slow path: line numbers need their own pass so each source line
+        # can start with a `.lineno` span. Line highlighting keeps the
+        # original streaming path when numbers are off.
+        if self.config.show_linenos:
+            yield from self._format_with_linenos(tokens, config)
+            return
+
         yield from self._format_with_hl_lines(tokens, config)
+
+    def _lineno_span(self, line: int, width: int) -> str:
+        """Return the line-number span documented for `.lineno` styling."""
+        label = str(line).rjust(width)
+        return f'<span class="{self.config.lineno_class}">{label}</span>'
 
     def _format_with_hl_lines(
         self,
@@ -347,6 +359,86 @@ class HtmlFormatter:
                     in_hl = current_line in hl_lines
                 if in_hl:
                     yield hl_span_open
+
+        if in_hl:
+            yield span_close
+
+        if config.wrap_code:
+            yield "</code></pre></div>"
+
+    def _format_with_linenos(
+        self,
+        tokens: Iterator[Token],
+        config: FormatConfig,
+    ) -> Iterator[str]:
+        """Format tokens with line numbers and optional line highlighting.
+
+        Each source line starts with `<span class="lineno">` (or the
+        configured `lineno_class`), matching the documented CSS hook.
+        """
+        token_list = list(tokens)
+        hl_lines = self.config.hl_lines
+        span_open = _span_lookup(self.css_class_style, config.class_prefix)
+        container = config.css_class if config.css_class else self.container_class
+
+        escape = escape_html
+        hl_span_open = f'<span class="{self.config.hl_line_class}">'
+        span_close = _SPAN_CLOSE
+
+        last_line = 1
+        if token_list:
+            last_token = token_list[-1]
+            last_line = last_token.line + last_token.value.count("\n")
+        lineno_width = len(str(last_line))
+
+        if config.wrap_code:
+            data_lang_attr = (
+                f' data-language="{config.data_language}"' if config.data_language else ""
+            )
+            yield f'<div class="{container}"{data_lang_attr}><pre><code>'
+
+        current_line = 1
+        in_hl = current_line in hl_lines
+
+        yield self._lineno_span(current_line, lineno_width)
+        if in_hl:
+            yield hl_span_open
+
+        def emit_piece(token_type: TokenType, piece: str) -> Iterator[str]:
+            if not piece:
+                return
+            escaped = escape(piece)
+            template = span_open(token_type)
+            if template:
+                yield template
+                yield escaped
+                yield span_close
+            else:
+                yield escaped
+
+        for token in token_list:
+            while current_line < token.line:
+                if in_hl:
+                    yield span_close
+                yield "\n"
+                current_line += 1
+                in_hl = current_line in hl_lines
+                yield self._lineno_span(current_line, lineno_width)
+                if in_hl:
+                    yield hl_span_open
+
+            parts = token.value.split("\n")
+            for index, part in enumerate(parts):
+                if index > 0:
+                    if in_hl:
+                        yield span_close
+                    yield "\n"
+                    current_line += 1
+                    in_hl = current_line in hl_lines
+                    yield self._lineno_span(current_line, lineno_width)
+                    if in_hl:
+                        yield hl_span_open
+                yield from emit_piece(token.type, part)
 
         if in_hl:
             yield span_close

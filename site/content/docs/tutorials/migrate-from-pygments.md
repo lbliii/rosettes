@@ -149,7 +149,7 @@ html = highlight(
 )
 ```
 
-Rosettes 0.2.0 wraps selected lines in `.hll`. If your theme needs a numbered gutter, [add it in the template](../../highlighting/line-highlighting/#line-numbers) or keep your current renderer.
+Rosettes wraps selected lines in `.hll`. Pass `show_linenos=True` for `<span class="lineno">` numbers, or [see the line-number markup](../../highlighting/line-highlighting/#line-numbers).
 
 ## Step 6: Update Parallel Highlighting (Optional)
 
@@ -262,7 +262,7 @@ class CodeHighlighter:
 | `ClassNotFound` exception | `LookupError` exception |
 | Check for `ClassNotFound` | `supports_language(lang)` |
 | `HtmlFormatter(cssclass=...)` | `highlight(..., css_class=...)` |
-| `HtmlFormatter(linenos=True)` | Add numbers in the template |
+| `HtmlFormatter(linenos=True)` | `highlight(..., show_linenos=True)` |
 | `hl_lines=[1,2,3]` | `hl_lines={1,2,3}` (set) |
 
 ## Known Differences

@@ -76,80 +76,78 @@ Check the token colors against the new background. Name the change in the surrou
 
 ## Line Numbers
 
-The HTML formatter in Rosettes 0.2.0 accepts `show_linenos=True` but emits
-neither numbers nor `.line` wrappers. For a gutter, put a separate column
-beside the complete fragment so the lexer can still read multiline strings.
+Pass `show_linenos=True` to put a `<span class="lineno">` at the start of
+each source line. Style `.lineno` in CSS. The number stays on the same
+row as the code, so wrapped lines keep their source numbers.
 
 ```python
-def numbered(source, html):
-    count = source.count("\n") + 1
-    numbers = "\n".join(str(i) for i in range(1, count + 1))
-    gutter = f'<pre class="lineno" aria-hidden="true">{numbers}</pre>'
-    return f'<div class="listing">{gutter}{html}</div>'
+from rosettes import highlight
+
+source = 'def greet():\n    return "Hello"'
+html = highlight(source, "python", show_linenos=True)
+print(html)
 ```
+
+The formatter writes markup such as `<span class="lineno">1</span>` before
+the first line. `HighlightConfig.lineno_class` defaults to `"lineno"`.
 
 ### Styling Line Numbers
 
-Match the font, padding and line height in both columns. Let the whole listing scroll.
+Keep the number inline with the code. Match font and line height.
 
 ```css
-.listing { display: flex; overflow: auto; }
-.listing pre { margin: 0; padding: 1em; font: 1rem/1.5 monospace; }
-.listing .lineno { opacity: 0.7; text-align: right; user-select: none; }
+.rosettes .lineno {
+  opacity: 0.7;
+  text-align: right;
+  user-select: none;
+  display: inline-block;
+  min-width: 2.5em;
+  padding-right: 1.5em;
+}
 ```
 
 ### Why do line numbers drift after I apply a Pygments theme?
 
-The code looks right on a wide screen. On a phone the long line wraps,
-and every number below it is one row early. A gutter counts source
-lines. A browser lays out visual rows.
+The code looks right on a wide screen. On a phone a long line wraps.
+Because each `.lineno` sits on the same source line as the code, the
+number stays with that line. A separate gutter column can drift,
+because it counts source lines while the browser lays out visual rows.
 
-```text
-Wrapped code                 Scroll the whole listing
-1  def greeting(             1  def greeting(name):
-2      name):                2      return name
-       return name
-```
-
-Start with the `numbered` function above. If your custom stylesheet
-targets `.highlight .k`, ask Rosettes for Pygments-style classes.
-Inspect the actual tokens before reusing a [Pygments stylesheet](https://pygments.org/docs/quickstart/#bringing-in-the-styles).
+If your custom stylesheet targets `.highlight .k`, ask Rosettes for
+Pygments-style classes. Inspect the actual tokens before reusing a
+[Pygments stylesheet](https://pygments.org/docs/quickstart/#bringing-in-the-styles).
 
 ```python
 from pathlib import Path
 from rosettes import highlight
 
 source = 'def greeting(name):\n    return name'
-html = highlight(source, "python", css_class_style="pygments")
-assert 'class="highlight"' in html and 'class="k">return' in html
+html = highlight(source, "python", css_class_style="pygments", show_linenos=True)
+assert 'class="highlight"' in html and 'class="lineno"' in html
 css = """
-.listing { display:flex; overflow:auto; max-width:18ch; }
-.listing pre, .listing code { font: 1rem/1.5 monospace; white-space: pre; }
-.listing pre { margin:0; padding:0.5rem; }
-.listing .lineno { user-select:none; }
+.highlight { overflow:auto; max-width:18ch; }
+.highlight pre, .highlight code { font: 1rem/1.5 monospace; }
+.highlight .lineno { user-select:none; }
 .highlight .k, .highlight .kd { color:#7138a7; font-weight:bold; }
 """
 Path("theme.html").write_text(
     "<!doctype html><title>Gutter check</title><style>" + css + "</style>"
-    + numbered(source, html), encoding="utf-8"
+    + html, encoding="utf-8"
 )
 ```
 
-Open `theme.html`. Scroll sideways. The purple `return` stays beside
-2. If it drifts, inspect the computed line height and top padding on
-both `pre` elements, then check the nested `code`. If it stays aligned
-but loses color, look for `.rosettes .syntax-control` versus
+Open `theme.html`. The purple `return` stays beside 2. If it stays
+aligned but loses color, look for `.rosettes .syntax-control` versus
 `.highlight .k`. The default [Patitas Markdown integration](https://lbliii.github.io/patitas/docs/syntax/code/)
 uses semantic classes. Match that wrapper and selector when styling a
 rendered guide.
 
 ## Combining Options
 
-Pass the same source to both calls. Insert `listing` in the page body.
+Pass both options on the same call.
 
 ```python
-html = highlight(source, "python", hl_lines={2})
-listing = numbered(source, html)
+html = highlight(source, "python", hl_lines={2}, show_linenos=True)
 ```
 
 ## Performance Note

@@ -50,7 +50,7 @@ def highlight(
 | `language` | `str` | required | Language name or alias |
 | `formatter` | `str \| Formatter` | `"html"` | Formatter name or instance |
 | `hl_lines` | `set[int] \| None` | `None` | 1-based line numbers to highlight |
-| `show_linenos` | `bool` | `False` | Accepted in 0.2.0, no numbers in HTML |
+| `show_linenos` | `bool` | `False` | Prefix each source line with `<span class="lineno">` |
 | `css_class` | `str \| None` | `None` | Container CSS class (HTML only) |
 | `css_class_style` | `str` | `"semantic"` | `"semantic"`, `"semantic-hybrid"` or `"pygments"` (HTML only) |
 | `start` | `int` | `0` | Starting index in source string |

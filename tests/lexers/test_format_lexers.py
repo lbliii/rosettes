@@ -40,6 +40,27 @@ class TestEnvLexer:
         assert any(t.type == TokenType.COMMENT_SINGLE for t in tokens)
         assert "".join(t.value for t in tokens) == code
 
+    def test_nbsp_is_preserved(self) -> None:
+        """U+00A0 must remain in the concatenated token values."""
+        lexer = get_lexer("env")
+        for code in ("\u00a0", "KEY=value\u00a0", "KEY=\u00a0value", " \u00a0 "):
+            tokens = list(lexer.tokenize(code))
+            assert "".join(t.value for t in tokens) == code
+
+    def test_line_separator_is_preserved(self) -> None:
+        """U+2028 must remain in the concatenated token values."""
+        lexer = get_lexer("env")
+        for code in ("\u2028", "KEY=value\u2028", "KEY\u2028=value"):
+            tokens = list(lexer.tokenize(code))
+            assert "".join(t.value for t in tokens) == code
+
+    def test_control_whitespace_is_preserved(self) -> None:
+        """Control characters stripped by str.rstrip() must still round-trip."""
+        lexer = get_lexer("env")
+        for code in ("\r", "\x0b", "\x0c", "KEY=value\r", "KEY=\x0bvalue"):
+            tokens = list(lexer.tokenize(code))
+            assert "".join(t.value for t in tokens) == code
+
 
 class TestHttpLexer:
     """Edge cases for HTTP lexer."""
