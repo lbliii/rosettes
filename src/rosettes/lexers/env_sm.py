@@ -41,10 +41,11 @@ class EnvStateMachineLexer(StateMachineLexer):
             char = code[pos]
             col = pos - line_start + 1
 
-            # Whitespace
-            if char in " \t":
+            # Whitespace, including Unicode spaces and isspace() controls.
+            # Newlines stay on their own branch so line tracking stays exact.
+            if char != "\n" and char.isspace():
                 start_pos = pos
-                while pos < length and code[pos] in " \t":
+                while pos < length and code[pos] != "\n" and code[pos].isspace():
                     pos += 1
                 yield Token(TokenType.WHITESPACE, code[start_pos:pos], line, col)
                 continue
@@ -81,7 +82,11 @@ class EnvStateMachineLexer(StateMachineLexer):
                 if key:
                     yield Token(TokenType.NAME_ATTRIBUTE, key, line, col)
                     pos = start_pos + len(key)
-                at_line_start = False
+                    at_line_start = False
+                    continue
+                # rstrip() removed the whole slice (Unicode space / controls).
+                # Rewind so the whitespace branch can emit those characters.
+                pos = start_pos
                 continue
 
             # Assignment operator
@@ -110,7 +115,10 @@ class EnvStateMachineLexer(StateMachineLexer):
                 if value:
                     yield Token(TokenType.STRING, value, line, col)
                     pos = start_pos + len(value)
-                at_line_start = False
+                    at_line_start = False
+                    continue
+                # Same rewind as keys: never drop rstrip() characters.
+                pos = start_pos
                 continue
 
             yield Token(TokenType.TEXT, char, line, col)

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- HTML `show_linenos=True` now emits `<span class="lineno">` numbers for each
+  source line. The previous output matched `show_linenos=False`.
+- The env lexer keeps Unicode whitespace and `str.isspace()` control characters
+  such as U+00A0, U+2028, CR, VT, and FF, so token values reconstruct the input.
+
 ## [0.2.1] - 2026-12-20
 
 ### Changed

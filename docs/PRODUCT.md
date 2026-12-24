@@ -21,6 +21,6 @@ Rosettes "turns source code into HTML with a Python function" (README.md). It is
 
 ## Open product questions
 
-- TODO(lawrence): Confirm whether highlight(..., show_linenos=True) should emit line numbers. On dded9bd it returns the same output as show_linenos=False, while the 0.1.0 release notes list "Line numbers with show_linenos".
-- TODO(lawrence): Confirm whether the env lexer should preserve Unicode whitespace (U+00A0, U+2003), CR, VT, FF, and U+2028. On dded9bd it drops them, so tokens no longer reconstruct the input.
+- highlight(..., show_linenos=True) emits `<span class="lineno">` numbers, matching the 0.1.0 release notes.
+- The env lexer preserves Unicode whitespace and isspace() control characters so token values reconstruct the input.
 - TODO(lawrence): Confirm acceptable time budgets for pathological inputs before they gate merges.

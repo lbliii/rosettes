@@ -52,8 +52,8 @@ print(html)
 | `hl_lines` | `frozenset()` | Lines to mark, starting at one |
 | `hl_line_class` | `"hll"` | Class on the marked span |
 | `css_class` | `"highlight"` | Container setting. Pass the wrapper through `FormatConfig` when formatting directly. |
-| `show_linenos` | `False` | Accepted in 0.2.0, no numbers in HTML |
-| `lineno_class` | `"lineno"` | Reserved for number styling |
+| `show_linenos` | `False` | Prefix each source line with a line-number span |
+| `lineno_class` | `"lineno"` | Class on each line-number span |
 
 ### Example
 

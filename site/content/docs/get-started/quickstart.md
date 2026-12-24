@@ -100,8 +100,12 @@ print(list_languages())
 
 ## 5. Add Line Numbers
 
-Rosettes 0.2.0 accepts `show_linenos=True` but its HTML formatter emits no numbers.
-If you need a gutter, [add numbers in your page](../../highlighting/line-highlighting/#line-numbers).
+Pass `show_linenos=True` to emit a `<span class="lineno">` on each source line.
+See [line numbers](../../highlighting/line-highlighting/#line-numbers) for the markup and CSS.
+
+```python
+html = highlight(source, "python", show_linenos=True)
+```
 
 ## 6. Highlight Specific Lines
 

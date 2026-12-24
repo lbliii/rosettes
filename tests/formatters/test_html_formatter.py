@@ -120,10 +120,23 @@ class TestHtmlFormatterLineNumbers:
     def test_show_linenos(self) -> None:
         """show_linenos should add line numbers."""
         code = "line1\nline2\nline3"
-        html = highlight(code, "python", show_linenos=True)
+        html_on = highlight(code, "python", show_linenos=True)
+        html_off = highlight(code, "python", show_linenos=False)
 
-        # Should have line number markers
-        assert "linenos" in html or "line" in html.lower()
+        assert html_on != html_off
+        assert html_on.count('<span class="lineno">') == 3
+        assert '<span class="lineno">1</span>' in html_on
+        assert '<span class="lineno">2</span>' in html_on
+        assert '<span class="lineno">3</span>' in html_on
+        assert '<span class="lineno">' not in html_off
+        assert 'class="lineno"' not in html_off
+
+    def test_show_linenos_with_hl_lines(self) -> None:
+        """Line numbers and highlighted lines should both appear."""
+        html = highlight("line1\nline2\nline3", "python", show_linenos=True, hl_lines={2})
+        assert '<span class="lineno">2</span>' in html
+        assert 'class="hll"' in html
+        assert html.count('<span class="lineno">') == 3
 
 
 class TestHtmlFormatterEmptyHandling:

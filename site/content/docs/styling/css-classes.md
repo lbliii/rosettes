@@ -265,6 +265,7 @@ The HTML output is wrapped in a container:
 | `.rosettes` | Container (semantic and hybrid styles) |
 | `.highlight` | Container (pygments style) |
 | `.hll` | Highlighted line |
+| `.lineno` | Line number from `show_linenos=True` |
 
 ---
 

@@ -42,7 +42,7 @@ ansi = highlight("def hello(): pass", "python", formatter="terminal")
 | `language` | `str` | required | Language name or alias |
 | `formatter` | `str \| Formatter` | `"html"` | Formatter name or instance |
 | `hl_lines` | `set[int]` | `None` | 1-based line numbers to highlight |
-| `show_linenos` | `bool` | `False` | Accepted, no numbers in HTML 0.2.0 |
+| `show_linenos` | `bool` | `False` | Prefix each source line with `<span class="lineno">` |
 | `css_class` | `str` | `None` | Container CSS class (HTML only) |
 | `css_class_style` | `str` | `"semantic"` | `"semantic"`, `"semantic-hybrid"` or `"pygments"` (HTML only) |
 

@@ -12,6 +12,7 @@ Rosettes is a library, so "design" means the tokens it produces, the HTML and CS
 
 - Default HTML: <div class="rosettes" data-language="python"><pre><code> with <span class="syntax-..."> tokens. css_class_style="pygments" uses <div class="highlight"> and Pygments classes such as .kd.
 - hl_lines wraps the marked line in <span class="hll">.
+- show_linenos prefixes each source line with <span class="lineno">.
 - Source text is escaped (&lt;, &gt;, &amp;, &quot;, &#x27;) by src/rosettes/_escape.py.
 - The terminal formatter emits ANSI escapes.
 
@@ -33,4 +34,4 @@ Run the persona checks in .cursor/skills/verify-rosettes/SKILL.md for changes to
 ## Open design questions
 
 - TODO(lawrence): Confirm which CSS class names and wrapper elements downstream stylesheets depend on and must stay stable.
-- TODO(lawrence): Confirm whether tests/formatters/test_html_formatter.py::test_show_linenos should assert that line numbers appear. It passes on dded9bd although show_linenos=True does not change the output.
+- tests/formatters/test_html_formatter.py::test_show_linenos asserts that show_linenos=True emits `<span class="lineno">` and that False omits it.

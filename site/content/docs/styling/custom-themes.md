@@ -110,8 +110,7 @@ Create a custom syntax highlighting theme with semantic classes.
 
 ### Line Numbers
 
-This rule applies if [your template adds line numbers](../../highlighting/line-highlighting/#line-numbers).
-Rosettes 0.2.0 emits no `.lineno` spans.
+This rule styles the `.lineno` spans emitted by [`show_linenos=True`](../../highlighting/line-highlighting/#line-numbers).
 
 ```css
 .rosettes .lineno {

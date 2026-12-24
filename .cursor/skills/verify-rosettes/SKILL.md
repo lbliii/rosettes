@@ -71,8 +71,8 @@ Exit code 0 means every deterministic check passed. Then apply the persona's cri
 
 - Unknown languages raise LookupError.
 - The adaptive "github" palette has generate_css() but no to_css_vars().
-- show_linenos=True currently returns the same output as show_linenos=False (dded9bd); the author persona records this as a note.
-- The env lexer drops some whitespace characters such as U+00A0, so the property test tests/properties/test_lexer_invariants.py::test_token_concatenation_reconstructs_input[env] can fail once Hypothesis stores that example in .hypothesis/.
+- show_linenos=True emits `<span class="lineno">` at the start of each source line.
+- The env lexer keeps Unicode whitespace such as U+00A0 and U+2028 so token concatenation reconstructs the input.
 - tests/security/test_redos.py::test_lexer_linear_scaling compares wall-clock times and can fail on a loaded machine. The security persona reruns only that test once and records the rerun in its notes.
 - Chirp's origin is the fork lbeezr/chirp; the helper prefers upstream/main and falls back to origin/main.
 - uv sync may rewrite the tracked src/rosettes.egg-info/PKG-INFO; do not commit that change.
