@@ -78,3 +78,6 @@ site/content/api/rosettes/
 
 # Test artifacts (leaked mocks)
 MagicMock/
+
+# Persona verification evidence (local proof artifacts)
+.verify-artifacts/

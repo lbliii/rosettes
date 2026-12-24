@@ -4,7 +4,7 @@
 PYTHON_VERSION ?= 3.14t
 VENV_DIR ?= .venv
 
-.PHONY: all help setup install install-docs test test-cov bench lint lint-fix format ty clean shell docs docs-serve build publish release gh-release
+.PHONY: all help setup install install-docs verify-personas test test-cov bench lint lint-fix format ty clean shell docs docs-serve build publish release gh-release
 
 all: help
 
@@ -19,6 +19,7 @@ help:
 	@echo "  make install-docs - Install docs dependencies (site/publisher.txt)"
 	@echo "  make test       - Run the test suite"
 	@echo "  make test-cov   - Run tests with coverage report"
+	@echo "  make verify-personas - Run persona verification checks (PATITAS=..., FURATENA=..., CHIRP=... adds downstream suites)"
 	@echo "  make bench      - Run benchmarks"
 	@echo "  make lint       - Run ruff linter"
 	@echo "  make lint-fix   - Run ruff linter with auto-fix"
@@ -50,6 +51,12 @@ install-docs:
 	test -x .publisher/.venv/bin/python || uv venv --python 3.14t .publisher/.venv
 	uv pip install --python .publisher/.venv/bin/python -r site/publisher.txt
 	uv pip check --python .publisher/.venv/bin/python
+
+verify-personas:
+	PYTHON_GIL=0 uv run --no-sync python scripts/verify/persona_checks.py author
+	PYTHON_GIL=0 uv run --no-sync python scripts/verify/persona_checks.py integrator
+	PYTHON_GIL=0 uv run --no-sync python scripts/verify/persona_checks.py security
+	PYTHON_GIL=0 uv run --no-sync python scripts/verify/persona_checks.py downstream $(if $(PATITAS),--patitas $(PATITAS),) $(if $(FURATENA),--furatena $(FURATENA),) $(if $(CHIRP),--chirp $(CHIRP),)
 
 test:
 	uv run pytest
