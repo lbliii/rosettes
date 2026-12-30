@@ -309,7 +309,9 @@ body.fura-root[data-fura-presentation] {
   }
   & .type h1 {
     font: normal clamp(86px, 11.72vw, 173px)/0.98 var(--head);
-    letter-spacing: -0.074em;
+    /* Keep the wordmark on one line when a wider fallback replaces the serif. */
+    font-size-adjust: ch-width 0.5;
+    letter-spacing: -0.068em;
     margin: 24px 0 32px -0.043em;
   }
   & h2 {
@@ -421,6 +423,9 @@ body.fura-root[data-fura-presentation] {
     font-size: clamp(35px, 3.5vw, 56px);
     margin: 18px 0;
   }
+  & .sample .rosettes {
+    background: transparent;
+  }
   & .sample pre {
     font: clamp(18px, 2vw, 30px)/1.5 var(--mono);
     margin-bottom: 28px;
@@ -466,9 +471,6 @@ body.fura-root[data-fura-presentation] {
     font-size: 15px;
     line-height: 1.7;
     white-space: pre-wrap;
-  }
-  & .type h1 {
-    letter-spacing: -0.068em;
   }
   &.inner article {
     padding: 0 var(--g);
