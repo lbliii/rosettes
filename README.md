@@ -113,3 +113,12 @@ on your own pages. Free-threaded Python can process independent blocks in parall
 From a source checkout, run `uv sync --group dev` and `uv run pytest`.
 
 [Getting started](https://lbliii.github.io/rosettes/docs/get-started/) · [Formatters](https://lbliii.github.io/rosettes/docs/formatters/) · [Architecture](docs/architecture-guide.md) · [MIT license](LICENSE)
+
+## Preview the documentation theme
+
+Run `./studio.sh` with uv to build a temporary Pages site and open Plume
+Studio. Pass a staged Pages directory to reuse an export. Click an element
+to trace its styles, then use **Compare live** to try edits across the home
+page and reader at phone or desktop widths. Review can patch local
+presentation CSS. Generated theme files stay preview-only.
+Stop with Ctrl-C.
