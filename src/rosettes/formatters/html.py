@@ -73,7 +73,7 @@ from types import MappingProxyType
 from typing import Literal
 
 from rosettes._config import FormatConfig, HighlightConfig
-from rosettes._escape import escape_html
+from rosettes._escape import _ESCAPE_TABLE, escape_html
 from rosettes._types import Token, TokenType
 from rosettes.themes._mapping import ROLE_MAPPING
 from rosettes.themes._roles import SyntaxRole
@@ -236,7 +236,7 @@ class HtmlFormatter:
             config = FormatConfig()
 
         span_open = _span_lookup(self.css_class_style, config.class_prefix)
-        escape = escape_html
+        escape_table = _ESCAPE_TABLE
         container = config.css_class if config.css_class else self.container_class
 
         span_close = _SPAN_CLOSE
@@ -250,12 +250,13 @@ class HtmlFormatter:
 
         for token_type, value in tokens:
             template = span_open(token_type)
+            escaped = value.translate(escape_table)
             if template:
                 yield template
-                yield escape(value)
+                yield escaped
                 yield span_close
             else:
-                yield escape(value)
+                yield escaped
 
         # Closing tags
         if config.wrap_code:
@@ -458,4 +459,38 @@ class HtmlFormatter:
         tokens: Iterator[tuple[TokenType, str]],
         config: FormatConfig | None = None,
     ) -> str:
-        return "".join(self.format_fast(tokens, config))
+        """Format tokens as a single HTML string without streaming chunks.
+
+        Builds the same markup as ``"".join(self.format_fast(tokens, config))``
+        by appending escaped token values to a local parts list.
+        """
+        if config is None:
+            config = FormatConfig()
+
+        span_open = _span_lookup(self.css_class_style, config.class_prefix)
+        escape_table = _ESCAPE_TABLE
+        span_close = _SPAN_CLOSE
+        parts: list[str] = []
+        append = parts.append
+
+        if config.wrap_code:
+            container = config.css_class if config.css_class else self.container_class
+            data_lang_attr = (
+                f' data-language="{config.data_language}"' if config.data_language else ""
+            )
+            append(f'<div class="{container}"{data_lang_attr}><pre><code>')
+
+        for token_type, value in tokens:
+            template = span_open(token_type)
+            escaped = value.translate(escape_table)
+            if template:
+                append(template)
+                append(escaped)
+                append(span_close)
+            else:
+                append(escaped)
+
+        if config.wrap_code:
+            append("</code></pre></div>")
+
+        return "".join(parts)

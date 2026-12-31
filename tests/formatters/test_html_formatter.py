@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from rosettes import Token, TokenType, highlight
 from rosettes._config import FormatConfig, HighlightConfig
 from rosettes.formatters import HtmlFormatter
@@ -84,6 +86,62 @@ class TestHtmlFormatterBasics:
         """semantic-hybrid mode should use 'rosettes' wrapper class."""
         html = highlight("x = 1", "python", css_class_style="semantic-hybrid")
         assert 'class="rosettes"' in html
+
+    def test_format_fast_yields_three_chunks_per_spanned_token(self) -> None:
+        """format_fast() keeps the open / escaped value / close streaming contract."""
+        formatter = HtmlFormatter(css_class_style="semantic")
+        tokens = [
+            (TokenType.KEYWORD, "def"),
+            (TokenType.WHITESPACE, " "),
+            (TokenType.STRING, "<&\"'>"),
+        ]
+        chunks = list(formatter.format_fast(iter(tokens), FormatConfig(wrap_code=False)))
+
+        assert chunks == [
+            '<span class="syntax-control">',
+            "def",
+            "</span>",
+            " ",
+            '<span class="syntax-string">',
+            "&lt;&amp;&quot;&#x27;&gt;",
+            "</span>",
+        ]
+
+    @pytest.mark.parametrize("css_class_style", ["semantic", "pygments", "semantic-hybrid"])
+    @pytest.mark.parametrize("class_prefix", ["", "tok-"])
+    @pytest.mark.parametrize("wrap_code", [True, False])
+    @pytest.mark.parametrize("data_language", [None, "python"])
+    def test_format_string_fast_matches_joined_format_fast(
+        self,
+        css_class_style: str,
+        class_prefix: str,
+        wrap_code: bool,
+        data_language: str | None,
+    ) -> None:
+        """format_string_fast() is byte-identical to joining format_fast()."""
+        formatter = HtmlFormatter(css_class_style=css_class_style)
+        tokens = [
+            (TokenType.KEYWORD, "def"),
+            (TokenType.WHITESPACE, " "),
+            (TokenType.NAME_FUNCTION, "greet"),
+            (TokenType.PUNCTUATION, "("),
+            (TokenType.TEXT, "<>&\"'"),
+            (TokenType.PUNCTUATION, ")"),
+            (TokenType.WHITESPACE, "\n"),
+            (TokenType.STRING, '"hi"'),
+        ]
+        config = FormatConfig(
+            class_prefix=class_prefix,
+            wrap_code=wrap_code,
+            data_language=data_language,
+            css_class="rosettes" if css_class_style != "pygments" else "highlight",
+        )
+
+        streamed = "".join(formatter.format_fast(iter(tokens), config))
+        joined = formatter.format_string_fast(iter(tokens), config)
+
+        assert joined == streamed
+        assert "&lt;&gt;&amp;&quot;&#x27;" in joined
 
 
 class TestHtmlFormatterLineHighlighting:
