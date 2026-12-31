@@ -1,0 +1,9 @@
+{
+  "spec": "orrery-project/0.1",
+  "prefix": "rosettes",
+  "stars": [
+    {
+      "path": ".orrery/stars/highlight.json"
+    }
+  ]
+}
