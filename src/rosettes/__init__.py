@@ -103,7 +103,6 @@ from __future__ import annotations
 
 import hashlib
 import os
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from time import perf_counter as _perf_counter
 from typing import TYPE_CHECKING, Literal
@@ -502,6 +501,8 @@ def highlight_many(
     if max_workers is None:
         max_workers = min(4, os.cpu_count() or 4)
 
+    from concurrent.futures import ThreadPoolExecutor
+
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
         return list(executor.map(_highlight_one, items_list))
 
@@ -570,6 +571,8 @@ def tokenize_many(
     # Optimal worker count based on benchmarking
     if max_workers is None:
         max_workers = min(4, os.cpu_count() or 4)
+
+    from concurrent.futures import ThreadPoolExecutor
 
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
         return list(executor.map(_tokenize_one, items_list))

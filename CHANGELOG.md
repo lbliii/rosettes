@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `import rosettes` no longer loads `concurrent.futures`. `highlight_many()` and
+  `tokenize_many()` import `ThreadPoolExecutor` only when a batch is large
+  enough to use worker threads.
 - HTML `format_string_fast()` builds the highlighted string directly instead of
   joining `format_fast()` chunks. `format_fast()` still yields the same three
   chunks per spanned token.
