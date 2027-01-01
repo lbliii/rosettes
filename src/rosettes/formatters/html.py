@@ -61,7 +61,7 @@ html = "".join(formatter.format(tokens))
 - `rosettes.formatters.terminal`: ANSI terminal output formatter
 - `rosettes.formatters.null`: No-op formatter for testing
 - `rosettes.themes`: CSS generation for HTML themes
-- `rosettes._escape`: HTML entity escaping (used internally)
+- `rosettes._escape`: HTML entity escaping for token text and attribute values
 """
 
 from __future__ import annotations
@@ -124,6 +124,21 @@ _SEMANTIC_CLASS: dict[SyntaxRole, str] = {
 _SPAN_CLOSE = "</span>"
 
 
+def _escape_attr(value: str) -> str:
+    """Escape a value interpolated into a double-quoted HTML attribute."""
+    return escape_html(value)
+
+
+def _wrap_open(container: str, data_language: str | None) -> str:
+    """Return the opening wrapper tags with escaped attribute values."""
+    class_attr = _escape_attr(container)
+    if data_language:
+        return (
+            f'<div class="{class_attr}" data-language="{_escape_attr(data_language)}"><pre><code>'
+        )
+    return f'<div class="{class_attr}"><pre><code>'
+
+
 def _span_open(token_type: TokenType, style: CssClassStyle, prefix: str) -> str | None:
     """Resolve a token's opening tag, including both classes in hybrid mode."""
     if token_type in _NO_SPAN_TYPES:
@@ -156,10 +171,12 @@ def _span_lookup(style: CssClassStyle, prefix: str) -> Callable[[TokenType], str
     if not prefix:
         return _SPANS.get(style, _SPANS["pygments"]).get
 
-    # A prefix belongs to one render. Build tags only for the types encountered.
+    # Escape once per render. Prefixed tags are built only for types encountered.
+    escaped_prefix = _escape_attr(prefix)
+
     @cache
     def prefixed(token_type: TokenType) -> str | None:
-        return _span_open(token_type, style, prefix)
+        return _span_open(token_type, style, escaped_prefix)
 
     return prefixed
 
@@ -243,10 +260,7 @@ class HtmlFormatter:
 
         # Opening tags
         if config.wrap_code:
-            data_lang_attr = (
-                f' data-language="{config.data_language}"' if config.data_language else ""
-            )
-            yield f'<div class="{container}"{data_lang_attr}><pre><code>'
+            yield _wrap_open(container, config.data_language)
 
         for token_type, value in tokens:
             template = span_open(token_type)
@@ -290,10 +304,10 @@ class HtmlFormatter:
 
         yield from self._format_with_hl_lines(tokens, config)
 
-    def _lineno_span(self, line: int, width: int) -> str:
+    def _lineno_span(self, line: int, width: int, lineno_class: str) -> str:
         """Return the line-number span documented for `.lineno` styling."""
         label = str(line).rjust(width)
-        return f'<span class="{self.config.lineno_class}">{label}</span>'
+        return f'<span class="{lineno_class}">{label}</span>'
 
     def _format_with_hl_lines(
         self,
@@ -311,14 +325,11 @@ class HtmlFormatter:
 
         # Cache hot-path lookups
         escape = escape_html
-        hl_span_open = f'<span class="{self.config.hl_line_class}">'
+        hl_span_open = f'<span class="{_escape_attr(self.config.hl_line_class)}">'
         span_close = _SPAN_CLOSE
 
         if config.wrap_code:
-            data_lang_attr = (
-                f' data-language="{config.data_language}"' if config.data_language else ""
-            )
-            yield f'<div class="{container}"{data_lang_attr}><pre><code>'
+            yield _wrap_open(container, config.data_language)
 
         current_line = 1
         in_hl = current_line in hl_lines
@@ -383,7 +394,8 @@ class HtmlFormatter:
         container = config.css_class if config.css_class else self.container_class
 
         escape = escape_html
-        hl_span_open = f'<span class="{self.config.hl_line_class}">'
+        hl_span_open = f'<span class="{_escape_attr(self.config.hl_line_class)}">'
+        lineno_class = _escape_attr(self.config.lineno_class)
         span_close = _SPAN_CLOSE
 
         last_line = 1
@@ -393,15 +405,12 @@ class HtmlFormatter:
         lineno_width = len(str(last_line))
 
         if config.wrap_code:
-            data_lang_attr = (
-                f' data-language="{config.data_language}"' if config.data_language else ""
-            )
-            yield f'<div class="{container}"{data_lang_attr}><pre><code>'
+            yield _wrap_open(container, config.data_language)
 
         current_line = 1
         in_hl = current_line in hl_lines
 
-        yield self._lineno_span(current_line, lineno_width)
+        yield self._lineno_span(current_line, lineno_width, lineno_class)
         if in_hl:
             yield hl_span_open
 
@@ -424,7 +433,7 @@ class HtmlFormatter:
                 yield "\n"
                 current_line += 1
                 in_hl = current_line in hl_lines
-                yield self._lineno_span(current_line, lineno_width)
+                yield self._lineno_span(current_line, lineno_width, lineno_class)
                 if in_hl:
                     yield hl_span_open
 
@@ -436,7 +445,7 @@ class HtmlFormatter:
                     yield "\n"
                     current_line += 1
                     in_hl = current_line in hl_lines
-                    yield self._lineno_span(current_line, lineno_width)
+                    yield self._lineno_span(current_line, lineno_width, lineno_class)
                     if in_hl:
                         yield hl_span_open
                 yield from emit_piece(token.type, part)
@@ -475,10 +484,7 @@ class HtmlFormatter:
 
         if config.wrap_code:
             container = config.css_class if config.css_class else self.container_class
-            data_lang_attr = (
-                f' data-language="{config.data_language}"' if config.data_language else ""
-            )
-            append(f'<div class="{container}"{data_lang_attr}><pre><code>')
+            append(_wrap_open(container, config.data_language))
 
         for token_type, value in tokens:
             template = span_open(token_type)

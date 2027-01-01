@@ -14,6 +14,7 @@ Rosettes is a library, so "design" means the tokens it produces, the HTML and CS
 - hl_lines wraps the marked line in <span class="hll">.
 - show_linenos prefixes each source line with <span class="lineno">.
 - Source text is escaped (&lt;, &gt;, &amp;, &quot;, &#x27;) by src/rosettes/_escape.py.
+- HTML attribute values from formatter options (`css_class`, `data_language`, `class_prefix`, `lineno_class`, `hl_line_class`) are escaped the same way.
 - The terminal formatter emits ANSI escapes.
 
 ## Themes
