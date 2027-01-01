@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- HTML formatter options interpolated into attributes (`css_class`,
+  `data_language`, `class_prefix`, `lineno_class`, and `hl_line_class`) are
+  escaped, so a quote in those values cannot break out of the attribute.
 - HTML `show_linenos=True` now emits `<span class="lineno">` numbers for each
   source line. The previous output matched `show_linenos=False`.
 - The env lexer keeps Unicode whitespace and `str.isspace()` control characters

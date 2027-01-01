@@ -33,7 +33,7 @@ uses only the input string and the table — no shared mutable state.
 
 **See Also:**
 
-- `rosettes.formatters.html`: Uses `escape_html` for all token values
+- `rosettes.formatters.html`: Uses `escape_html` for token values and HTML attributes
 """
 
 __all__ = ["escape_html"]
