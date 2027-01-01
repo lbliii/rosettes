@@ -41,5 +41,5 @@ pip install --upgrade rosettes
 
 ## Release notes by version
 
-- **0.2.x** · [0.2.0](/releases/0.2.0/)
+- **0.2.x** · [0.2.2](/releases/0.2.2/) · [0.2.0](/releases/0.2.0/)
 - **0.1.x** · [0.1.0](/releases/0.1.0/)

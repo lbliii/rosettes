@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: rosettes
-Version: 0.2.1
+Version: 0.2.2
 Summary: Python syntax highlighter and Pygments alternative for secure code highlighting and existing CSS themes
 Author: Bengal Contributors
 License-Expression: MIT
@@ -33,6 +33,8 @@ Dynamic: license-file
 gives the words their colors. Readers can see the result with JavaScript off.
 
 [Try the colors](https://lbliii.github.io/rosettes/) · [Languages](https://lbliii.github.io/rosettes/docs/reference/languages/) · [API reference](https://lbliii.github.io/rosettes/docs/reference/api/)
+
+[Highlight a line in a Python code sample](https://lbliii.github.io/rosettes/docs/highlighting/line-highlighting/)
 
 ## Highlight your first snippet
 
@@ -98,6 +100,12 @@ Check one real page in both light and dark themes. Lexers can classify the
 same word differently. Check any languages, plugins and output formats you
 depend on before [migrating](https://lbliii.github.io/rosettes/docs/tutorials/migrate-from-pygments/).
 
+[Compare the copied code with Pygments](https://lbliii.github.io/rosettes/docs/tutorials/migrate-from-pygments/#compare-the-copied-code).
+If [Python-Markdown shows code without colors](https://lbliii.github.io/rosettes/docs/styling/css-classes/#why-python-markdown-code-blocks-have-no-colors), inspect the wrapper and token classes.
+[Trace other problems in the published page](https://lbliii.github.io/lbliii/python-docs-troubleshooting/).
+
+[Preview syntax highlighting and CSS](https://lbliii.github.io/lbliii/syntax-highlighting-playground/) · [Download the Python example](https://lbliii.github.io/lbliii/assets/labs/rosettes.zip) · [Pygments vs Rosettes on Python source](https://lbliii.github.io/lbliii/pygments-rosettes-highlighting/)
+
 ## More ways to use the same lexer
 
 ```python
@@ -129,3 +137,12 @@ on your own pages. Free-threaded Python can process independent blocks in parall
 From a source checkout, run `uv sync --group dev` and `uv run pytest`.
 
 [Getting started](https://lbliii.github.io/rosettes/docs/get-started/) · [Formatters](https://lbliii.github.io/rosettes/docs/formatters/) · [Architecture](docs/architecture-guide.md) · [MIT license](LICENSE)
+
+## Preview the documentation theme
+
+Run `./studio.sh` with uv to build a temporary Pages site and open Plume
+Studio. Pass a staged Pages directory to reuse an export. Click an element
+to trace its styles, then use **Compare live** to try edits across the home
+page and reader at phone or desktop widths. Review can patch local
+presentation CSS. Generated theme files stay preview-only.
+Stop with Ctrl-C.
