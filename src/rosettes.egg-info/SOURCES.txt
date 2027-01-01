@@ -90,6 +90,7 @@ src/rosettes/themes/_palette.py
 src/rosettes/themes/_roles.py
 src/rosettes/themes/palettes/__init__.py
 tests/test_content_hash.py
+tests/test_import_cold_start.py
 tests/test_parallel.py
 tests/test_profiling.py
 tests/test_registry.py

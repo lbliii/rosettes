@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2] - 2027-01-01
+
 ### Changed
 
 - `import rosettes` no longer loads `concurrent.futures`. `highlight_many()` and
